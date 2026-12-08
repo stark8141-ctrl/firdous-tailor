@@ -1,0 +1,3381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Firdous Ladies Tailor & Ansar Collection • Jaipur</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            maroon: '#5C1628',
+            maroonDark: '#3E0D1A',
+            brand: '#E61E5C',
+            brandDark: '#C8144C',
+            cream: '#FAF7F5',
+            warmSand: '#F3ECEA',
+            borderWarm: '#E6D9D5',
+            ink: '#1E1618',
+            muted: '#6D5E62',
+            emerald: '#0F766E'
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            serif: ['Playfair Display', 'serif']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: #FAF7F5;
+      color: #1E1618;
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .app-shell {
+      max-width: 480px;
+      margin: 0 auto;
+      min-height: 100vh;
+      background: #FAF7F5;
+      position: relative;
+      box-shadow: 0 0 24px rgba(30, 22, 24, 0.06);
+    }
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .view-animate { animation: fadeSlideUp 0.18s ease-out; }
+    .drawer-backdrop {
+      background: rgba(18, 10, 13, 0.55);
+      backdrop-filter: blur(2px);
+    }
+  </style>
+</head>
+<body>
+  <div id="app" class="app-shell pb-16">
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed top-3 left-1/2 -translate-x-1/2 z-[120] hidden bg-ink text-white text-xs font-medium px-3.5 py-2 rounded-full shadow-lg flex items-center gap-2 max-w-[90vw]">
+      <i class="fa-solid fa-circle-check text-emerald-400"></i>
+      <span id="toast-msg">Updated</span>
+    </div>
+
+    <!-- Top Maroon Boutique Header -->
+    <header id="main-header" class="sticky top-0 z-40 bg-maroon text-white px-3 py-2 flex items-center justify-between shadow-sm select-none">
+      <button onclick="openMenuDrawer()" aria-label="Open Menu" class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center active:scale-95 transition-transform">
+        <i class="fa-solid fa-bars text-sm"></i>
+      </button>
+
+      <div onclick="handleHeaderSecretTap()" class="text-center cursor-pointer px-2 py-0.5 flex-1">
+        <h1 class="font-serif italic font-bold text-[18px] leading-tight tracking-wide text-white">Firdous Ladies Tailor</h1>
+        <p id="header-sub-badge" class="text-[9.5px] font-semibold uppercase tracking-[0.16em] text-amber-200/95 mt-0.5">ANSAR COLLECTION • JAIPUR</p>
+      </div>
+
+      <button id="header-right-btn" onclick="handleHeaderRightAction()" aria-label="Quick Action" class="w-9 h-9 rounded-full bg-brand hover:bg-brandDark flex items-center justify-center shadow active:scale-95 transition-transform">
+        <i id="header-right-icon" class="fa-solid fa-motorcycle text-xs text-white"></i>
+      </button>
+    </header>
+
+    <!-- Slide-Over Menu Drawer -->
+    <div id="menu-drawer" class="fixed inset-0 z-50 hidden">
+      <div onclick="closeMenuDrawer()" class="drawer-backdrop absolute inset-0"></div>
+      <aside class="relative w-[82%] max-w-[320px] h-full bg-white shadow-2xl flex flex-col overflow-y-auto">
+        <div class="bg-maroon text-white px-4 py-3.5 flex items-center justify-between">
+          <div>
+            <h2 class="font-serif italic font-bold text-lg leading-tight">Firdous Ladies Tailor</h2>
+            <p class="text-[10px] tracking-[0.14em] uppercase text-amber-200 mt-0.5">ANSAR COLLECTION • JAIPUR</p>
+          </div>
+          <button onclick="closeMenuDrawer()" class="w-8 h-8 rounded-full bg-white/15 flex items-center justify-center">
+            <i class="fa-solid fa-xmark text-sm"></i>
+          </button>
+        </div>
+
+        <div class="p-3.5 space-y-4 flex-1 text-sm">
+          <!-- Owner Easy Controls (Shown when Owner Mode Unlocked) -->
+          <div id="drawer-admin-section" class="hidden bg-rose-50/70 border border-brand/25 rounded-xl p-2.5">
+            <p class="text-[10px] font-bold uppercase tracking-wider text-brand mb-2 px-1">Owner Easy Controls (एडमिन मेन्यू)</p>
+            <div class="space-y-1">
+              <button onclick="closeMenuDrawer(); switchAdminTab('khata')" class="w-full flex items-center gap-2.5 px-2.5 py-2 rounded-lg hover:bg-white text-left font-semibold text-ink text-xs">
+                <i class="fa-brands fa-whatsapp text-emerald-700 w-4"></i>
+                <span>ग्राहक Chat और डिजिटल बिल</span>
+              </button>
+              <button onclick="closeMenuDrawer(); switchAdminTab('stores')" class="w-full flex items-center gap-2.5 px-2.5 py-2 rounded-lg hover:bg-white text-left font-semibold text-ink text-xs">
+                <i class="fa-solid fa-shop text-brand w-4"></i>
+                <span>+ नया पार्टनर स्टोर बनाएं (Zari / Partner)</span>
+              </button>
+              <button onclick="closeMenuDrawer(); switchAdminTab('catalog')" class="w-full flex items-center gap-2.5 px-2.5 py-2 rounded-lg hover:bg-white text-left font-semibold text-ink text-xs">
+                <i class="fa-solid fa-circle-plus text-brand w-4"></i>
+                <span>नया डिज़ाइन जोड़ें / एडिट करें</span>
+              </button>
+              <button onclick="closeMenuDrawer(); switchAdminTab('media')" class="w-full flex items-center gap-2.5 px-2.5 py-2 rounded-lg hover:bg-white text-left font-semibold text-ink text-xs">
+                <i class="fa-solid fa-film text-brand w-4"></i>
+                <span>16:9 बैनर और 9:16 रील्स बदलें</span>
+              </button>
+              <button onclick="closeMenuDrawer(); switchAdminTab('rates')" class="w-full flex items-center gap-2.5 px-2.5 py-2 rounded-lg hover:bg-white text-left font-semibold text-ink text-xs">
+                <i class="fa-solid fa-tags text-brand w-4"></i>
+                <span>सिलाई रेट और कैटेगरी बदलें</span>
+              </button>
+              <button onclick="closeMenuDrawer(); switchAdminTab('security')" class="w-full flex items-center gap-2.5 px-2.5 py-2 rounded-lg hover:bg-white text-left font-semibold text-ink text-xs">
+                <i class="fa-solid fa-shield-halved text-brand w-4"></i>
+                <span>पासवर्ड और सिक्योरिटी सवाल</span>
+              </button>
+              <button onclick="closeMenuDrawer(); exitAdminMode()" class="w-full flex items-center gap-2.5 px-2.5 py-2 rounded-lg bg-maroon text-white text-left font-bold text-xs mt-1">
+                <i class="fa-solid fa-right-from-bracket w-4"></i>
+                <span>कस्टमर व्यू पर वापस जाएं (Exit Admin)</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Customer Quick Menu -->
+          <div>
+            <p class="text-[10px] font-bold uppercase tracking-wider text-muted mb-2 px-1">Quick Menu</p>
+            <div class="space-y-1">
+              <button onclick="closeMenuDrawer(); navigateTo('shop'); setStoreMode('readymade')" class="w-full flex items-center gap-3 px-2.5 py-2 rounded-lg hover:bg-warmSand text-left font-medium text-ink">
+                <i class="fa-solid fa-bag-shopping text-brand w-4"></i>
+                <span>Ready-Made Collection</span>
+              </button>
+              <button onclick="closeMenuDrawer(); navigateTo('reels')" class="w-full flex items-center gap-3 px-2.5 py-2 rounded-lg hover:bg-warmSand text-left font-medium text-ink">
+                <i class="fa-solid fa-clapperboard text-brand w-4"></i>
+                <span>Video Reels (वीडियो रील्स)</span>
+              </button>
+              <button onclick="closeMenuDrawer(); navigateTo('shop'); setStoreMode('stitching')" class="w-full flex items-center gap-3 px-2.5 py-2 rounded-lg hover:bg-warmSand text-left font-medium text-ink">
+                <i class="fa-solid fa-scissors text-brand w-4"></i>
+                <span>Custom Stitching Catalogue</span>
+              </button>
+              <button onclick="closeMenuDrawer(); navigateTo('pickup')" class="w-full flex items-center gap-3 px-2.5 py-2 rounded-lg hover:bg-warmSand text-left font-medium text-ink">
+                <i class="fa-solid fa-motorcycle text-brand w-4"></i>
+                <span>2-Hour Home Pickup (Rapido)</span>
+              </button>
+              <button onclick="closeMenuDrawer(); navigateTo('track')" class="w-full flex items-center gap-3 px-2.5 py-2 rounded-lg hover:bg-warmSand text-left font-medium text-ink">
+                <i class="fa-solid fa-magnifying-glass text-brand w-4"></i>
+                <span>Track Order Status</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Shop Categories -->
+          <div class="border-t border-borderWarm pt-3">
+            <p class="text-[10px] font-bold uppercase tracking-wider text-muted mb-2 px-1">Shop Categories</p>
+            <div id="drawer-categories-list" class="space-y-1"></div>
+          </div>
+
+          <!-- Connect & Visit -->
+          <div class="border-t border-borderWarm pt-3">
+            <p class="text-[10px] font-bold uppercase tracking-wider text-muted mb-2 px-1">Connect & Visit</p>
+            <div class="space-y-1.5 text-xs">
+              <a href="https://wa.me/916350517782?text=Assalamu%20Alaikum%20Firdous%20Ladies%20Tailor,%20mujhe%20booking%20karni%20hai." target="_blank" class="flex items-center gap-2.5 px-2.5 py-2 rounded-lg bg-emerald-50 text-emerald-800 font-semibold">
+                <i class="fa-brands fa-whatsapp text-base text-emerald-600 w-4"></i>
+                <span>WhatsApp Shop Appointment</span>
+              </a>
+              <a href="tel:+916350517782" class="flex items-center gap-2.5 px-2.5 py-2 rounded-lg hover:bg-warmSand text-ink font-medium">
+                <i class="fa-solid fa-phone text-brand w-4"></i>
+                <span>Call +91 6350517782</span>
+              </a>
+              <a href="https://maps.google.com/?q=Somvaar+Bazaar+Wali+Gali,+60+Feet+Road,+Nai+Ki+Thadi,+Jaipur" target="_blank" class="flex items-center gap-2.5 px-2.5 py-2 rounded-lg hover:bg-warmSand text-ink font-medium">
+                <i class="fa-solid fa-location-dot text-brand w-4"></i>
+                <span>Shop Location (Google Maps)</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <!-- ==================== VIEW 1: MAIN STOREFRONT (SAME FOR CUSTOMER & ADMIN) ==================== -->
+    <main id="view-shop" class="view-animate">
+      <!-- 16:9 Edge-to-Edge Offer / Video Banner -->
+      <section class="relative w-full bg-black overflow-hidden">
+        <div id="hero-banner-stage" class="aspect-video w-full relative bg-maroonDark flex items-center justify-center overflow-hidden"></div>
+        <div id="hero-banner-dots" class="absolute bottom-8 left-1/2 -translate-x-1/2 flex items-center gap-1.5 z-20"></div>
+        <button id="banner-mute-btn" onclick="toggleBannerMute()" class="absolute top-2.5 right-2.5 z-20 w-7 h-7 rounded-full bg-black/55 text-white flex items-center justify-center text-xs">
+          <i class="fa-solid fa-volume-xmark"></i>
+        </button>
+      </section>
+
+      <!-- Dual Mode Switcher: Stitching & कढ़ाई | Ready-Made Shop -->
+      <section class="bg-white border-b border-borderWarm grid grid-cols-2">
+        <button id="mode-btn-stitching" onclick="setStoreMode('stitching')" class="py-2.5 px-2 text-center border-b-2 border-transparent transition-colors">
+          <div class="flex items-center justify-center gap-1.5 text-xs font-bold text-ink">
+            <i class="fa-solid fa-scissors text-brand"></i>
+            <span>Stitching & कढ़ाई</span>
+          </div>
+          <p class="text-[10px] text-muted mt-0.5">सिलाई, ज़री-ज़रदोज़ी व पिकअप</p>
+        </button>
+        <button id="mode-btn-readymade" onclick="setStoreMode('readymade')" class="py-2.5 px-2 text-center border-b-2 border-brand bg-rose-50/30 transition-colors">
+          <div class="flex items-center justify-center gap-1.5 text-xs font-bold text-brand">
+            <i class="fa-solid fa-bag-shopping text-brand"></i>
+            <span>Ready-Made Shop</span>
+          </div>
+          <p class="text-[10px] text-muted mt-0.5">रेडीमेड पीस ऑनलाइन ऑर्डर करें</p>
+        </button>
+      </section>
+
+      <!-- READY-MADE SHOP SECTION -->
+      <div id="section-readymade" class="px-3 pt-3 space-y-3">
+        <div>
+          <h2 class="font-serif font-bold text-[19px] text-ink leading-tight">Ansar Collection</h2>
+          <p class="text-[11px] text-muted">किसी भी डिज़ाइन पर टैप करें और सीधे WhatsApp पर ऑर्डर करें</p>
+        </div>
+
+        <!-- Search Box -->
+        <div class="relative">
+          <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-muted text-xs"></i>
+          <input id="shop-search-input" type="text" oninput="renderShopGrid()" placeholder="सूट, साड़ी, अबाया, ज़री या स्टोर खोजें..." class="w-full bg-white border border-borderWarm rounded-full pl-8 pr-3 py-2 text-xs text-ink placeholder:text-muted focus:outline-none focus:border-brand" />
+        </div>
+
+        <!-- Circular Category Thumbnails -->
+        <div id="circular-categories" class="flex items-start gap-3 overflow-x-auto no-scrollbar py-1"></div>
+
+        <!-- Filter Pills -->
+        <div class="flex items-center gap-2">
+          <button id="pill-all" onclick="setOfferFilter(false)" class="px-3.5 py-1.5 rounded-full text-xs font-bold bg-ink text-white">All Designs</button>
+          <button id="pill-offers" onclick="setOfferFilter(true)" class="px-3.5 py-1.5 rounded-full text-xs font-bold bg-white border border-borderWarm text-brand flex items-center gap-1.5">
+            <i class="fa-solid fa-tag text-[10px]"></i>
+            <span>Offers & New (नए व ऑफर)</span>
+          </button>
+        </div>
+
+        <!-- Product Catalog 2-Column Grid -->
+        <div id="shop-products-grid" class="grid grid-cols-2 gap-2.5 pb-4"></div>
+      </div>
+
+      <!-- STITCHING & EMBROIDERY SECTION -->
+      <div id="section-stitching" class="hidden px-3 pt-3 space-y-3 pb-4">
+        <div>
+          <h2 class="font-serif font-bold text-[18px] text-ink leading-tight">Stitching & Zari-Zardozi Catalogue</h2>
+          <p class="text-[11px] text-muted">कैटेगरी चुनें, फोटो/वीडियो देखें और सीधे WhatsApp पर ऑर्डर करें</p>
+        </div>
+
+        <!-- Stitching Category Filter Pills -->
+        <div id="stitching-category-pills" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar"></div>
+
+        <!-- Quick Stitching Action Chips -->
+        <div class="flex items-center gap-2 overflow-x-auto no-scrollbar">
+          <button onclick="navigateTo('pickup')" class="shrink-0 bg-brand text-white text-[11px] font-bold px-3 py-1.5 rounded-full flex items-center gap-1.5">
+            <i class="fa-solid fa-motorcycle"></i>
+            <span>2-Hour होम पिकअप</span>
+          </button>
+          <button onclick="navigateTo('track')" class="shrink-0 bg-white border border-borderWarm text-ink text-[11px] font-semibold px-3 py-1.5 rounded-full flex items-center gap-1.5">
+            <i class="fa-solid fa-receipt text-brand"></i>
+            <span>ऑर्डर ID ट्रैक करें</span>
+          </button>
+        </div>
+
+        <!-- Stitching Designs 2-Column Grid -->
+        <div id="stitching-catalogue-grid" class="grid grid-cols-2 gap-2.5"></div>
+      </div>
+
+      <!-- Compact Boutique Footer -->
+      <footer class="bg-maroon text-white px-3.5 py-4 mt-2">
+        <h3 class="font-serif font-bold text-sm tracking-wide uppercase">FIRDOUS LADIES TAILOR • ANSAR COLLECTION</h3>
+        <p class="text-[11px] text-amber-100/90 mt-0.5">Custom Designer Stitching & Ready-Made Ethnic Wear • Jaipur</p>
+        <div class="grid grid-cols-2 gap-2 mt-3">
+          <a href="https://maps.google.com/?q=Somvaar+Bazaar+Wali+Gali,+60+Feet+Road,+Nai+Ki+Thadi,+Jaipur" target="_blank" class="bg-brand text-white text-[11px] font-bold py-2 px-2.5 rounded-lg text-center flex items-center justify-center gap-1.5">
+            <i class="fa-solid fa-location-dot"></i>
+            <span>Google Maps</span>
+          </a>
+          <a href="https://wa.me/916350517782" target="_blank" class="bg-emerald-600 text-white text-[11px] font-bold py-2 px-2.5 rounded-lg text-center flex items-center justify-center gap-1.5">
+            <i class="fa-brands fa-whatsapp text-sm"></i>
+            <span>WhatsApp Chat</span>
+          </a>
+        </div>
+        <div class="mt-3 pt-2.5 border-t border-white/15 text-[10.5px] text-white/85 space-y-1">
+          <p><i class="fa-solid fa-map-pin w-4 text-amber-300"></i>Somvaar Bazaar Wali Gali, 60 Feet Road, Nai Ki Thadi, Jaipur</p>
+          <p><i class="fa-regular fa-clock w-4 text-amber-300"></i>Open All Days (Somvaar se Ravivaar): 10:00 AM – 9:00 PM</p>
+          <p><i class="fa-solid fa-phone w-4 text-amber-300"></i>+91 6350517782 (2-Hour Home Fabric Pickup)</p>
+        </div>
+      </footer>
+    </main>
+
+    <!-- ==================== VIEW 2: FULL-PAGE PRODUCT DETAIL ==================== -->
+    <section id="view-product-detail" class="hidden view-animate bg-white min-h-screen pb-20">
+      <div class="sticky top-[52px] z-30 bg-white/95 backdrop-blur border-b border-borderWarm px-3 py-2 flex items-center justify-between">
+        <button onclick="navigateTo('shop')" class="text-xs font-bold text-ink flex items-center gap-1.5 py-1 px-2 rounded-lg hover:bg-warmSand">
+          <i class="fa-solid fa-arrow-left"></i>
+          <span>Back</span>
+        </button>
+        <span class="text-xs font-serif font-bold text-maroon">Ansar Collection</span>
+        <button onclick="shareCurrentProduct()" class="text-xs font-bold text-brand flex items-center gap-1 bg-rose-50 px-2.5 py-1 rounded-full">
+          <i class="fa-solid fa-share-nodes"></i>
+          <span>Share</span>
+        </button>
+      </div>
+      <div id="product-detail-content"></div>
+    </section>
+
+    <!-- ==================== VIEW 3: STITCHING CUSTOMIZER PAGE ==================== -->
+    <section id="view-stitching-detail" class="hidden view-animate bg-white min-h-screen pb-20">
+      <div class="sticky top-[52px] z-30 bg-white/95 backdrop-blur border-b border-borderWarm px-3 py-2 flex items-center justify-between">
+        <button onclick="navigateTo('shop'); setStoreMode('stitching')" class="text-xs font-bold text-ink flex items-center gap-1.5 py-1 px-2 rounded-lg hover:bg-warmSand">
+          <i class="fa-solid fa-arrow-left"></i>
+          <span>Back</span>
+        </button>
+        <span class="text-xs font-serif font-bold text-maroon">Custom Stitching Order</span>
+        <span class="w-10"></span>
+      </div>
+      <div id="stitching-detail-content"></div>
+    </section>
+
+    <!-- ==================== VIEW 4: FULLSCREEN 9:16 REELS ==================== -->
+    <section id="view-reels" class="hidden view-animate bg-black text-white min-h-[calc(100vh-52px)] pb-16">
+      <div id="reels-feed-container" class="divide-y divide-white/10"></div>
+    </section>
+
+    <!-- ==================== VIEW 5: 2-HOUR RAPIDO PICKUP ==================== -->
+    <section id="view-pickup" class="hidden view-animate px-3 pt-3 pb-20 space-y-3">
+      <div class="flex items-center gap-2">
+        <button onclick="navigateTo('shop')" class="w-8 h-8 rounded-full bg-white border border-borderWarm flex items-center justify-center text-xs">
+          <i class="fa-solid fa-arrow-left"></i>
+        </button>
+        <div>
+          <h2 class="font-serif font-bold text-base text-ink">2-Hour Home Fabric Pickup & Delivery</h2>
+          <p class="text-[11px] text-muted">घर बैठे सिलाई का कपड़ा और नाप का सूट मंगवाएं (Jaipur)</p>
+        </div>
+      </div>
+
+      <div class="bg-white border border-borderWarm rounded-2xl p-3.5 space-y-2.5 shadow-2xs">
+        <div>
+          <label class="text-[11px] font-bold text-ink block mb-1">आपका नाम (Your Name)</label>
+          <input id="pickup-name" type="text" placeholder="उदाहरण: आयशा खान" class="w-full bg-cream border border-borderWarm rounded-xl px-3 py-2 text-xs" />
+        </div>
+        <div>
+          <label class="text-[11px] font-bold text-ink block mb-1">मोबाइल / WhatsApp नंबर</label>
+          <input id="pickup-phone" type="tel" placeholder="10 अंकों का मोबाइल नंबर" class="w-full bg-cream border border-borderWarm rounded-xl px-3 py-2 text-xs" />
+        </div>
+        <div>
+          <label class="text-[11px] font-bold text-ink block mb-1">सिलाई या कढ़ाई का विवरण</label>
+          <input id="pickup-service" type="text" placeholder="जैसे: 2 अस्तर सूट, 1 ब्लाउज़ ज़री वर्क" class="w-full bg-cream border border-borderWarm rounded-xl px-3 py-2 text-xs" />
+        </div>
+        <div>
+          <label class="text-[11px] font-bold text-ink block mb-1">जयपुर का पूरा पता (Address & Landmark)</label>
+          <textarea id="pickup-address" rows="2" placeholder="मकान नंबर, कॉलोनी, नज़दीकी लैंडमार्क, जयपुर" class="w-full bg-cream border border-borderWarm rounded-xl px-3 py-2 text-xs"></textarea>
+        </div>
+        <button onclick="submitRapidoPickup()" class="w-full bg-brand hover:bg-brandDark text-white font-bold text-xs py-3 rounded-xl flex items-center justify-center gap-2 shadow">
+          <i class="fa-brands fa-whatsapp text-base"></i>
+          <span>Book 2-Hr Pickup on WhatsApp</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 6: TRACK ORDER STATUS ==================== -->
+    <section id="view-track" class="hidden view-animate px-3 pt-3 pb-20 space-y-3">
+      <div class="flex items-center gap-2">
+        <button onclick="navigateTo('shop')" class="w-8 h-8 rounded-full bg-white border border-borderWarm flex items-center justify-center text-xs">
+          <i class="fa-solid fa-arrow-left"></i>
+        </button>
+        <div>
+          <h2 class="font-serif font-bold text-base text-ink">Track Order Status</h2>
+          <p class="text-[11px] text-muted">अपनी Permanent Customer ID (जैसे FLT-1001) या मोबाइल नंबर डालें</p>
+        </div>
+      </div>
+
+      <div class="bg-white border border-borderWarm rounded-2xl p-3.5 space-y-2.5">
+        <div class="flex gap-2">
+          <input id="track-query-input" type="text" placeholder="FLT-1001 या मोबाइल नंबर..." class="flex-1 bg-cream border border-borderWarm rounded-xl px-3 py-2 text-xs font-semibold uppercase" />
+          <button onclick="runOrderTrack()" class="bg-maroon text-white font-bold text-xs px-4 py-2 rounded-xl">Check</button>
+        </div>
+        <div id="track-result-box" class="pt-1"></div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 7: OWNER LOGIN & 2 SECURITY QUESTIONS ==================== -->
+    <section id="view-admin-login" class="hidden view-animate px-3 pt-4 pb-20">
+      <div class="bg-white border border-borderWarm rounded-2xl p-4 space-y-3 shadow-2xs">
+        <div class="flex items-center justify-between">
+          <button onclick="navigateTo('shop')" class="text-xs font-bold text-muted flex items-center gap-1">
+            <i class="fa-solid fa-arrow-left"></i> Storefront
+          </button>
+          <span class="text-[10px] font-bold uppercase tracking-wider text-maroon">Owner Security Gate</span>
+        </div>
+
+        <div id="pin-login-box" class="space-y-3 pt-1">
+          <div class="text-center">
+            <div class="w-11 h-11 rounded-full bg-maroon text-white mx-auto flex items-center justify-center mb-2">
+              <i class="fa-solid fa-lock"></i>
+            </div>
+            <h2 class="font-serif font-bold text-base text-ink">Firdous Ladies Tailor Admin</h2>
+            <p class="text-[11px] text-muted">अपना Owner PIN डालें</p>
+          </div>
+          <input id="admin-pin-input" type="password" inputmode="numeric" maxlength="6" placeholder="••••" class="w-full bg-cream border border-borderWarm rounded-xl px-3 py-2.5 text-center text-lg font-extrabold tracking-[0.4em]" />
+          <button onclick="verifyAdminPin()" class="w-full bg-brand hover:bg-brandDark text-white font-bold text-xs py-3 rounded-xl shadow">Unlock Owner Mode</button>
+          <button onclick="toggleSecurityResetBox(true)" class="w-full text-[11px] font-bold text-maroon underline pt-1">PIN भूल गए? 2 सिक्योरिटी सवालों से बदलें</button>
+        </div>
+
+        <div id="security-reset-box" class="hidden space-y-2.5 pt-1">
+          <h3 class="font-bold text-xs text-maroon">2 Security Questions Verification</h3>
+          <div>
+            <label id="login-sec-q1-label" class="text-[11px] font-bold text-ink block mb-1">1. Question 1</label>
+            <input id="login-sec-a1-input" type="text" placeholder="पहला जवाब लिखें..." class="w-full bg-cream border border-borderWarm rounded-xl px-3 py-2 text-xs" />
+          </div>
+          <div>
+            <label id="login-sec-q2-label" class="text-[11px] font-bold text-ink block mb-1">2. Question 2</label>
+            <input id="login-sec-a2-input" type="text" placeholder="दूसरा जवाब लिखें..." class="w-full bg-cream border border-borderWarm rounded-xl px-3 py-2 text-xs" />
+          </div>
+          <div>
+            <label class="text-[11px] font-bold text-brand block mb-1">नया PIN सेट करें (4-6 अंक)</label>
+            <input id="login-new-pin-input" type="password" inputmode="numeric" maxlength="6" placeholder="नया PIN" class="w-full bg-cream border border-borderWarm rounded-xl px-3 py-2 text-xs font-bold" />
+          </div>
+          <div class="grid grid-cols-2 gap-2 pt-1">
+            <button onclick="toggleSecurityResetBox(false)" class="bg-cream border border-borderWarm text-ink font-bold text-xs py-2.5 rounded-xl">Cancel</button>
+            <button onclick="resetPinWithSecurityQuestions()" class="bg-maroon text-white font-bold text-xs py-2.5 rounded-xl">Reset PIN</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 8: UNIFIED OWNER WORKSPACE ==================== -->
+    <section id="view-admin-workspace" class="hidden view-animate pb-20">
+      <div class="bg-white border-b border-borderWarm px-3 py-2 flex items-center justify-between">
+        <div>
+          <h2 id="admin-section-title" class="font-serif font-bold text-sm text-maroon">Customer Chat & Digital Bill</h2>
+          <p class="text-[10px] text-muted">Firdous Ladies Tailor • Owner Mode</p>
+        </div>
+        <button onclick="navigateTo('shop')" class="bg-cream border border-borderWarm text-ink text-[11px] font-bold px-2.5 py-1 rounded-full flex items-center gap-1">
+          <i class="fa-solid fa-store text-brand"></i>
+          <span>Store Home</span>
+        </button>
+      </div>
+
+      <!-- TAB A: WHATSAPP-STYLE CUSTOMER CHAT & SMART BILL BUILDER -->
+      <div id="admin-tab-khata" class="p-3 space-y-3">
+        <!-- Customer List View -->
+        <div id="khata-list-view" class="space-y-2.5">
+          <button onclick="openNewCustomerForm()" class="w-full bg-brand hover:bg-brandDark text-white font-extrabold text-xs py-3 px-4 rounded-xl shadow flex items-center justify-center gap-2">
+            <i class="fa-solid fa-user-plus text-sm"></i>
+            <span>+ नया कस्टमर जोड़ें (Add New Customer & Bill)</span>
+          </button>
+          <div class="relative">
+            <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-muted text-xs"></i>
+            <input id="khata-search-input" type="text" oninput="renderKhataList()" placeholder="पुराने ग्राहक का नाम, फ़ोन या FLT-ID खोजें..." class="w-full bg-white border border-borderWarm rounded-xl pl-8 pr-3 py-2 text-xs" />
+          </div>
+          <div id="khata-customers-list" class="space-y-2"></div>
+        </div>
+
+        <!-- Add New Customer View (RCM Mobile Check First) -->
+        <div id="khata-new-customer-view" class="hidden bg-white border border-borderWarm rounded-2xl p-3.5 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <button onclick="showKhataSubView('list')" class="text-xs font-bold text-muted"><i class="fa-solid fa-arrow-left"></i> Back</button>
+            <span id="next-flt-id-badge" class="text-[11px] font-extrabold bg-amber-100 text-maroon px-2.5 py-0.5 rounded-full">FLT-1003</span>
+          </div>
+          <div>
+            <label class="text-[10.5px] font-bold text-ink block mb-1">1. पहले मोबाइल / WhatsApp नंबर डालें (RCM Check)</label>
+            <input id="new-cust-phone" type="tel" oninput="checkExistingCustomerPhone(this.value)" placeholder="10 अंकों का मोबाइल नंबर लिखें..." class="w-full bg-cream border border-borderWarm rounded-xl px-3 py-2 text-xs font-bold" />
+          </div>
+          <div id="rcm-existing-phone-alert" class="hidden bg-amber-50 border border-amber-300 rounded-xl p-2.5 space-y-2"></div>
+          <div>
+            <label class="text-[10.5px] font-bold text-ink block mb-1">2. ग्राहक का नाम (Customer Name)</label>
+            <input id="new-cust-name" type="text" placeholder="Customer Name (ग्राहक का नाम)" class="w-full bg-cream border border-borderWarm rounded-xl px-3 py-2 text-xs" />
+          </div>
+          <textarea id="new-cust-note" rows="2" placeholder="Initial Suit Naap or Order Details (Optional)..." class="w-full bg-cream border border-borderWarm rounded-xl px-3 py-2 text-xs"></textarea>
+          <button onclick="createNewCustomerRecord()" class="w-full bg-emerald-700 text-white font-bold text-xs py-3 rounded-xl shadow">Create Customer & Open Bill →</button>
+        </div>
+
+        <!-- WhatsApp-Like Customer Chat Thread View -->
+        <div id="khata-chat-view" class="hidden bg-[#ECE5DD] border border-borderWarm rounded-2xl overflow-hidden flex flex-col min-h-[72vh]">
+          <div class="bg-[#075E54] text-white px-3 py-2.5 flex items-center justify-between">
+            <div class="flex items-center gap-2 min-w-0">
+              <button onclick="showKhataSubView('list')" class="text-white p-1"><i class="fa-solid fa-arrow-left"></i></button>
+              <div id="chat-cust-avatar" class="w-8 h-8 rounded-full bg-emerald-200 text-[#075E54] font-extrabold text-xs flex items-center justify-center shrink-0">AK</div>
+              <div class="min-w-0">
+                <h3 id="chat-cust-name" class="font-bold text-xs truncate">Ayesha Khan</h3>
+                <p id="chat-cust-meta" class="text-[10px] text-emerald-100 truncate">FLT-1001 • 9829011223</p>
+              </div>
+            </div>
+            <button onclick="openBillBuilderFromChat()" class="bg-white text-[#075E54] font-extrabold text-[11px] px-2.5 py-1 rounded-lg shadow-2xs shrink-0 flex items-center gap-1">
+              <i class="fa-solid fa-receipt"></i>
+              <span>Bill & Naap</span>
+            </button>
+          </div>
+
+          <!-- Quick Direct Search Bar inside Customer Chat to Jump Straight to Bill with Item -->
+          <div class="bg-white/95 px-2.5 py-2 border-b border-black/10 flex items-center gap-1.5">
+            <div class="relative flex-1">
+              <i class="fa-solid fa-magnifying-glass absolute left-2.5 top-1/2 -translate-y-1/2 text-muted text-[11px]"></i>
+              <input id="chat-quick-bill-search" type="text" oninput="quickSearchFromChatToBill(this.value)" placeholder="बिल बनाने के लिए डिज़ाइन या कोड (ST-301 / AC-101) खोजें..." class="w-full bg-cream border border-borderWarm rounded-full pl-7 pr-2.5 py-1.5 text-[11px] font-medium" />
+            </div>
+            <button onclick="openBillBuilderFromChat()" class="bg-brand text-white text-[10.5px] font-bold px-2.5 py-1.5 rounded-full shrink-0">+ Bill</button>
+          </div>
+
+          <div id="chat-messages-feed" class="flex-1 p-3 space-y-2 overflow-y-auto max-h-[48vh]"></div>
+
+          <div class="bg-[#F0F0F0] p-2 space-y-1.5 border-t border-black/10">
+            <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+              <button onclick="openBillBuilderFromChat()" class="shrink-0 bg-white border border-black/10 text-[10.5px] font-bold text-[#075E54] px-2.5 py-1 rounded-full">+ Make Bill</button>
+              <button onclick="sendQuickChatPreset('Ready for Delivery: आपका सूट तैयार हो गया है, आप कभी भी ले जा सकती हैं या Rapido से मंगवा सकती हैं।')" class="shrink-0 bg-white border border-black/10 text-[10.5px] font-semibold text-ink px-2.5 py-1 rounded-full">✓ Ready for Delivery</button>
+              <button onclick="sendQuickChatPreset('सिलाई और कढ़ाई का काम शुरू हो गया है।')" class="shrink-0 bg-white border border-black/10 text-[10.5px] font-semibold text-ink px-2.5 py-1 rounded-full">✂️ Stitching Started</button>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <label title="Camera se Photo" class="w-9 h-9 rounded-full bg-white text-maroon flex items-center justify-center cursor-pointer shrink-0 shadow-2xs">
+                <i class="fa-solid fa-camera text-xs"></i>
+                <input type="file" accept="image/*" capture="environment" onchange="sendPhotoInCustomerChat(this)" class="hidden" />
+              </label>
+              <label title="Gallery se Photo" class="w-9 h-9 rounded-full bg-white text-muted flex items-center justify-center cursor-pointer shrink-0 shadow-2xs">
+                <i class="fa-regular fa-image text-xs"></i>
+                <input type="file" accept="image/*" onchange="sendPhotoInCustomerChat(this)" class="hidden" />
+              </label>
+              <input id="chat-text-input" type="text" placeholder="मैसेज या नाप लिखें..." class="flex-1 bg-white rounded-full px-3.5 py-2 text-xs focus:outline-none" />
+              <button onclick="sendTextInCustomerChat()" class="w-9 h-9 rounded-full bg-[#075E54] text-white flex items-center justify-center shrink-0 shadow">
+                <i class="fa-solid fa-paper-plane text-xs"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Customer Profile, Smart Bill Builder & Auto-Discount Receipt -->
+        <div id="khata-receipt-view" class="hidden space-y-3">
+          <div class="flex items-center justify-between">
+            <button onclick="showKhataSubView('chat')" class="text-xs font-bold text-[#075E54] flex items-center gap-1">
+              <i class="fa-solid fa-arrow-left"></i> Back to Chat
+            </button>
+            <span id="receipt-cust-id-pill" class="text-[11px] font-extrabold bg-maroon text-white px-2.5 py-0.5 rounded-full">FLT-1001</span>
+          </div>
+
+          <div class="bg-white border border-borderWarm rounded-2xl p-3 flex items-center justify-between">
+            <div>
+              <h3 id="receipt-cust-name" class="font-bold text-sm text-ink">Ayesha Khan</h3>
+              <p id="receipt-cust-phone" class="text-[11px] text-muted">9829011223</p>
+            </div>
+            <select id="receipt-status-select" onchange="updateCustomerStatus(this.value)" class="bg-cream border border-borderWarm rounded-lg px-2 py-1 text-[11px] font-bold text-maroon">
+              <option value="Order Received">Order Received</option>
+              <option value="Cutting & Stitching">Cutting & Stitching</option>
+              <option value="Zari Handwork">Zari Handwork</option>
+              <option value="Ready for Delivery">Ready for Delivery</option>
+              <option value="Delivered">Delivered</option>
+            </select>
+          </div>
+
+          <!-- SMART BILL BUILDER (PICK FROM STITCHING RATES / READYMADE / CODE / SEARCH WITH PHOTOS) -->
+          <div class="bg-white border-2 border-maroon/20 rounded-2xl p-3 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <p class="text-xs font-extrabold text-maroon flex items-center gap-1.5">
+                <i class="fa-solid fa-wand-magic-sparkles text-brand"></i>
+                <span>वेबसाइट से डिज़ाइन / सिलाई रेट जोड़ें</span>
+              </p>
+              <button onclick="toggleBillPickerDrawer()" class="bg-cream border border-borderWarm text-maroon text-[10.5px] font-bold px-2.5 py-1 rounded-full">
+                सभी फोटो लिस्ट
+              </button>
+            </div>
+
+            <div class="flex gap-1.5 w-full">
+              <input id="bill-code-search" type="text" oninput="filterBillPickerSuggestions()" onfocus="openBillPickerDrawer()" placeholder="कोड (ST-301 / AC-101) या नाम लिखें..." class="flex-1 min-w-0 bg-cream border border-borderWarm rounded-xl px-2.5 py-2 text-xs font-semibold" />
+              <button onclick="searchAndHighlightBillItem()" class="bg-brand text-white font-bold text-xs px-3 py-2 rounded-xl shrink-0 flex items-center gap-1 shadow-2xs">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <span>Search</span>
+              </button>
+            </div>
+
+            <div id="bill-picker-drawer" class="bg-cream border border-borderWarm rounded-xl p-2 space-y-2">
+              <div class="grid grid-cols-3 gap-1 bg-white p-1 rounded-lg border border-borderWarm">
+                <button id="bp-tab-all" onclick="setBillPickerTab('all')" class="py-1 text-[10.5px] font-bold rounded bg-maroon text-white">All (सब)</button>
+                <button id="bp-tab-stitching" onclick="setBillPickerTab('stitching')" class="py-1 text-[10.5px] font-bold rounded text-ink">सिलाई रेट</button>
+                <button id="bp-tab-readymade" onclick="setBillPickerTab('readymade')" class="py-1 text-[10.5px] font-bold rounded text-ink">रेडीमेड</button>
+              </div>
+              <div id="bill-picker-list" class="max-h-56 overflow-y-auto space-y-1.5 pr-0.5"></div>
+            </div>
+
+            <div class="pt-2 border-t border-borderWarm space-y-1.5">
+              <p class="text-[10.5px] font-bold text-muted">या कस्टम डिज़ाइन / अलग आइटम लिखें:</p>
+              <input id="bill-custom-name" type="text" placeholder="जैसे: कस्टम डिज़ाइन, लेस, लटकन" class="w-full bg-cream border border-borderWarm rounded-lg px-2.5 py-1.5 text-xs" />
+              <div class="flex gap-1.5 w-full">
+                <input id="bill-custom-price" type="number" placeholder="₹ रेट" class="flex-1 min-w-0 bg-cream border border-borderWarm rounded-lg px-2.5 py-1.5 text-xs font-bold" />
+                <button onclick="addCustomBillItem()" class="bg-ink text-white font-bold text-xs px-4 py-1.5 rounded-lg shrink-0">+ Add</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Selected Bill Items & Auto-Discount Calculator -->
+          <div class="bg-white border border-borderWarm rounded-2xl p-3 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-ink">चुने गए आइटम (<span id="bill-items-count">0</span>)</span>
+              <span class="text-xs font-extrabold text-muted">Full Total: ₹<span id="bill-items-subtotal">0</span></span>
+            </div>
+            <div id="bill-selected-items-list" class="space-y-1.5"></div>
+
+            <div class="grid grid-cols-3 gap-2 pt-2 border-t border-borderWarm">
+              <div>
+                <label class="text-[10px] font-bold text-muted block">Final Bill (₹)</label>
+                <input id="bill-final-input" type="number" oninput="recalcBillDiscountAndBalance()" class="w-full bg-cream border border-borderWarm rounded-lg px-2 py-1.5 text-xs font-extrabold text-ink mt-0.5" />
+              </div>
+              <div>
+                <label class="text-[10px] font-bold text-muted block">Advance (₹)</label>
+                <input id="bill-adv-input" type="number" oninput="recalcBillDiscountAndBalance()" class="w-full bg-cream border border-borderWarm rounded-lg px-2 py-1.5 text-xs font-extrabold text-emerald-700 mt-0.5" />
+              </div>
+              <div>
+                <label class="text-[10px] font-bold text-muted block">Balance Due</label>
+                <div id="bill-balance-display" class="w-full bg-rose-50 border border-brand/25 rounded-lg px-2 py-1.5 text-xs font-extrabold text-brand mt-0.5">₹0</div>
+              </div>
+            </div>
+
+            <div id="bill-auto-discount-banner" class="hidden bg-emerald-50 border border-emerald-200 rounded-xl px-3 py-2 flex items-center justify-between text-xs">
+              <span class="font-bold text-emerald-900">🎁 हमारी तरफ़ से छूट (Special Discount):</span>
+              <span id="bill-auto-discount-text" class="font-extrabold text-emerald-700">0% OFF (-₹0)</span>
+            </div>
+
+            <div>
+              <label class="text-[10.5px] font-bold text-muted block mb-1">Suit Naap / Stitching Notes (नाप लिखें)</label>
+              <textarea id="bill-naap-notes" rows="2" onchange="saveCustomerNaapNotes(this.value)" placeholder="Length, Chest, Waist, Hip, Sleeve, Neck..." class="w-full bg-cream border border-borderWarm rounded-xl px-2.5 py-1.5 text-xs"></textarea>
+            </div>
+
+            <!-- Send HD Receipt Photo Buttons (Personal WhatsApp & WhatsApp Business) -->
+            <div class="grid grid-cols-2 gap-2 pt-1">
+              <button onclick="shareBillImageAndText('personal')" class="bg-[#25D366] hover:bg-emerald-600 text-white font-extrabold text-[11px] py-2.5 px-2 rounded-xl flex items-center justify-center gap-1.5 shadow">
+                <i class="fa-brands fa-whatsapp text-sm"></i>
+                <span>WhatsApp पर रसीद</span>
+              </button>
+              <button onclick="shareBillImageAndText('business')" class="bg-[#075E54] hover:bg-emerald-900 text-white font-extrabold text-[11px] py-2.5 px-2 rounded-xl flex items-center justify-center gap-1.5 shadow">
+                <i class="fa-brands fa-whatsapp text-sm"></i>
+                <span>WA Business पर रसीद</span>
+              </button>
+            </div>
+            <button onclick="postBillBubbleInChatOnly()" class="w-full bg-cream border border-borderWarm text-maroon font-bold text-xs py-2 rounded-xl">
+              Save HD Receipt Photo in App Chat ✓
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB F: NEW PARTNER STORE CREATOR -->
+      <div id="admin-tab-stores" class="hidden p-3 space-y-3">
+        <div class="bg-white border border-borderWarm rounded-2xl p-3.5 space-y-2.5">
+          <h3 class="font-bold text-xs text-maroon flex items-center gap-1.5">
+            <i class="fa-solid fa-shop text-brand"></i>
+            <span>नया पार्टनर स्टोर बनाएं (Create Partner Store)</span>
+          </h3>
+          <p class="text-[11px] text-muted">यहाँ आप अपने भाई का ज़री-ज़रदोज़ी वर्क स्टोर या कोई भी नया पार्टनर स्टोर जोड़ सकते हैं, जो स्टोरफ्रंट की कैटेगरी और कैटलॉग में भी दिखेगा।</p>
+          <input id="new-store-name" type="text" placeholder="स्टोर का नाम (जैसे: Imran Zari & Zardozi Arts)" class="w-full bg-cream border border-borderWarm rounded-xl px-3 py-2 text-xs font-bold" />
+          <div class="grid grid-cols-2 gap-2">
+            <input id="new-store-specialty" type="text" placeholder="स्पेशलिटी (जैसे: Bridal Zari Work)" class="bg-cream border border-borderWarm rounded-xl px-3 py-2 text-xs" />
+            <input id="new-store-phone" type="tel" placeholder="WhatsApp नंबर" class="bg-cream border border-borderWarm rounded-xl px-3 py-2 text-xs" />
+          </div>
+          <input id="new-store-address" type="text" placeholder="दुकान का पता (Jaipur)" class="w-full bg-cream border border-borderWarm rounded-xl px-3 py-2 text-xs" />
+          <button onclick="createNewPartnerStore()" class="w-full bg-brand text-white font-bold text-xs py-2.5 rounded-xl shadow-2xs">+ Create Partner Store</button>
+        </div>
+
+        <div class="space-y-2">
+          <h4 class="font-bold text-xs text-ink px-1">Active Partner Stores (<span id="partner-stores-count">0</span>)</h4>
+          <div id="partner-stores-list" class="space-y-2"></div>
+        </div>
+      </div>
+
+      <!-- TAB B: ADD & EDIT CATALOG DESIGNS -->
+      <div id="admin-tab-catalog" class="hidden p-3 space-y-3">
+        <div class="bg-white border border-borderWarm rounded-2xl p-3 space-y-2">
+          <div class="flex items-center justify-between">
+            <h3 class="font-bold text-xs text-ink">One-Box Smart Catalog Adder</h3>
+            <button onclick="pasteSampleProduct()" class="text-[10.5px] font-bold text-brand underline">Paste Sample</button>
+          </div>
+          <textarea id="smart-paste-box" rows="2" oninput="autoParseSmartPaste(this.value)" placeholder="Meesho ya WhatsApp Business se copy kiya hua text yahan paste karein..." class="w-full bg-cream border border-borderWarm rounded-xl px-2.5 py-1.5 text-xs"></textarea>
+          <div class="grid grid-cols-2 gap-2">
+            <input id="new-prod-title" type="text" placeholder="Product Title" class="bg-cream border border-borderWarm rounded-xl px-2.5 py-1.5 text-xs" />
+            <input id="new-prod-price" type="number" placeholder="Price (₹)" class="bg-cream border border-borderWarm rounded-xl px-2.5 py-1.5 text-xs font-bold" />
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <select id="new-prod-cat" class="bg-cream border border-borderWarm rounded-xl px-2.5 py-1.5 text-xs font-semibold"></select>
+            <input id="new-prod-fabric" type="text" placeholder="Fabric & Sizes" class="bg-cream border border-borderWarm rounded-xl px-2.5 py-1.5 text-xs" />
+          </div>
+          <input id="new-prod-desc" type="text" placeholder="Clean Description" class="w-full bg-cream border border-borderWarm rounded-xl px-2.5 py-1.5 text-xs" />
+          <div class="grid grid-cols-3 gap-1.5">
+            <label class="bg-rose-50 border border-dashed border-brand rounded-xl py-2 px-1.5 text-center text-[10.5px] font-bold text-brand cursor-pointer flex items-center justify-center gap-1">
+              <i class="fa-solid fa-camera"></i>
+              <span>Camera</span>
+              <input type="file" accept="image/*,video/*" capture="environment" onchange="handleNewProductFiles(this)" class="hidden" />
+            </label>
+            <label class="bg-cream border border-dashed border-maroon rounded-xl py-2 px-1.5 text-center text-[10.5px] font-bold text-maroon cursor-pointer flex items-center justify-center gap-1">
+              <i class="fa-regular fa-images"></i>
+              <span id="new-prod-photo-label">Gallery</span>
+              <input type="file" accept="image/*,video/*" multiple onchange="handleNewProductFiles(this)" class="hidden" />
+            </label>
+            <button onclick="publishNewProduct()" class="bg-brand text-white font-bold text-xs py-2 rounded-xl shadow-2xs">Publish ↑</button>
+          </div>
+        </div>
+
+        <div class="space-y-2">
+          <div class="flex items-center justify-between px-1">
+            <h3 class="font-bold text-xs text-ink">Manage Store Designs (<span id="admin-prod-count">0</span>)</h3>
+            <span class="text-[10px] text-muted">पेंसिल पर टैप करके फोटो जोड़ें/हटाएं</span>
+          </div>
+          <div id="admin-products-list" class="space-y-2"></div>
+        </div>
+
+        <!-- Multi-Photo Product Editor Modal -->
+        <div id="edit-product-modal" class="hidden fixed inset-0 z-50 bg-cream overflow-y-auto pb-20">
+          <div class="max-w-[480px] mx-auto bg-white min-h-screen">
+            <div class="sticky top-0 z-20 bg-maroon text-white px-3 py-2.5 flex items-center justify-between">
+              <button onclick="closeEditProductModal()" class="text-xs font-bold flex items-center gap-1">
+                <i class="fa-solid fa-arrow-left"></i> Back
+              </button>
+              <span class="text-xs font-bold">Edit Product & Multi-Photos</span>
+              <button onclick="saveEditedProduct()" class="bg-brand text-white text-xs font-bold px-3 py-1 rounded-full">Save</button>
+            </div>
+            <div class="p-3.5 space-y-3">
+              <div>
+                <div class="flex items-center justify-between mb-2">
+                  <label class="text-xs font-bold text-ink">Design Photos (<span id="edit-photo-count">0</span>)</label>
+                  <div class="flex items-center gap-1.5">
+                    <label class="bg-brand text-white text-[10.5px] font-bold px-2.5 py-1.5 rounded-full cursor-pointer flex items-center gap-1">
+                      <i class="fa-solid fa-camera"></i>
+                      <span>Camera</span>
+                      <input type="file" accept="image/*,video/*" capture="environment" onchange="addMorePhotosToEditingProduct(this)" class="hidden" />
+                    </label>
+                    <label class="bg-maroon text-white text-[10.5px] font-bold px-2.5 py-1.5 rounded-full cursor-pointer flex items-center gap-1">
+                      <i class="fa-regular fa-images"></i>
+                      <span>+ Gallery</span>
+                      <input type="file" accept="image/*,video/*" multiple onchange="addMorePhotosToEditingProduct(this)" class="hidden" />
+                    </label>
+                  </div>
+                </div>
+                <div id="edit-photos-grid" class="grid grid-cols-3 gap-2"></div>
+              </div>
+              <div class="grid grid-cols-2 gap-2">
+                <div>
+                  <label class="text-[10.5px] font-bold text-muted">Design Code</label>
+                  <input id="edit-prod-code" type="text" class="w-full bg-cream border border-borderWarm rounded-xl px-3 py-2 text-xs font-bold mt-0.5" />
+                </div>
+                <div>
+                  <label class="text-[10.5px] font-bold text-muted">Price (₹)</label>
+                  <input id="edit-prod-price" type="number" class="w-full bg-cream border border-borderWarm rounded-xl px-3 py-2 text-xs font-bold mt-0.5" />
+                </div>
+              </div>
+              <div>
+                <label class="text-[10.5px] font-bold text-muted">Product Title</label>
+                <input id="edit-prod-title" type="text" class="w-full bg-cream border border-borderWarm rounded-xl px-3 py-2 text-xs font-semibold mt-0.5" />
+              </div>
+              <div>
+                <label class="text-[10.5px] font-bold text-muted">Category</label>
+                <select id="edit-prod-cat" class="w-full bg-cream border border-borderWarm rounded-xl px-3 py-2 text-xs font-semibold mt-0.5"></select>
+              </div>
+              <div>
+                <label class="text-[10.5px] font-bold text-muted">Fabric & Sizes</label>
+                <input id="edit-prod-fabric" type="text" class="w-full bg-cream border border-borderWarm rounded-xl px-3 py-2 text-xs mt-0.5" />
+              </div>
+              <div>
+                <label class="text-[10.5px] font-bold text-muted">Full Description</label>
+                <textarea id="edit-prod-desc" rows="3" class="w-full bg-cream border border-borderWarm rounded-xl px-3 py-2 text-xs mt-0.5"></textarea>
+              </div>
+              <button onclick="saveEditedProduct()" class="w-full bg-brand text-white font-bold text-xs py-3 rounded-xl shadow">Save Changes & Return</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB C: 16:9 BANNERS & 9:16 REELS -->
+      <div id="admin-tab-media" class="hidden p-3 space-y-3">
+        <div class="bg-white border border-borderWarm rounded-2xl p-3 space-y-2.5">
+          <h3 class="font-bold text-xs text-ink">Add 16:9 Top Offer Banner / YouTube</h3>
+          <input id="new-banner-caption" type="text" placeholder="1-Line Offer Caption (उदा. Flat 20% OFF Suits)" class="w-full bg-cream border border-borderWarm rounded-xl px-3 py-2 text-xs" />
+          <div class="flex gap-2">
+            <input id="new-banner-yt" type="url" placeholder="Paste YouTube Link..." class="flex-1 bg-cream border border-borderWarm rounded-xl px-3 py-2 text-xs" />
+            <button onclick="addYouTubeBanner()" class="bg-maroon text-white font-bold text-xs px-3 py-2 rounded-xl">Add YT</button>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <label class="bg-rose-50 border border-dashed border-brand rounded-xl py-2.5 text-center text-[11px] font-bold text-brand cursor-pointer flex items-center justify-center gap-1.5">
+              <i class="fa-solid fa-camera"></i>
+              <span>Camera (16:9)</span>
+              <input type="file" accept="image/*,video/*" capture="environment" onchange="handleUploadBannerMedia(this)" class="hidden" />
+            </label>
+            <label class="bg-cream border border-dashed border-maroon rounded-xl py-2.5 text-center text-[11px] font-bold text-maroon cursor-pointer flex items-center justify-center gap-1.5">
+              <i class="fa-regular fa-images"></i>
+              <span>Gallery (16:9)</span>
+              <input type="file" accept="image/*,video/*" onchange="handleUploadBannerMedia(this)" class="hidden" />
+            </label>
+          </div>
+          <div id="admin-banners-list" class="space-y-2 pt-1"></div>
+        </div>
+
+        <div class="bg-white border border-borderWarm rounded-2xl p-3 space-y-2.5">
+          <h3 class="font-bold text-xs text-ink">Post 9:16 Video Reel</h3>
+          <div class="grid grid-cols-3 gap-2">
+            <input id="new-reel-title" type="text" placeholder="Reel Title" class="col-span-2 bg-cream border border-borderWarm rounded-xl px-3 py-2 text-xs" />
+            <input id="new-reel-price" type="number" placeholder="Price ₹" class="bg-cream border border-borderWarm rounded-xl px-2.5 py-2 text-xs font-bold" />
+          </div>
+          <input id="new-reel-yt" type="url" placeholder="YouTube Shorts Link (Optional)" class="w-full bg-cream border border-borderWarm rounded-xl px-3 py-2 text-xs" />
+          <div class="grid grid-cols-3 gap-1.5">
+            <label class="bg-rose-50 border border-dashed border-brand rounded-xl py-2 text-center text-[10.5px] font-bold text-brand cursor-pointer flex items-center justify-center gap-1">
+              <i class="fa-solid fa-video"></i>
+              <span>Camera</span>
+              <input type="file" accept="video/*,image/*" capture="environment" onchange="handleSelectReelFile(this)" class="hidden" />
+            </label>
+            <label class="bg-cream border border-dashed border-maroon rounded-xl py-2 text-center text-[10.5px] font-bold text-maroon cursor-pointer flex items-center justify-center gap-1">
+              <i class="fa-regular fa-images"></i>
+              <span>Gallery</span>
+              <input type="file" accept="video/*,image/*" onchange="handleSelectReelFile(this)" class="hidden" />
+            </label>
+            <button onclick="publishNewReel()" class="bg-brand text-white font-bold text-xs py-2 rounded-xl">Post Reel</button>
+          </div>
+          <div id="admin-reels-list" class="space-y-2 pt-1"></div>
+        </div>
+      </div>
+
+      <!-- TAB D: STITCHING RATES & CATEGORIES EDITOR (FULL CATALOGUE LIKE READYMADE) -->
+      <div id="admin-tab-rates" class="hidden p-3 space-y-3">
+        <div class="bg-white border border-borderWarm rounded-2xl p-3 space-y-2">
+          <h3 class="font-bold text-xs text-ink">Store Categories</h3>
+          <div class="flex gap-2">
+            <input id="new-cat-name" type="text" placeholder="New Category Name..." class="flex-1 bg-cream border border-borderWarm rounded-xl px-3 py-2 text-xs" />
+            <button onclick="addNewCategory()" class="bg-brand text-white font-bold text-xs px-4 py-2 rounded-xl">Add</button>
+          </div>
+          <div id="admin-categories-pills" class="flex flex-wrap gap-1.5 pt-1"></div>
+        </div>
+
+        <div class="bg-white border border-borderWarm rounded-2xl p-3 space-y-2.5">
+          <h3 class="font-bold text-xs text-ink">Stitching Rate Catalogue (कैटेगरी, मल्टी-फोटो/वीडियो और कपड़ा डिटेल)</h3>
+          <div class="space-y-2 bg-cream border border-borderWarm rounded-xl p-2.5">
+            <div class="grid grid-cols-3 gap-1.5">
+              <input id="new-rate-name" type="text" placeholder="डिज़ाइन का नाम (जैसे: शरारा सूट)..." class="col-span-2 bg-white border border-borderWarm rounded-lg px-2.5 py-1.5 text-xs font-semibold" />
+              <input id="new-rate-price" type="number" placeholder="₹ रेट" class="bg-white border border-borderWarm rounded-lg px-2.5 py-1.5 text-xs font-bold" />
+            </div>
+            <div class="grid grid-cols-2 gap-1.5">
+              <select id="new-rate-cat" class="bg-white border border-borderWarm rounded-lg px-2.5 py-1.5 text-xs font-bold text-maroon"></select>
+              <input id="new-rate-days" type="text" placeholder="समय (जैसे: 3–4 Days)" class="bg-white border border-borderWarm rounded-lg px-2.5 py-1.5 text-xs" />
+            </div>
+            <input id="new-rate-fabric-req" type="text" placeholder="कपड़ा कितना लाना है? (उदा: कुर्ती 2.5m + सलवार 2.5m + अस्तर 2m)" class="w-full bg-white border border-borderWarm rounded-lg px-2.5 py-1.5 text-xs" />
+            <textarea id="new-rate-details" rows="2" placeholder="डिज़ाइन डिटेल (गला, आस्तीन, Instagram ट्रेंडिंग सूट नोट्स)..." class="w-full bg-white border border-borderWarm rounded-lg px-2.5 py-1.5 text-xs"></textarea>
+            <div class="grid grid-cols-3 gap-1.5">
+              <label class="bg-rose-50 border border-dashed border-brand rounded-lg py-2 px-1.5 text-center text-[10.5px] font-bold text-brand cursor-pointer flex items-center justify-center gap-1">
+                <i class="fa-solid fa-camera"></i>
+                <span>Camera</span>
+                <input type="file" accept="image/*,video/*" capture="environment" onchange="handleNewRateMediaSelect(this)" class="hidden" />
+              </label>
+              <label class="bg-white border border-dashed border-maroon rounded-lg py-2 px-1.5 text-center text-[10.5px] font-bold text-maroon cursor-pointer flex items-center justify-center gap-1">
+                <i class="fa-regular fa-images"></i>
+                <span id="new-rate-media-label">Gallery (Multi)</span>
+                <input type="file" accept="image/*,video/*" multiple onchange="handleNewRateMediaSelect(this)" class="hidden" />
+              </label>
+              <button onclick="addNewRateService()" class="bg-brand text-white font-bold text-xs py-2 rounded-lg">+ Publish</button>
+            </div>
+          </div>
+          <div class="flex items-center justify-between px-1 pt-1">
+            <span class="text-xs font-bold text-ink">Manage Stitching Designs (<span id="admin-rates-count">0</span>)</span>
+            <span class="text-[10px] text-muted">पेंसिल दबाकर पूरा एडिट व मल्टी-फोटो करें</span>
+          </div>
+          <div id="admin-rates-list" class="space-y-2"></div>
+        </div>
+
+        <!-- Full Stitching Design Editor Modal (Multi-Photo/Video + Category + Full Details) -->
+        <div id="edit-rate-modal" class="hidden fixed inset-0 z-50 bg-cream overflow-y-auto pb-20">
+          <div class="max-w-[480px] mx-auto bg-white min-h-screen">
+            <div class="sticky top-0 z-20 bg-maroon text-white px-3 py-2.5 flex items-center justify-between">
+              <button onclick="closeEditRateModal()" class="text-xs font-bold flex items-center gap-1">
+                <i class="fa-solid fa-arrow-left"></i> Back
+              </button>
+              <span class="text-xs font-bold">Edit Stitching Design & Multi-Media</span>
+              <button onclick="saveEditedRate()" class="bg-brand text-white text-xs font-bold px-3 py-1 rounded-full">Save</button>
+            </div>
+            <div class="p-3.5 space-y-3">
+              <div>
+                <div class="flex items-center justify-between mb-2">
+                  <label class="text-xs font-bold text-ink">Photos & Videos (<span id="edit-rate-media-count">0</span>)</label>
+                  <div class="flex items-center gap-1.5">
+                    <label class="bg-brand text-white text-[10.5px] font-bold px-2.5 py-1.5 rounded-full cursor-pointer flex items-center gap-1">
+                      <i class="fa-solid fa-camera"></i>
+                      <span>Camera</span>
+                      <input type="file" accept="image/*,video/*" capture="environment" onchange="addMoreMediaToEditingRate(this)" class="hidden" />
+                    </label>
+                    <label class="bg-maroon text-white text-[10.5px] font-bold px-2.5 py-1.5 rounded-full cursor-pointer flex items-center gap-1">
+                      <i class="fa-regular fa-images"></i>
+                      <span>+ Gallery</span>
+                      <input type="file" accept="image/*,video/*" multiple onchange="addMoreMediaToEditingRate(this)" class="hidden" />
+                    </label>
+                  </div>
+                </div>
+                <div id="edit-rate-media-grid" class="grid grid-cols-3 gap-2"></div>
+              </div>
+              <div class="grid grid-cols-2 gap-2">
+                <div>
+                  <label class="text-[10.5px] font-bold text-muted">Stitching Code</label>
+                  <input id="edit-rate-code" type="text" class="w-full bg-cream border border-borderWarm rounded-xl px-3 py-2 text-xs font-bold mt-0.5" />
+                </div>
+                <div>
+                  <label class="text-[10.5px] font-bold text-muted">Stitching Rate (₹)</label>
+                  <input id="edit-rate-price" type="number" class="w-full bg-cream border border-borderWarm rounded-xl px-3 py-2 text-xs font-bold mt-0.5" />
+                </div>
+              </div>
+              <div>
+                <label class="text-[10.5px] font-bold text-muted">Design Title (डिज़ाइन का नाम)</label>
+                <input id="edit-rate-name" type="text" class="w-full bg-cream border border-borderWarm rounded-xl px-3 py-2 text-xs font-semibold mt-0.5" />
+              </div>
+              <div class="grid grid-cols-2 gap-2">
+                <div>
+                  <label class="text-[10.5px] font-bold text-muted">Category (कैटेगरी चुनें)</label>
+                  <select id="edit-rate-cat" class="w-full bg-cream border border-borderWarm rounded-xl px-3 py-2 text-xs font-bold text-maroon mt-0.5"></select>
+                </div>
+                <div>
+                  <label class="text-[10.5px] font-bold text-muted">Delivery Time (समय)</label>
+                  <input id="edit-rate-days" type="text" class="w-full bg-cream border border-borderWarm rounded-xl px-3 py-2 text-xs mt-0.5" />
+                </div>
+              </div>
+              <div>
+                <label class="text-[10.5px] font-bold text-muted">कपड़ा कितना लाना है (Fabric Required)</label>
+                <input id="edit-rate-fabric" type="text" class="w-full bg-cream border border-borderWarm rounded-xl px-3 py-2 text-xs mt-0.5" />
+              </div>
+              <div>
+                <label class="text-[10.5px] font-bold text-muted">Full Design Details (पूरी डिटेल)</label>
+                <textarea id="edit-rate-details" rows="3" class="w-full bg-cream border border-borderWarm rounded-xl px-3 py-2 text-xs mt-0.5"></textarea>
+              </div>
+              <button onclick="saveEditedRate()" class="w-full bg-brand text-white font-bold text-xs py-3 rounded-xl shadow">Save Stitching Changes & Return</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB E: SECURITY QUESTIONS & PIN SETTINGS -->
+      <div id="admin-tab-security" class="hidden p-3 space-y-3">
+        <div class="bg-white border border-borderWarm rounded-2xl p-3.5 space-y-2.5">
+          <h3 class="font-bold text-xs text-maroon flex items-center gap-1.5">
+            <i class="fa-solid fa-shield-halved text-brand"></i>
+            <span>Owner PIN & 2 Security Questions Settings</span>
+          </h3>
+          <p class="text-[11px] text-muted">आप जब चाहें यहां से अपने दोनों सिक्योरिटी सवाल, उनके जवाब और नया PIN बदल सकते हैं।</p>
+          <div>
+            <label class="text-[10.5px] font-bold text-ink">सवाल 1 (Security Question 1)</label>
+            <input id="set-sec-q1" type="text" class="w-full bg-cream border border-borderWarm rounded-xl px-3 py-2 text-xs mt-0.5" />
+          </div>
+          <div>
+            <label class="text-[10.5px] font-bold text-ink">जवाब 1 (Answer 1)</label>
+            <input id="set-sec-a1" type="text" class="w-full bg-cream border border-borderWarm rounded-xl px-3 py-2 text-xs mt-0.5" />
+          </div>
+          <div>
+            <label class="text-[10.5px] font-bold text-ink">सवाल 2 (Security Question 2)</label>
+            <input id="set-sec-q2" type="text" class="w-full bg-cream border border-borderWarm rounded-xl px-3 py-2 text-xs mt-0.5" />
+          </div>
+          <div>
+            <label class="text-[10.5px] font-bold text-ink">जवाब 2 (Answer 2)</label>
+            <input id="set-sec-a2" type="text" class="w-full bg-cream border border-borderWarm rounded-xl px-3 py-2 text-xs mt-0.5" />
+          </div>
+          <div>
+            <label class="text-[10.5px] font-bold text-brand">नया Owner PIN (4-6 अंक)</label>
+            <input id="set-owner-pin" type="password" inputmode="numeric" maxlength="6" placeholder="नया PIN लिखें" class="w-full bg-cream border border-borderWarm rounded-xl px-3 py-2 text-xs font-bold mt-0.5" />
+          </div>
+          <button onclick="saveSecuritySettingsFromDashboard()" class="w-full bg-maroon text-white font-bold text-xs py-3 rounded-xl">Save Security & PIN</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== BOTTOM NAVIGATION BAR (CUSTOMER VIEW) ==================== -->
+    <nav id="customer-bottom-nav" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[480px] z-40 bg-white border-t border-borderWarm grid grid-cols-5 py-1.5 text-[10px] font-semibold text-muted">
+      <button id="cnav-shop" onclick="navigateTo('shop'); setStoreMode('readymade')" class="flex flex-col items-center justify-center gap-0.5 text-brand font-bold">
+        <i class="fa-solid fa-store text-sm"></i>
+        <span>Shop</span>
+      </button>
+      <button id="cnav-stitching" onclick="navigateTo('shop'); setStoreMode('stitching')" class="flex flex-col items-center justify-center gap-0.5">
+        <i class="fa-solid fa-scissors text-sm"></i>
+        <span>Stitching</span>
+      </button>
+      <button id="cnav-reels" onclick="navigateTo('reels')" class="flex flex-col items-center justify-center gap-0.5">
+        <i class="fa-solid fa-clapperboard text-sm"></i>
+        <span>Reels</span>
+      </button>
+      <button id="cnav-pickup" onclick="navigateTo('pickup')" class="flex flex-col items-center justify-center gap-0.5">
+        <i class="fa-solid fa-motorcycle text-sm"></i>
+        <span>Pickup</span>
+      </button>
+      <button id="cnav-track" onclick="navigateTo('track')" class="flex flex-col items-center justify-center gap-0.5">
+        <i class="fa-solid fa-magnifying-glass text-sm"></i>
+        <span>Track</span>
+      </button>
+    </nav>
+
+    <!-- ==================== BOTTOM NAVIGATION BAR (ADMIN VIEW - EASY BUTTONS) ==================== -->
+    <nav id="admin-bottom-nav" class="hidden fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[480px] z-40 bg-white border-t-2 border-maroon/20 grid grid-cols-5 py-1.5 text-[10px] font-semibold text-muted">
+      <button id="anav-store" onclick="navigateTo('shop')" class="flex flex-col items-center justify-center gap-0.5 text-brand font-bold">
+        <i class="fa-solid fa-store text-sm"></i>
+        <span>Store</span>
+      </button>
+      <button id="anav-khata" onclick="switchAdminTab('khata')" class="flex flex-col items-center justify-center gap-0.5">
+        <i class="fa-brands fa-whatsapp text-sm"></i>
+        <span>Chat</span>
+      </button>
+      <button id="anav-catalog" onclick="switchAdminTab('catalog')" class="flex flex-col items-center justify-center gap-0.5">
+        <i class="fa-solid fa-circle-plus text-sm"></i>
+        <span>+ Design</span>
+      </button>
+      <button id="anav-media" onclick="switchAdminTab('media')" class="flex flex-col items-center justify-center gap-0.5">
+        <i class="fa-solid fa-film text-sm"></i>
+        <span>Banners</span>
+      </button>
+      <button id="anav-rates" onclick="switchAdminTab('rates')" class="flex flex-col items-center justify-center gap-0.5">
+        <i class="fa-solid fa-tag text-sm"></i>
+        <span>Rates</span>
+      </button>
+    </nav>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'firdous_ansar_pwa_state_v8';
+    const DEFAULT_STATE = {
+      ownerPin: '7860',
+      security: {
+        q1: 'Aapki dukaan kis road par hai?',
+        a1: '60 feet road',
+        q2: 'Aapke shehar ka naam kya hai?',
+        a2: 'jaipur'
+      },
+      partnerStores: [
+        {
+          id: 'store-zari',
+          name: 'Zari & Zardozi Handwork Studio',
+          specialty: 'Bridal Aari, Zardozi & Gota-Patti Work',
+          phone: '916350517782',
+          address: 'Somvaar Bazaar Wali Gali, 60 Feet Road, Jaipur'
+        }
+      ],
+      categories: [
+        { name: 'All', thumb: 'https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=200&q=80' },
+        { name: 'Ladies Suits', thumb: 'https://images.unsplash.com/photo-1583391733956-6c78276477e2?auto=format&fit=crop&w=200&q=80' },
+        { name: 'Abaya & Burqa', thumb: 'https://images.unsplash.com/photo-1585487000160-6ebcfceb0d03?auto=format&fit=crop&w=200&q=80' },
+        { name: 'Kids Kurta', thumb: 'https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&w=200&q=80' },
+        { name: 'Bridal Wear', thumb: 'https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=200&q=80' },
+        { name: 'Stitching', thumb: 'https://images.unsplash.com/photo-1556905055-8f358a7a47b2?auto=format&fit=crop&w=200&q=80' }
+      ],
+      banners: [
+        {
+          id: 'ban-1',
+          type: 'image',
+          url: 'https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=900&q=80',
+          caption: 'FESTIVE OFFER: Flat 20% OFF on Jaipuri Pure Cotton & Chanderi Suits'
+        },
+        {
+          id: 'ban-2',
+          type: 'image',
+          url: 'https://images.unsplash.com/photo-1556905055-8f358a7a47b2?auto=format&fit=crop&w=900&q=80',
+          caption: 'NEW ARRIVAL: Custom Boutique Fitting & 2-Hr Rapido Jaipur Pickup'
+        }
+      ],
+      reels: [
+        {
+          id: 'reel-1',
+          title: 'New Bridal Sharara & Gota-Patti Work',
+          price: 2450,
+          type: 'image',
+          url: 'https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=700&q=80'
+        },
+        {
+          id: 'reel-2',
+          title: 'Ansar Collection Dubai Nida Matte Abaya',
+          price: 1690,
+          type: 'image',
+          url: 'https://images.unsplash.com/photo-1585487000160-6ebcfceb0d03?auto=format&fit=crop&w=700&q=80'
+        }
+      ],
+      products: [
+        {
+          id: 'prod-101',
+          code: 'AC-101',
+          title: 'Jaipuri Handwork Chanderi Suit Set with Dupatta',
+          price: 1450,
+          category: 'Ladies Suits',
+          fabric: 'Pure Chanderi • Unstitched / Custom Fit',
+          description: 'Heavy gota patti neckline with matching shantoon bottom & Leheriya chiffon dupatta. Custom stitching available at Firdous Ladies Tailor.',
+          isOffer: true,
+          mediaType: 'image',
+          image: 'https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=600&q=80',
+          images: [
+            'https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=600&q=80',
+            'https://images.unsplash.com/photo-1583391733956-6c78276477e2?auto=format&fit=crop&w=600&q=80'
+          ]
+        },
+        {
+          id: 'prod-102',
+          code: 'AC-102',
+          title: 'Dubai Nida Matte Black Pleated Abaya with Hijab',
+          price: 1690,
+          category: 'Abaya & Burqa',
+          fabric: 'Imported Korean Nida • Sizes 52, 54, 56',
+          description: 'Breathable soft Nida fabric with front buttons, bell sleeves, and matching full-size chiffon hijab. 2-hour Rapido delivery in Jaipur.',
+          isOffer: true,
+          mediaType: 'image',
+          image: 'https://images.unsplash.com/photo-1585487000160-6ebcfceb0d03?auto=format&fit=crop&w=600&q=80',
+          images: [
+            'https://images.unsplash.com/photo-1585487000160-6ebcfceb0d03?auto=format&fit=crop&w=600&q=80'
+          ]
+        },
+        {
+          id: 'prod-103',
+          code: 'AC-103',
+          title: 'Boys Festive Cotton Chikankari Kurta Pajama Set',
+          price: 799,
+          category: 'Kids Kurta',
+          fabric: '100% Pure Cotton • Age 2 to 14 Yrs',
+          description: 'Soft breathable cotton kurta with embroidered placket and comfortable white pajama for Eid & weddings.',
+          isOffer: false,
+          mediaType: 'image',
+          image: 'https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&w=600&q=80',
+          images: [
+            'https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&w=600&q=80'
+          ]
+        },
+        {
+          id: 'prod-104',
+          code: 'AC-104',
+          title: 'Bridal Velvet & Zardosi Heavy Lehenga Choli',
+          price: 3499,
+          category: 'Bridal Wear',
+          fabric: 'Micro Velvet & Net • Custom Blouse Fit',
+          description: 'Handcrafted Jaipur zardozi border work with double can-can lehenga and embroidered bridal dupatta.',
+          isOffer: true,
+          mediaType: 'image',
+          image: 'https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=600&q=80',
+          images: [
+            'https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=600&q=80'
+          ]
+        }
+      ],
+      rates: [
+        {
+          id: 'rate-1',
+          code: 'ST-301',
+          category: 'Ladies Suits',
+          name: 'Simple Salwar Suit Stitching (सादा सूट सिलाई)',
+          price: 300,
+          days: '2–3 Days',
+          fabricRequired: 'Main Kapda: 2.5 Meter • Salwar: 2.25 Meter',
+          details: 'SIRF SILAI KA KAAM HAI, SUIT BIKAU NAHI HAI. Aap market se kapda leke aaiye, hum photo/video jaisa suit sil ke denge.',
+          neck: 'Round / Sweetheart / Paan / V-Neck',
+          mediaType: 'image',
+          mediaUrl: 'https://images.unsplash.com/photo-1583391733956-6c78276477e2?auto=format&fit=crop&w=600&q=80',
+          mediaList: [
+            { type: 'image', url: 'https://images.unsplash.com/photo-1583391733956-6c78276477e2?auto=format&fit=crop&w=600&q=80' }
+          ]
+        },
+        {
+          id: 'rate-2',
+          code: 'ST-302',
+          category: 'Ladies Suits',
+          name: 'Lining / Aster Suit Stitching (अस्तर वाला सूट)',
+          price: 450,
+          days: '3–4 Days',
+          fabricRequired: 'Main Kapda: 2.5 Meter • Cotton Astar: 2.0 Meter',
+          details: 'Full cotton lining with interlock finish, piping neckline and boutique fitting.',
+          neck: 'Piped V-Neck / Keyhole / Boat Neck',
+          mediaType: 'image',
+          mediaUrl: 'https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=600&q=80',
+          mediaList: [
+            { type: 'image', url: 'https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=600&q=80' }
+          ]
+        },
+        {
+          id: 'rate-3',
+          code: 'ST-303',
+          category: 'Ladies Suits',
+          name: 'Kurti + Sharara Set Silai (ट्रेंडिंग शरारा सेट)',
+          price: 650,
+          days: '3–5 Days',
+          fabricRequired: 'Kurti: 2.5 Meter (Astar 2m) • Sharara: 4.0 Meter (Astar 2.5m)',
+          details: 'Instagram trending flared sharara & kurti stitching with gota lace finishing.',
+          neck: 'Boat Neck / Round / Mandarin Collar',
+          mediaType: 'image',
+          mediaUrl: 'https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=600&q=80',
+          mediaList: [
+            { type: 'image', url: 'https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=600&q=80' }
+          ]
+        },
+        {
+          id: 'rate-4',
+          code: 'ST-304',
+          category: 'Abaya & Burqa',
+          name: 'Designer Abaya / Umbrella Frock Stitching',
+          price: 600,
+          days: '4–5 Days',
+          fabricRequired: 'Main Kapda: 4.5 Meter • Cotton Astar: 3.0 Meter',
+          details: 'Kali-dar umbrella flair with custom front buttons, bell sleeves & belt.',
+          neck: 'Deep Back Dori / Sweetheart Neck',
+          mediaType: 'image',
+          mediaUrl: 'https://images.unsplash.com/photo-1585487000160-6ebcfceb0d03?auto=format&fit=crop&w=600&q=80',
+          mediaList: [
+            { type: 'image', url: 'https://images.unsplash.com/photo-1585487000160-6ebcfceb0d03?auto=format&fit=crop&w=600&q=80' }
+          ]
+        },
+        {
+          id: 'rate-5',
+          code: 'ST-305',
+          category: 'Bridal Wear',
+          name: 'Zari & Zardozi Hand Embroidery कढ़ाई',
+          price: 950,
+          days: '4–6 Days',
+          fabricRequired: 'Silk / Velvet / Organza Unstitched Fabric',
+          details: 'Pure hand-crafted Jaipur dabka, moti & zardozi work on neckline, sleeves and daman.',
+          neck: 'Bridal Neckline, Sleeves & Daman Work',
+          mediaType: 'image',
+          mediaUrl: 'https://images.unsplash.com/photo-1556905055-8f358a7a47b2?auto=format&fit=crop&w=600&q=80',
+          mediaList: [
+            { type: 'image', url: 'https://images.unsplash.com/photo-1556905055-8f358a7a47b2?auto=format&fit=crop&w=600&q=80' }
+          ]
+        }
+      ],
+      customers: [
+        {
+          id: 'FLT-1001',
+          name: 'Ayesha Khan',
+          phone: '9829011223',
+          status: 'Cutting & Stitching',
+          items: [
+            { code: 'ST-302', name: 'Lining / Aster Suit Stitching (अस्तर वाला सूट)', price: 450, qty: 2 }
+          ],
+          finalTotal: 900,
+          advance: 500,
+          naap: 'Length: 42", Chest: 38", Waist: 34", Hip: 40", Sleeve: 17", Bottom: 37"',
+          messages: [
+            { sender: 'shop', text: 'Assalamu Alaikum Ayesha ji! Aapka order FLT-1001 register ho gaya hai. 2 Aster Suit Stitching (₹900), Advance ₹500.', time: '10:30 AM' }
+          ]
+        },
+        {
+          id: 'FLT-1002',
+          name: 'Farhana Sheikh',
+          phone: '9829044556',
+          status: 'Ready for Delivery',
+          items: [
+            { code: 'AC-102', name: 'Dubai Nida Matte Black Pleated Abaya', price: 1690, qty: 1 }
+          ],
+          finalTotal: 1500,
+          advance: 1500,
+          naap: 'Size 54 Standard • Ready for Rapido Pickup',
+          messages: [
+            { sender: 'shop', text: 'Aapka Dubai Nida Abaya तैयार है। Balance ₹0 (Paid).', time: '02:15 PM' }
+          ]
+        }
+      ]
+    };
+
+    let appState = JSON.parse(JSON.stringify(DEFAULT_STATE));
+    let isAdminUnlocked = false;
+    let currentView = 'shop';
+    let currentStoreMode = 'readymade';
+    let selectedCategory = 'All';
+    let offerFilterOnly = false;
+    let bannerSlideIdx = 0;
+    let bannerMuted = true;
+    let bannerTimer = null;
+    let headerTapCount = 0;
+    let headerTapTimer = null;
+
+    let currentProductId = null;
+    let selectedDetailSize = 'M';
+    let selectedDetailQty = 1;
+    let activeDetailPhotoIdx = 0;
+
+    let activeStitchingItem = null;
+    let selectedNeckDesign = 'Round Neck (गोल गला)';
+    let selectedSleeveDesign = '3/4th Sleeve';
+
+    let activeCustomerId = null;
+    let billPickerTab = 'all';
+    let editingProductId = null;
+    let editingProductPhotos = [];
+    let pendingNewProdPhotos = [];
+    let pendingNewProdIsVideo = false;
+    let pendingReelMedia = null;
+    let pendingNewRateMediaList = [];
+    let editingRateId = null;
+    let editingRateMediaList = [];
+    let selectedStitchingCategory = 'All';
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          appState = Object.assign({}, DEFAULT_STATE, parsed);
+          if (!appState.security) appState.security = DEFAULT_STATE.security;
+        }
+      } catch (e) {
+        console.warn('State fallback', e);
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (e) {
+        showToast('Not enough storage for large file; use YouTube link for permanent save.');
+      }
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      const m = document.getElementById('toast-msg');
+      if (!t || !m) return;
+      m.textContent = msg;
+      t.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => t.classList.add('hidden'), 2400);
+    }
+
+    function handleHeaderSecretTap() {
+      if (isAdminUnlocked) {
+        navigateTo('shop');
+        return;
+      }
+      headerTapCount++;
+      clearTimeout(headerTapTimer);
+      headerTapTimer = setTimeout(() => { headerTapCount = 0; }, 1600);
+      if (headerTapCount >= 5) {
+        headerTapCount = 0;
+        openAdminLogin();
+      }
+    }
+
+    function handleHeaderRightAction() {
+      if (isAdminUnlocked) {
+        switchAdminTab('stores');
+      } else {
+        navigateTo('pickup');
+      }
+    }
+
+    function openMenuDrawer() {
+      document.getElementById('menu-drawer').classList.remove('hidden');
+    }
+
+    function closeMenuDrawer() {
+      document.getElementById('menu-drawer').classList.add('hidden');
+    }
+
+    function hideAllViews() {
+      const views = [
+        'view-shop',
+        'view-product-detail',
+        'view-stitching-detail',
+        'view-reels',
+        'view-pickup',
+        'view-track',
+        'view-admin-login',
+        'view-admin-workspace'
+      ];
+      views.forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.classList.add('hidden');
+      });
+    }
+
+    function navigateTo(view) {
+      currentView = view;
+      hideAllViews();
+      const target = document.getElementById('view-' + view);
+      if (target) target.classList.remove('hidden');
+      updateBottomNavHighlights();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (view === 'reels') renderReelsFeed();
+    }
+
+    function updateBottomNavHighlights() {
+      if (isAdminUnlocked) {
+        document.getElementById('customer-bottom-nav').classList.add('hidden');
+        document.getElementById('admin-bottom-nav').classList.remove('hidden');
+        document.getElementById('drawer-admin-section').classList.remove('hidden');
+        document.getElementById('header-sub-badge').textContent = 'OWNER MODE • ANSAR COLLECTION';
+        document.getElementById('header-right-icon').className = 'fa-solid fa-plus text-xs text-white';
+
+        const adminBtns = ['anav-store', 'anav-khata', 'anav-catalog', 'anav-media', 'anav-rates'];
+        adminBtns.forEach(id => {
+          const b = document.getElementById(id);
+          if (b) b.className = 'flex flex-col items-center justify-center gap-0.5 text-muted';
+        });
+        if (currentView === 'shop') {
+          document.getElementById('anav-store').className = 'flex flex-col items-center justify-center gap-0.5 text-brand font-bold';
+        }
+      } else {
+        document.getElementById('customer-bottom-nav').classList.remove('hidden');
+        document.getElementById('admin-bottom-nav').classList.add('hidden');
+        document.getElementById('drawer-admin-section').classList.add('hidden');
+        document.getElementById('header-sub-badge').textContent = 'ANSAR COLLECTION • JAIPUR';
+        document.getElementById('header-right-icon').className = 'fa-solid fa-motorcycle text-xs text-white';
+
+        const custBtns = ['cnav-shop', 'cnav-stitching', 'cnav-reels', 'cnav-pickup', 'cnav-track'];
+        custBtns.forEach(id => {
+          const b = document.getElementById(id);
+          if (b) b.className = 'flex flex-col items-center justify-center gap-0.5 text-muted';
+        });
+        if (currentView === 'shop' && currentStoreMode === 'readymade') {
+          document.getElementById('cnav-shop').className = 'flex flex-col items-center justify-center gap-0.5 text-brand font-bold';
+        } else if (currentView === 'shop' && currentStoreMode === 'stitching') {
+          document.getElementById('cnav-stitching').className = 'flex flex-col items-center justify-center gap-0.5 text-brand font-bold';
+        } else if (currentView === 'reels') {
+          document.getElementById('cnav-reels').className = 'flex flex-col items-center justify-center gap-0.5 text-brand font-bold';
+        } else if (currentView === 'pickup') {
+          document.getElementById('cnav-pickup').className = 'flex flex-col items-center justify-center gap-0.5 text-brand font-bold';
+        } else if (currentView === 'track') {
+          document.getElementById('cnav-track').className = 'flex flex-col items-center justify-center gap-0.5 text-brand font-bold';
+        }
+      }
+    }
+
+    function setStoreMode(mode) {
+      currentStoreMode = mode;
+      const btnStitch = document.getElementById('mode-btn-stitching');
+      const btnReady = document.getElementById('mode-btn-readymade');
+      const secStitch = document.getElementById('section-stitching');
+      const secReady = document.getElementById('section-readymade');
+
+      if (mode === 'stitching') {
+        btnStitch.className = 'py-2.5 px-2 text-center border-b-2 border-brand bg-rose-50/30 transition-colors';
+        btnStitch.querySelector('span').className = 'text-brand';
+        btnReady.className = 'py-2.5 px-2 text-center border-b-2 border-transparent transition-colors';
+        btnReady.querySelector('span').className = 'text-ink';
+        secStitch.classList.remove('hidden');
+        secReady.classList.add('hidden');
+        renderStitchingCatalog();
+      } else {
+        btnReady.className = 'py-2.5 px-2 text-center border-b-2 border-brand bg-rose-50/30 transition-colors';
+        btnReady.querySelector('span').className = 'text-brand';
+        btnStitch.className = 'py-2.5 px-2 text-center border-b-2 border-transparent transition-colors';
+        btnStitch.querySelector('span').className = 'text-ink';
+        secReady.classList.remove('hidden');
+        secStitch.classList.add('hidden');
+        renderShopGrid();
+      }
+      updateBottomNavHighlights();
+    }
+
+    function getYouTubeEmbedUrl(url) {
+      if (!url) return null;
+      const m = url.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/))([A-Za-z0-9_-]{11})/);
+      return m ? `https://www.youtube.com/embed/${m[1]}?autoplay=1&mute=1&loop=1&playlist=${m[1]}&controls=0&playsinline=1` : null;
+    }
+
+    function renderHeroBanners() {
+      const stage = document.getElementById('hero-banner-stage');
+      const dots = document.getElementById('hero-banner-dots');
+      if (!stage || !appState.banners.length) return;
+      if (bannerSlideIdx >= appState.banners.length) bannerSlideIdx = 0;
+
+      const b = appState.banners[bannerSlideIdx];
+      let mediaHtml = '';
+      if (b.type === 'youtube') {
+        const yt = getYouTubeEmbedUrl(b.url);
+        mediaHtml = `<iframe src="${yt}" class="w-full h-full pointer-events-none" frameborder="0" allow="autoplay; encrypted-media"></iframe>`;
+      } else if (b.type === 'video') {
+        mediaHtml = `<video id="hero-active-video" src="${b.url}" class="w-full h-full object-cover" autoplay loop ${bannerMuted ? 'muted' : ''} playsinline></video>`;
+      } else {
+        mediaHtml = `<img src="${b.url}" alt="Offer Banner" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/800x450/5C1628/FFFFFF?text=Firdous+Ladies+Tailor'" />`;
+      }
+
+      stage.innerHTML = `
+        ${mediaHtml}
+        <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/40 to-transparent px-3 py-2 flex items-center justify-between">
+          <p class="text-white text-[11px] font-bold truncate pr-2">${b.caption || 'Firdous Ladies Tailor • Jaipur'}</p>
+        </div>
+      `;
+
+      dots.innerHTML = appState.banners.map((_, i) => `
+        <button onclick="setBannerSlide(${i})" class="h-1.5 rounded-full transition-all ${i === bannerSlideIdx ? 'w-4 bg-white' : 'w-1.5 bg-white/50'}"></button>
+      `).join('');
+
+      clearInterval(bannerTimer);
+      bannerTimer = setInterval(() => {
+        bannerSlideIdx = (bannerSlideIdx + 1) % appState.banners.length;
+        renderHeroBanners();
+      }, 5000);
+    }
+
+    function setBannerSlide(idx) {
+      bannerSlideIdx = idx;
+      renderHeroBanners();
+    }
+
+    function toggleBannerMute() {
+      bannerMuted = !bannerMuted;
+      const vid = document.getElementById('hero-active-video');
+      if (vid) vid.muted = bannerMuted;
+      document.getElementById('banner-mute-btn').innerHTML = bannerMuted
+        ? '<i class="fa-solid fa-volume-xmark"></i>'
+        : '<i class="fa-solid fa-volume-high"></i>';
+    }
+
+    function renderCategories() {
+      const container = document.getElementById('circular-categories');
+      const drawerList = document.getElementById('drawer-categories-list');
+      if (!container) return;
+
+      container.innerHTML = appState.categories.map(cat => {
+        const active = selectedCategory === cat.name;
+        return `
+          <button onclick="selectCategory('${cat.name}')" class="shrink-0 flex flex-col items-center w-16 text-center">
+            <div class="w-14 h-14 rounded-full p-0.5 border-2 ${active ? 'border-brand' : 'border-borderWarm'} overflow-hidden bg-white shadow-2xs">
+              <img src="${cat.thumb}" alt="${cat.name}" class="w-full h-full object-cover rounded-full" onerror="this.src='https://placehold.co/120x120/F3ECEA/5C1628?text=Shop'" />
+            </div>
+            <span class="text-[10.5px] mt-1 truncate w-full ${active ? 'font-extrabold text-brand' : 'font-semibold text-ink'}">${cat.name}</span>
+          </button>
+        `;
+      }).join('');
+
+      if (drawerList) {
+        drawerList.innerHTML = appState.categories.filter(c => c.name !== 'All').map(cat => `
+          <button onclick="closeMenuDrawer(); navigateTo('shop'); setStoreMode('readymade'); selectCategory('${cat.name}')" class="w-full flex items-center justify-between px-2.5 py-1.5 rounded-lg hover:bg-warmSand text-xs font-medium text-ink">
+            <span>${cat.name}</span>
+            <i class="fa-solid fa-arrow-right text-[10px] text-muted"></i>
+          </button>
+        `).join('');
+      }
+    }
+
+    function selectCategory(catName) {
+      selectedCategory = catName;
+      renderCategories();
+      renderShopGrid();
+    }
+
+    function setOfferFilter(onlyOffers) {
+      offerFilterOnly = onlyOffers;
+      document.getElementById('pill-all').className = !onlyOffers
+        ? 'px-3.5 py-1.5 rounded-full text-xs font-bold bg-ink text-white'
+        : 'px-3.5 py-1.5 rounded-full text-xs font-bold bg-white border border-borderWarm text-ink';
+      document.getElementById('pill-offers').className = onlyOffers
+        ? 'px-3.5 py-1.5 rounded-full text-xs font-bold bg-brand text-white flex items-center gap-1.5'
+        : 'px-3.5 py-1.5 rounded-full text-xs font-bold bg-white border border-borderWarm text-brand flex items-center gap-1.5';
+      renderShopGrid();
+    }
+
+    function renderShopGrid() {
+      const grid = document.getElementById('shop-products-grid');
+      if (!grid) return;
+      const q = (document.getElementById('shop-search-input')?.value || '').trim().toLowerCase();
+
+      const filtered = appState.products.filter(item => {
+        const matchCat = selectedCategory === 'All' || item.category === selectedCategory;
+        const matchOffer = !offerFilterOnly || item.isOffer;
+        const matchQuery = !q ||
+          item.title.toLowerCase().includes(q) ||
+          item.category.toLowerCase().includes(q) ||
+          (item.code && item.code.toLowerCase().includes(q));
+        return matchCat && matchOffer && matchQuery;
+      });
+
+      if (!filtered.length) {
+        grid.innerHTML = `
+          <div class="col-span-2 bg-white border border-borderWarm rounded-2xl p-6 text-center space-y-2">
+            <p class="text-xs font-bold text-ink">कोई डिज़ाइन नहीं मिला</p>
+            <button onclick="selectedCategory='All'; offerFilterOnly=false; document.getElementById('shop-search-input').value=''; renderCategories(); renderShopGrid();" class="bg-brand text-white text-xs font-bold px-4 py-1.5 rounded-full">Show All Designs</button>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(item => {
+        const photoCount = (Array.isArray(item.images) && item.images.length) ? item.images.length : 1;
+        const isVid = item.mediaType === 'video' || (item.image && (item.image.startsWith('blob:') || item.image.startsWith('data:video')));
+        return `
+          <article onclick="openProductDetail('${item.id}')" class="bg-white border border-borderWarm rounded-xl overflow-hidden flex flex-col cursor-pointer shadow-2xs active:scale-[0.99] transition-transform">
+            <div class="aspect-[4/5] w-full bg-warmSand relative overflow-hidden">
+              ${isVid
+                ? `<video src="${item.image}" class="w-full h-full object-cover" autoplay loop muted playsinline></video>`
+                : `<img src="${item.image}" alt="${item.title}" class="w-full h-full object-cover" loading="lazy" onerror="this.src='https://placehold.co/400x500/F3ECEA/5C1628?text=Ansar+Collection'" />`
+              }
+              <span class="absolute top-1.5 left-1.5 bg-maroon/85 text-white text-[9px] font-bold px-1.5 py-0.5 rounded">${item.code || 'AC'}</span>
+              <span class="absolute top-1.5 right-1.5 bg-black/60 text-white text-[9px] font-semibold px-1.5 py-0.5 rounded-full">
+                ${isVid ? '<i class="fa-solid fa-video mr-0.5"></i>Video' : `<i class="fa-regular fa-images mr-0.5"></i>${photoCount}`}
+              </span>
+            </div>
+            <div class="p-2 flex-1 flex flex-col justify-between">
+              <div>
+                <p class="text-[9.5px] text-muted truncate">Ansar Collection • ${item.category}</p>
+                <h3 class="font-bold text-[12px] text-ink line-clamp-2 leading-snug mt-0.5">${item.title}</h3>
+              </div>
+              <div class="mt-2 flex items-center justify-between">
+                <span class="font-extrabold text-[13.5px] text-ink">₹${item.price}</span>
+                <span class="text-[10.5px] font-bold text-brand">Order →</span>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function openProductDetail(prodId) {
+      const prod = appState.products.find(p => p.id === prodId);
+      if (!prod) return;
+      currentProductId = prodId;
+      selectedDetailSize = 'M';
+      selectedDetailQty = 1;
+      activeDetailPhotoIdx = 0;
+
+      const prodGallery = (Array.isArray(prod.images) && prod.images.length) ? prod.images : [prod.image];
+      const related = appState.products.filter(p => p.id !== prod.id).slice(0, 2);
+      const isVid = prod.mediaType === 'video' || (prodGallery[0] && (prodGallery[0].startsWith('blob:') || prodGallery[0].startsWith('data:video')));
+
+      const container = document.getElementById('product-detail-content');
+      container.innerHTML = `
+        <div class="w-full bg-warmSand/70 py-2.5 flex items-center justify-center relative border-b border-borderWarm">
+          <div class="w-[68%] max-w-[260px] aspect-[4/5] rounded-xl overflow-hidden bg-white shadow-xs border border-borderWarm relative">
+            ${isVid
+              ? `<video src="${prodGallery[0]}" class="w-full h-full object-cover" controls autoplay loop playsinline></video>`
+              : `<img id="detail-main-photo" src="${prodGallery[0]}" alt="${prod.title}" class="w-full h-full object-cover" />`
+            }
+            ${prodGallery.length > 1 ? `<span id="detail-photo-counter" class="absolute bottom-1.5 right-1.5 bg-black/65 text-white text-[9.5px] font-bold px-2 py-0.5 rounded-full">1 / ${prodGallery.length}</span>` : ''}
+          </div>
+        </div>
+        ${prodGallery.length > 1 ? `
+          <div class="flex items-center justify-center gap-1.5 px-3 pt-2 overflow-x-auto no-scrollbar">
+            ${prodGallery.map((src, idx) => `
+              <button onclick="switchDetailPhoto(${idx})" class="w-11 h-11 rounded-lg overflow-hidden border-2 ${idx === 0 ? 'border-brand' : 'border-borderWarm'} shrink-0 detail-thumb-btn">
+                <img src="${src}" class="w-full h-full object-cover" />
+              </button>
+            `).join('')}
+          </div>
+        ` : ''}
+        <div class="p-3 space-y-2.5">
+          <div>
+            <p class="text-[10px] font-semibold text-muted">${prod.category} • <span class="text-maroon font-bold">${prod.code || 'AC-101'}</span> • <span class="text-emerald-700 font-bold">In Stock</span></p>
+            <h1 class="font-sans font-bold text-[15px] text-ink leading-snug mt-0.5">${prod.title}</h1>
+            <div class="flex items-baseline gap-2 mt-0.5">
+              <span class="font-extrabold text-[17px] text-ink">₹${prod.price}</span>
+              <span class="text-[10px] text-brand font-semibold">• 2-Hr Rapido Jaipur</span>
+            </div>
+          </div>
+
+          <div>
+            <p class="text-[11px] font-bold text-ink mb-1">Size (साइज़ चुनें): <span id="detail-selected-size-label" class="text-brand">M</span></p>
+            <div class="flex flex-wrap gap-1.5">
+              ${['S', 'M', 'L', 'XL', 'XXL', 'Free Size'].map(sz => `
+                <button onclick="selectDetailSize('${sz}')" class="detail-size-btn px-2.5 py-1 rounded-lg text-[11px] font-bold border ${sz === 'M' ? 'bg-maroon text-white border-maroon' : 'bg-cream text-ink border-borderWarm'}">${sz}</button>
+              `).join('')}
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between bg-cream border border-borderWarm rounded-xl px-2.5 py-1.5">
+            <span class="text-[11px] font-bold text-ink">Quantity (मात्रा)</span>
+            <div class="flex items-center gap-2.5">
+              <button onclick="changeDetailQty(-1)" class="w-6 h-6 rounded-full bg-white border border-borderWarm font-bold text-xs">−</button>
+              <span id="detail-qty-val" class="text-xs font-extrabold">1</span>
+              <button onclick="changeDetailQty(1)" class="w-6 h-6 rounded-full bg-white border border-borderWarm font-bold text-xs">+</button>
+            </div>
+          </div>
+
+          <div>
+            <label class="text-[10.5px] font-bold text-ink block mb-1">Delivery Address (डिलीवरी का पता)</label>
+            <input id="detail-delivery-address" type="text" placeholder="House No., Colony, Landmark, Jaipur" class="w-full bg-cream border border-borderWarm rounded-lg px-2.5 py-1.5 text-xs" />
+          </div>
+
+          <button onclick="orderCurrentProductWhatsApp()" class="w-full bg-brand hover:bg-brandDark text-white font-bold text-xs py-2.5 rounded-xl flex items-center justify-center gap-2 shadow-xs">
+            <i class="fa-brands fa-whatsapp text-sm"></i>
+            <span id="detail-order-btn-text">Order on WhatsApp • ₹${prod.price}</span>
+          </button>
+
+          <div class="bg-cream border border-borderWarm rounded-xl p-2.5 space-y-1 text-[11px]">
+            <p class="font-bold text-ink">Product Details</p>
+            <p class="text-muted"><strong class="text-ink">Fabric:</strong> ${prod.fabric}</p>
+            <p class="text-muted leading-relaxed">${prod.description}</p>
+          </div>
+
+          ${related.length ? `
+            <div class="pt-1">
+              <h3 class="font-serif font-bold text-sm text-ink mb-2">Related Designs / ये भी देखें</h3>
+              <div class="grid grid-cols-2 gap-2">
+                ${related.map(r => `
+                  <div onclick="openProductDetail('${r.id}')" class="bg-cream border border-borderWarm rounded-xl overflow-hidden cursor-pointer">
+                    <img src="${r.image}" class="aspect-[4/4] w-full object-cover" />
+                    <div class="p-2">
+                      <p class="text-[11px] font-bold text-ink truncate">${r.title}</p>
+                      <p class="text-xs font-extrabold text-brand mt-0.5">₹${r.price}</p>
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          ` : ''}
+        </div>
+      `;
+      navigateTo('product-detail');
+    }
+
+    function switchDetailPhoto(idx) {
+      const prod = appState.products.find(p => p.id === currentProductId);
+      if (!prod || !prod.images) return;
+      activeDetailPhotoIdx = idx;
+      const img = document.getElementById('detail-main-photo');
+      if (img) img.src = prod.images[idx];
+      const cnt = document.getElementById('detail-photo-counter');
+      if (cnt) cnt.textContent = `${idx + 1} / ${prod.images.length}`;
+      document.querySelectorAll('.detail-thumb-btn').forEach((b, i) => {
+        b.className = `w-14 h-14 rounded-lg overflow-hidden border-2 ${i === idx ? 'border-brand' : 'border-borderWarm'} shrink-0 detail-thumb-btn`;
+      });
+    }
+
+    function selectDetailSize(sz) {
+      selectedDetailSize = sz;
+      document.getElementById('detail-selected-size-label').textContent = sz;
+      document.querySelectorAll('.detail-size-btn').forEach(b => {
+        b.className = b.textContent.trim() === sz
+          ? 'detail-size-btn px-2.5 py-1 rounded-lg text-[11px] font-bold border bg-maroon text-white border-maroon'
+          : 'detail-size-btn px-2.5 py-1 rounded-lg text-[11px] font-bold border bg-cream text-ink border-borderWarm';
+      });
+    }
+
+    function changeDetailQty(delta) {
+      const prod = appState.products.find(p => p.id === currentProductId);
+      if (!prod) return;
+      selectedDetailQty = Math.max(1, selectedDetailQty + delta);
+      document.getElementById('detail-qty-val').textContent = selectedDetailQty;
+      document.getElementById('detail-order-btn-text').textContent = `Order on WhatsApp • ₹${prod.price * selectedDetailQty}`;
+    }
+
+    function orderCurrentProductWhatsApp() {
+      const prod = appState.products.find(p => p.id === currentProductId);
+      if (!prod) return;
+      const addr = (document.getElementById('detail-delivery-address')?.value || '').trim() || 'Jaipur';
+      const total = prod.price * selectedDetailQty;
+      const msg = `Assalamu Alaikum Ansar Collection,\nMujhe yeh design order karna hai:\n• Code: [${prod.code || 'AC-101'}]\n• Design: ${prod.title}\n• Size: ${selectedDetailSize} | Qty: ${selectedDetailQty}\n• Total: ₹${total}\n• Address: ${addr}`;
+      window.open(`https://wa.me/916350517782?text=${encodeURIComponent(msg)}`, '_blank');
+    }
+
+    function shareCurrentProduct() {
+      const prod = appState.products.find(p => p.id === currentProductId);
+      if (!prod) return;
+      const text = `${prod.title} (${prod.code || 'AC'}) - ₹${prod.price} at Ansar Collection & Firdous Ladies Tailor, Jaipur.`;
+      if (navigator.share) {
+        navigator.share({ title: prod.title, text }).catch(() => {});
+      } else {
+        const tmp = document.createElement('textarea');
+        tmp.value = text;
+        document.body.appendChild(tmp);
+        tmp.select();
+        document.execCommand('copy');
+        document.body.removeChild(tmp);
+        showToast('Design Link Copied ✓');
+      }
+    }
+
+    function renderStitchingCatalog() {
+      const catBar = document.getElementById('stitching-category-pills');
+      if (catBar) {
+        catBar.innerHTML = appState.categories.map(c => {
+          const active = selectedStitchingCategory === c.name;
+          return `<button onclick="selectStitchingCategory('${c.name}')" class="shrink-0 px-3 py-1 rounded-full text-[11px] font-bold border ${active ? 'bg-maroon text-white border-maroon' : 'bg-white text-ink border-borderWarm'}">${c.name}</button>`;
+        }).join('');
+      }
+
+      const grid = document.getElementById('stitching-catalogue-grid');
+      if (!grid) return;
+      const filtered = appState.rates.filter(item =>
+        selectedStitchingCategory === 'All' || (item.category || 'Ladies Suits') === selectedStitchingCategory
+      );
+
+      if (!filtered.length) {
+        grid.innerHTML = `<div class="col-span-2 bg-white border border-borderWarm rounded-xl p-5 text-center text-xs text-muted">इस कैटेगरी में अभी कोई सिलाई डिज़ाइन नहीं है।</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(item => {
+        const mediaArr = Array.isArray(item.mediaList) && item.mediaList.length
+          ? item.mediaList
+          : [{ type: item.mediaType || 'image', url: item.mediaUrl || 'https://placehold.co/400x400/F3ECEA/5C1628?text=Stitching' }];
+        const first = mediaArr[0];
+        const isVid = first.type === 'video' || (first.url && (first.url.startsWith('blob:') || first.url.startsWith('data:video')));
+        return `
+          <article onclick="openStitchingCustomizer('${item.id}')" class="bg-white border border-borderWarm rounded-xl overflow-hidden flex flex-col cursor-pointer shadow-2xs">
+            <div class="aspect-[4/4] w-full bg-warmSand relative overflow-hidden">
+              ${isVid
+                ? `<video src="${first.url}" class="w-full h-full object-cover" autoplay loop muted playsinline></video>`
+                : `<img src="${first.url}" class="w-full h-full object-cover" />`
+              }
+              <span class="absolute top-1.5 left-1.5 bg-maroon/85 text-white text-[9px] font-bold px-1.5 py-0.5 rounded">${item.code || 'ST'}</span>
+              <span class="absolute top-1.5 right-1.5 bg-black/65 text-white text-[9px] font-bold px-1.5 py-0.5 rounded-full">
+                ${isVid ? '<i class="fa-solid fa-play mr-0.5"></i>Video' : `<i class="fa-regular fa-images mr-0.5"></i>${mediaArr.length}`}
+              </span>
+            </div>
+            <div class="p-2 flex-1 flex flex-col justify-between">
+              <div>
+                <p class="text-[9.5px] text-muted truncate">${item.category || 'Ladies Suits'} • ${item.days || '2–3 Days'}</p>
+                <h3 class="font-bold text-[12px] text-ink line-clamp-2 mt-0.5">${item.name}</h3>
+              </div>
+              <div class="mt-2 flex items-center justify-between">
+                <span class="font-extrabold text-[13.5px] text-ink">₹${item.price}</span>
+                <span class="text-[10px] font-bold text-brand">Details →</span>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function selectStitchingCategory(catName) {
+      selectedStitchingCategory = catName;
+      renderStitchingCatalog();
+    }
+
+    function openStitchingCustomizer(rateId) {
+      const item = appState.rates.find(r => r.id === rateId);
+      if (!item) return;
+      activeStitchingItem = item;
+      selectedNeckDesign = 'Round Neck (गोल गला)';
+      selectedSleeveDesign = '3/4th Sleeve';
+      const mediaArr = Array.isArray(item.mediaList) && item.mediaList.length
+        ? item.mediaList
+        : [{ type: item.mediaType || 'image', url: item.mediaUrl }];
+      const first = mediaArr[0];
+      const isVid = first.type === 'video' || (first.url && (first.url.startsWith('blob:') || first.url.startsWith('data:video')));
+
+      document.getElementById('stitching-detail-content').innerHTML = `
+        <div class="w-full bg-warmSand/70 py-2.5 flex items-center justify-center border-b border-borderWarm">
+          <div id="stitch-detail-stage" class="w-[68%] max-w-[260px] aspect-[4/5] rounded-xl overflow-hidden bg-white shadow-xs border border-borderWarm relative">
+            ${isVid
+              ? `<video src="${first.url}" class="w-full h-full object-cover" controls autoplay loop playsinline></video>`
+              : `<img src="${first.url}" class="w-full h-full object-cover" />`
+            }
+          </div>
+        </div>
+        ${mediaArr.length > 1 ? `
+          <div class="flex items-center justify-center gap-1.5 px-3 pt-2 overflow-x-auto no-scrollbar">
+            ${mediaArr.map((m, idx) => `
+              <button onclick="switchStitchingDetailMedia(${idx})" class="w-11 h-11 rounded-lg overflow-hidden border-2 ${idx === 0 ? 'border-brand' : 'border-borderWarm'} shrink-0 stitch-thumb-btn bg-black flex items-center justify-center">
+                ${m.type === 'video'
+                  ? `<video src="${m.url}" class="w-full h-full object-cover" muted></video>`
+                  : `<img src="${m.url}" class="w-full h-full object-cover" />`
+                }
+              </button>
+            `).join('')}
+          </div>
+        ` : ''}
+        <div class="p-3 space-y-2.5">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <span class="text-[10px] font-bold text-maroon bg-amber-100 px-2 py-0.5 rounded">${item.code || 'ST-301'} • ${item.category || 'Ladies Suits'} • ${item.days || '2–3 Days'}</span>
+              <h1 class="font-sans font-bold text-[15px] text-ink mt-1 leading-snug">${item.name}</h1>
+            </div>
+            <span class="font-extrabold text-[17px] text-brand shrink-0">₹${item.price}</span>
+          </div>
+
+          ${item.fabricRequired ? `
+            <div class="bg-amber-50 border border-amber-200 rounded-xl p-2 text-[11px]">
+              <p class="font-extrabold text-maroon text-[10px] uppercase tracking-wider mb-0.5"><i class="fa-solid fa-ruler-combined mr-1"></i>कपड़ा कितना लाना है (Fabric Required):</p>
+              <p class="text-ink font-semibold">${item.fabricRequired}</p>
+            </div>
+          ` : ''}
+
+          ${item.details ? `
+            <div class="bg-cream border border-borderWarm rounded-xl p-2 text-[11px]">
+              <p class="font-bold text-ink mb-0.5">Design Detail & Silai Info:</p>
+              <p class="text-muted leading-relaxed">${item.details}</p>
+            </div>
+          ` : ''}
+
+          <div>
+            <p class="text-[11px] font-bold text-ink mb-1">1. Select Neck Design (गले का डिज़ाइन चुनें)</p>
+            <div class="flex flex-wrap gap-1.5">
+              ${['Round Neck (गोल गला)', 'V-Neck', 'Paan Neck', 'Boat Neck'].map(n => `
+                <button onclick="pickStitchNeck('${n}')" class="stitch-neck-btn px-2.5 py-1 rounded-lg text-[11px] font-bold border ${n === selectedNeckDesign ? 'bg-maroon text-white border-maroon' : 'bg-cream text-ink border-borderWarm'}">${n}</button>
+              `).join('')}
+            </div>
+          </div>
+
+          <div>
+            <p class="text-[11px] font-bold text-ink mb-1">2. Select Sleeve & Mori (आस्तीन और मोरी)</p>
+            <div class="flex flex-wrap gap-1.5">
+              ${['3/4th Sleeve', 'Full Sleeve', 'Elbow Sleeve', 'Short Sleeve'].map(s => `
+                <button onclick="pickStitchSleeve('${s}')" class="stitch-sleeve-btn px-2.5 py-1 rounded-lg text-[11px] font-bold border ${s === selectedSleeveDesign ? 'bg-maroon text-white border-maroon' : 'bg-cream text-ink border-borderWarm'}">${s}</button>
+              `).join('')}
+            </div>
+          </div>
+
+          <div>
+            <label class="text-[10.5px] font-bold text-ink block mb-1">Any Extra Request (जैसे: बैक हुक, डोरी, लटकन)</label>
+            <input id="stitch-extra-note" type="text" placeholder="e.g. Back hook + golden dori, 10 inch sleeve mori" class="w-full bg-cream border border-borderWarm rounded-lg px-2.5 py-1.5 text-xs" />
+          </div>
+
+          <button onclick="sendStitchingWhatsAppOrder()" class="w-full bg-brand text-white font-bold text-xs py-2.5 rounded-xl flex items-center justify-center gap-2 shadow-xs">
+            <i class="fa-brands fa-whatsapp text-sm"></i>
+            <span>Order This Stitching on WhatsApp</span>
+          </button>
+          <button onclick="navigateTo('pickup')" class="w-full bg-maroon text-white font-bold text-xs py-2 rounded-xl flex items-center justify-center gap-2">
+            <i class="fa-solid fa-motorcycle"></i>
+            <span>Book 2-Hour Home Fabric Pickup</span>
+          </button>
+        </div>
+      `;
+      navigateTo('stitching-detail');
+    }
+
+    function pickStitchNeck(n) {
+      selectedNeckDesign = n;
+      document.querySelectorAll('.stitch-neck-btn').forEach(b => {
+        b.className = b.textContent.trim() === n
+          ? 'stitch-neck-btn px-2.5 py-1 rounded-lg text-[11px] font-bold border bg-maroon text-white border-maroon'
+          : 'stitch-neck-btn px-2.5 py-1 rounded-lg text-[11px] font-bold border bg-cream text-ink border-borderWarm';
+      });
+    }
+
+    function pickStitchSleeve(s) {
+      selectedSleeveDesign = s;
+      document.querySelectorAll('.stitch-sleeve-btn').forEach(b => {
+        b.className = b.textContent.trim() === s
+          ? 'stitch-sleeve-btn px-2.5 py-1 rounded-lg text-[11px] font-bold border bg-maroon text-white border-maroon'
+          : 'stitch-sleeve-btn px-2.5 py-1 rounded-lg text-[11px] font-bold border bg-cream text-ink border-borderWarm';
+      });
+    }
+
+    function switchStitchingDetailMedia(idx) {
+      if (!activeStitchingItem) return;
+      const mediaArr = Array.isArray(activeStitchingItem.mediaList) && activeStitchingItem.mediaList.length
+        ? activeStitchingItem.mediaList
+        : [{ type: activeStitchingItem.mediaType || 'image', url: activeStitchingItem.mediaUrl }];
+      const chosen = mediaArr[idx];
+      if (!chosen) return;
+      const stage = document.getElementById('stitch-detail-stage');
+      if (stage) {
+        stage.innerHTML = chosen.type === 'video'
+          ? `<video src="${chosen.url}" class="w-full h-full object-cover" controls autoplay loop playsinline></video>`
+          : `<img src="${chosen.url}" class="w-full h-full object-cover" />`;
+      }
+      document.querySelectorAll('.stitch-thumb-btn').forEach((b, i) => {
+        b.className = `w-11 h-11 rounded-lg overflow-hidden border-2 ${i === idx ? 'border-brand' : 'border-borderWarm'} shrink-0 stitch-thumb-btn bg-black flex items-center justify-center`;
+      });
+    }
+
+    function sendStitchingWhatsAppOrder() {
+      if (!activeStitchingItem) return;
+      const extra = (document.getElementById('stitch-extra-note')?.value || '').trim() || 'Standard Boutique Finish';
+      const msg = `Assalamu Alaikum Firdous Ladies Tailor,\nMujhe custom stitching order dena hai:\n• Code: [${activeStitchingItem.code || 'ST-301'}]\n• Service: ${activeStitchingItem.name} (₹${activeStitchingItem.price})\n• Neck: ${selectedNeckDesign}\n• Sleeve: ${selectedSleeveDesign}\n• Extra Note: ${extra}`;
+      window.open(`https://wa.me/916350517782?text=${encodeURIComponent(msg)}`, '_blank');
+    }
+
+    function renderReelsFeed() {
+      const container = document.getElementById('reels-feed-container');
+      if (!container) return;
+      container.innerHTML = appState.reels.map(r => {
+        let media = '';
+        if (r.type === 'youtube') {
+          const yt = getYouTubeEmbedUrl(r.url);
+          media = `<iframe src="${yt}" class="w-full h-full" frameborder="0" allow="autoplay; encrypted-media"></iframe>`;
+        } else if (r.type === 'video') {
+          media = `<video src="${r.url}" class="w-full h-full object-cover" controls autoplay loop playsinline></video>`;
+        } else {
+          media = `<img src="${r.url}" class="w-full h-full object-cover" />`;
+        }
+        return `
+          <div class="relative aspect-[9/16] w-full bg-neutral-900 overflow-hidden">
+            ${media}
+            <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 via-black/45 to-transparent p-4 flex items-end justify-between">
+              <div>
+                <p class="text-[10px] font-bold uppercase tracking-wider text-amber-300">Firdous Tailor • Ansar Collection</p>
+                <h3 class="font-bold text-sm text-white mt-0.5">${r.title}</h3>
+                <p class="font-extrabold text-base text-amber-200 mt-0.5">₹${r.price}</p>
+              </div>
+              <a href="https://wa.me/916350517782?text=${encodeURIComponent('Mujhe yeh Reel design pasand aaya: ' + r.title + ' (₹' + r.price + ')')}" target="_blank" class="bg-brand text-white font-bold text-xs px-3.5 py-2 rounded-full flex items-center gap-1.5 shadow">
+                <i class="fa-brands fa-whatsapp"></i>
+                <span>Order</span>
+              </a>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function submitRapidoPickup() {
+      const name = (document.getElementById('pickup-name')?.value || '').trim();
+      const phone = (document.getElementById('pickup-phone')?.value || '').trim();
+      const service = (document.getElementById('pickup-service')?.value || '').trim() || 'Stitching Fabric Pickup';
+      const addr = (document.getElementById('pickup-address')?.value || '').trim();
+      if (!name || !addr) {
+        showToast('कृपया नाम और जयपुर का पता लिखें');
+        return;
+      }
+      const msg = `Assalamu Alaikum Firdous Ladies Tailor,\n2-Hour Home Fabric Pickup Booking:\n• Name: ${name}\n• Mobile: ${phone}\n• Work: ${service}\n• Address: ${addr}`;
+      window.open(`https://wa.me/916350517782?text=${encodeURIComponent(msg)}`, '_blank');
+    }
+
+    function runOrderTrack() {
+      const q = (document.getElementById('track-query-input')?.value || '').trim().toLowerCase();
+      const box = document.getElementById('track-result-box');
+      if (!q) {
+        showToast('कृपया FLT-ID या मोबाइल नंबर डालें');
+        return;
+      }
+      const found = appState.customers.find(c => c.id.toLowerCase() === q || c.phone.includes(q));
+      if (!found) {
+        box.innerHTML = `<p class="text-xs text-brand font-bold py-2">कोई रिकॉर्ड नहीं मिला। कृपया सही FLT-ID डालें या WhatsApp पर संपर्क करें।</p>`;
+        return;
+      }
+      const due = Math.max(0, (found.finalTotal || 0) - (found.advance || 0));
+      box.innerHTML = `
+        <div class="bg-cream border border-borderWarm rounded-xl p-3 space-y-1.5 text-xs">
+          <div class="flex items-center justify-between">
+            <span class="font-extrabold text-maroon">${found.id} • ${found.name}</span>
+            <span class="bg-emerald-700 text-white text-[10px] font-bold px-2 py-0.5 rounded-full">${found.status}</span>
+          </div>
+          <p class="text-muted">Final Bill: <strong class="text-ink">₹${found.finalTotal}</strong> | Paid: <strong class="text-emerald-700">₹${found.advance}</strong> | Balance: <strong class="text-brand">₹${due}</strong></p>
+        </div>
+      `;
+    }
+
+    // ==================== ADMIN LOGIN & 2 SECURITY QUESTIONS ====================
+    function openAdminLogin() {
+      document.getElementById('admin-pin-input').value = '';
+      toggleSecurityResetBox(false);
+      navigateTo('admin-login');
+    }
+
+    function verifyAdminPin() {
+      const val = (document.getElementById('admin-pin-input')?.value || '').trim();
+      if (val === appState.ownerPin) {
+        isAdminUnlocked = true;
+        showToast('Owner Mode Unlocked ✓');
+        navigateTo('shop');
+      } else {
+        showToast('गलत PIN! नीचे सिक्योरिटी सवालों से बदल सकते हैं');
+      }
+    }
+
+    function toggleSecurityResetBox(show) {
+      const loginBox = document.getElementById('pin-login-box');
+      const resetBox = document.getElementById('security-reset-box');
+      if (show) {
+        loginBox.classList.add('hidden');
+        resetBox.classList.remove('hidden');
+        document.getElementById('login-sec-q1-label').textContent = '1. ' + appState.security.q1;
+        document.getElementById('login-sec-q2-label').textContent = '2. ' + appState.security.q2;
+      } else {
+        resetBox.classList.add('hidden');
+        loginBox.classList.remove('hidden');
+      }
+    }
+
+    function resetPinWithSecurityQuestions() {
+      const a1 = (document.getElementById('login-sec-a1-input')?.value || '').trim().toLowerCase();
+      const a2 = (document.getElementById('login-sec-a2-input')?.value || '').trim().toLowerCase();
+      const newPin = (document.getElementById('login-new-pin-input')?.value || '').trim();
+
+      if (a1 !== appState.security.a1.trim().toLowerCase() || a2 !== appState.security.a2.trim().toLowerCase()) {
+        showToast('सिक्योरिटी जवाब मैच नहीं हुए!');
+        return;
+      }
+      if (newPin.length < 4) {
+        showToast('कम से कम 4 अंकों का नया PIN डालें');
+        return;
+      }
+      appState.ownerPin = newPin;
+      saveState();
+      isAdminUnlocked = true;
+      showToast('नया PIN सेट हो गया है ✓');
+      navigateTo('shop');
+    }
+
+    function exitAdminMode() {
+      isAdminUnlocked = false;
+      showToast('Customer View Active');
+      navigateTo('shop');
+    }
+
+    // ==================== UNIFIED ADMIN TABS ====================
+    function switchAdminTab(tab) {
+      if (!isAdminUnlocked) {
+        openAdminLogin();
+        return;
+      }
+      navigateTo('admin-workspace');
+      ['khata', 'stores', 'catalog', 'media', 'rates', 'security'].forEach(t => {
+        const el = document.getElementById('admin-tab-' + t);
+        if (el) el.classList.add('hidden');
+      });
+      document.getElementById('admin-tab-' + tab).classList.remove('hidden');
+
+      const titles = {
+        khata: 'Customer Chat & Digital Bill',
+        stores: 'Create Partner Store',
+        catalog: 'Add & Edit Designs',
+        media: '16:9 Banners & 9:16 Reels',
+        rates: 'Stitching Rate Catalogue',
+        security: 'Security & Owner PIN'
+      };
+      document.getElementById('admin-section-title').textContent = titles[tab] || 'Owner Workspace';
+
+      const navMap = { khata: 'anav-khata', catalog: 'anav-catalog', media: 'anav-media', rates: 'anav-rates' };
+      ['anav-store', 'anav-khata', 'anav-catalog', 'anav-media', 'anav-rates'].forEach(id => {
+        document.getElementById(id).className = 'flex flex-col items-center justify-center gap-0.5 text-muted';
+      });
+      if (navMap[tab]) {
+        document.getElementById(navMap[tab]).className = 'flex flex-col items-center justify-center gap-0.5 text-brand font-bold';
+      }
+
+      if (tab === 'khata') {
+        showKhataSubView('list');
+        renderKhataList();
+      } else if (tab === 'stores') {
+        renderPartnerStoresPanel();
+      } else if (tab === 'catalog') {
+        renderAdminCatalogPanel();
+      } else if (tab === 'media') {
+        renderAdminMediaPanel();
+      } else if (tab === 'rates') {
+        renderAdminRatesPanel();
+      } else if (tab === 'security') {
+        document.getElementById('set-sec-q1').value = appState.security.q1;
+        document.getElementById('set-sec-a1').value = appState.security.a1;
+        document.getElementById('set-sec-q2').value = appState.security.q2;
+        document.getElementById('set-sec-a2').value = appState.security.a2;
+        document.getElementById('set-owner-pin').value = '';
+      }
+    }
+
+    function saveSecuritySettingsFromDashboard() {
+      const q1 = document.getElementById('set-sec-q1').value.trim();
+      const a1 = document.getElementById('set-sec-a1').value.trim();
+      const q2 = document.getElementById('set-sec-q2').value.trim();
+      const a2 = document.getElementById('set-sec-a2').value.trim();
+      const pin = document.getElementById('set-owner-pin').value.trim();
+      if (!q1 || !a1 || !q2 || !a2) {
+        showToast('दोनों सवाल और जवाब भरना ज़रूरी है');
+        return;
+      }
+      appState.security = { q1, a1, q2, a2 };
+      if (pin.length >= 4) appState.ownerPin = pin;
+      saveState();
+      showToast('Security Questions & PIN Saved ✓');
+    }
+
+    // ==================== PARTNER STORES CREATOR ====================
+    function renderPartnerStoresPanel() {
+      if (!Array.isArray(appState.partnerStores)) appState.partnerStores = [];
+      document.getElementById('partner-stores-count').textContent = appState.partnerStores.length;
+      const list = document.getElementById('partner-stores-list');
+      list.innerHTML = appState.partnerStores.map((st, idx) => `
+        <div class="bg-white border border-borderWarm rounded-xl p-3 flex items-center justify-between">
+          <div>
+            <h4 class="font-bold text-xs text-maroon">${st.name}</h4>
+            <p class="text-[11px] text-ink font-medium mt-0.5">${st.specialty}</p>
+            <p class="text-[10px] text-muted mt-0.5"><i class="fa-solid fa-location-dot text-brand mr-1"></i>${st.address} • ${st.phone}</p>
+          </div>
+          <button onclick="deletePartnerStore(${idx})" class="w-8 h-8 rounded-full bg-rose-50 text-brand flex items-center justify-center text-xs shrink-0">
+            <i class="fa-solid fa-trash"></i>
+          </button>
+        </div>
+      `).join('');
+    }
+
+    function createNewPartnerStore() {
+      const name = document.getElementById('new-store-name').value.trim();
+      const specialty = document.getElementById('new-store-specialty').value.trim() || 'Zari & Boutique Partner';
+      const phone = document.getElementById('new-store-phone').value.trim() || '916350517782';
+      const address = document.getElementById('new-store-address').value.trim() || 'Jaipur';
+      if (!name) {
+        showToast('नए स्टोर का नाम लिखें');
+        return;
+      }
+      if (!Array.isArray(appState.partnerStores)) appState.partnerStores = [];
+      appState.partnerStores.unshift({
+        id: 'store-' + Date.now(),
+        name,
+        specialty,
+        phone,
+        address
+      });
+      if (!appState.categories.some(c => c.name.toLowerCase() === name.toLowerCase())) {
+        appState.categories.push({
+          name,
+          thumb: 'https://images.unsplash.com/photo-1556905055-8f358a7a47b2?auto=format&fit=crop&w=200&q=80'
+        });
+      }
+      document.getElementById('new-store-name').value = '';
+      document.getElementById('new-store-specialty').value = '';
+      document.getElementById('new-store-phone').value = '';
+      document.getElementById('new-store-address').value = '';
+      saveState();
+      renderPartnerStoresPanel();
+      renderCategories();
+      showToast('नया पार्टनर स्टोर बन गया है ✓');
+    }
+
+    function deletePartnerStore(idx) {
+      appState.partnerStores.splice(idx, 1);
+      saveState();
+      renderPartnerStoresPanel();
+      showToast('Partner Store Removed');
+    }
+
+    // ==================== WHATSAPP CHAT & SMART BILL PICKER ====================
+    function showKhataSubView(sub) {
+      document.getElementById('khata-list-view').classList.add('hidden');
+      document.getElementById('khata-new-customer-view').classList.add('hidden');
+      document.getElementById('khata-chat-view').classList.add('hidden');
+      document.getElementById('khata-receipt-view').classList.add('hidden');
+      if (sub === 'list') document.getElementById('khata-list-view').classList.remove('hidden');
+      if (sub === 'new') document.getElementById('khata-new-customer-view').classList.remove('hidden');
+      if (sub === 'chat') document.getElementById('khata-chat-view').classList.remove('hidden');
+      if (sub === 'receipt') document.getElementById('khata-receipt-view').classList.remove('hidden');
+    }
+
+    function renderKhataList() {
+      const list = document.getElementById('khata-customers-list');
+      const q = (document.getElementById('khata-search-input')?.value || '').trim().toLowerCase();
+      const filtered = appState.customers.filter(c =>
+        !q || c.name.toLowerCase().includes(q) || c.phone.includes(q) || c.id.toLowerCase().includes(q)
+      );
+      list.innerHTML = filtered.map(c => {
+        const due = Math.max(0, (c.finalTotal || 0) - (c.advance || 0));
+        const initials = c.name.split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase();
+        return `
+          <div onclick="openCustomerChat('${c.id}')" class="bg-white border border-borderWarm rounded-xl p-3 flex items-center justify-between cursor-pointer active:scale-[0.99]">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <div class="w-9 h-9 rounded-full bg-emerald-100 text-[#075E54] font-extrabold text-xs flex items-center justify-center shrink-0">${initials}</div>
+              <div class="min-w-0">
+                <div class="flex items-center gap-1.5">
+                  <span class="font-bold text-xs text-ink truncate">${c.name}</span>
+                  <span class="text-[9.5px] font-extrabold bg-amber-100 text-maroon px-1.5 py-0.2 rounded">${c.id}</span>
+                </div>
+                <p class="text-[11px] text-muted truncate mt-0.5">${c.phone} • ${c.status}</p>
+              </div>
+            </div>
+            <div class="text-right shrink-0">
+              <span class="text-xs font-extrabold ${due > 0 ? 'text-brand' : 'text-emerald-700'}">${due > 0 ? 'Due ₹' + due : 'Paid ✓'}</span>
+              <p class="text-[10px] text-muted">Bill ₹${c.finalTotal}</p>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function openNewCustomerForm() {
+      const nextNum = 1001 + appState.customers.length;
+      document.getElementById('next-flt-id-badge').textContent = 'FLT-' + nextNum;
+      document.getElementById('new-cust-phone').value = '';
+      document.getElementById('new-cust-name').value = '';
+      document.getElementById('new-cust-note').value = '';
+      document.getElementById('rcm-existing-phone-alert').classList.add('hidden');
+      showKhataSubView('new');
+    }
+
+    function checkExistingCustomerPhone(rawPhone) {
+      const clean = (rawPhone || '').replace(/\D/g, '');
+      const alertBox = document.getElementById('rcm-existing-phone-alert');
+      if (clean.length < 5) {
+        alertBox.classList.add('hidden');
+        return;
+      }
+      const matches = appState.customers.filter(c => c.phone.replace(/\D/g, '').includes(clean));
+      if (!matches.length) {
+        alertBox.classList.add('hidden');
+        return;
+      }
+      alertBox.classList.remove('hidden');
+      alertBox.innerHTML = `
+        <p class="text-[11px] font-extrabold text-maroon"><i class="fa-solid fa-circle-info text-brand mr-1"></i>यह मोबाइल नंबर पहले से इन नाम से मौजूद है:</p>
+        <div class="space-y-1.5">
+          ${matches.map(m => `
+            <div class="bg-white border border-amber-200 rounded-lg px-2.5 py-1.5 flex items-center justify-between">
+              <div>
+                <p class="text-xs font-bold text-ink">${m.name} <span class="text-[10px] text-maroon font-extrabold">(${m.id})</span></p>
+                <p class="text-[10px] text-muted">${m.phone} • Bill ₹${m.finalTotal}</p>
+              </div>
+              <button onclick="openCustomerReceipt('${m.id}')" class="bg-maroon text-white text-[10.5px] font-bold px-2.5 py-1 rounded-lg">इसी पर बिल बनाएं →</button>
+            </div>
+          `).join('')}
+        </div>
+        <p class="text-[10px] text-muted">अगर इसी नंबर पर दूसरे नाम से नया खाता बनाना है, तो नीचे नया नाम लिखकर Create दबाएं।</p>
+      `;
+    }
+
+    function createNewCustomerRecord() {
+      const name = document.getElementById('new-cust-name').value.trim();
+      const phone = document.getElementById('new-cust-phone').value.trim();
+      const note = document.getElementById('new-cust-note').value.trim();
+      if (!name) {
+        showToast('ग्राहक का नाम लिखें');
+        return;
+      }
+      const newId = 'FLT-' + (1001 + appState.customers.length);
+      const cust = {
+        id: newId,
+        name,
+        phone: phone || '9100000000',
+        status: 'Order Received',
+        items: [],
+        finalTotal: 0,
+        advance: 0,
+        naap: note,
+        messages: [
+          { sender: 'shop', text: `Assalamu Alaikum ${name} ji! Aapka Permanent Track ID ${newId} ban gaya hai.`, time: 'Now' }
+        ]
+      };
+      appState.customers.unshift(cust);
+      saveState();
+      openCustomerReceipt(newId);
+    }
+
+    function openCustomerChat(custId) {
+      const cust = appState.customers.find(c => c.id === custId);
+      if (!cust) return;
+      activeCustomerId = custId;
+      const initials = cust.name.split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase();
+      document.getElementById('chat-cust-avatar').textContent = initials;
+      document.getElementById('chat-cust-name').textContent = cust.name;
+      document.getElementById('chat-cust-meta').textContent = `${cust.id} • ${cust.phone} • ${cust.status}`;
+      renderCustomerChatMessages();
+      showKhataSubView('chat');
+    }
+
+    function renderCustomerChatMessages() {
+      const cust = appState.customers.find(c => c.id === activeCustomerId);
+      const feed = document.getElementById('chat-messages-feed');
+      if (!cust || !feed) return;
+      if (!Array.isArray(cust.messages)) cust.messages = [];
+      feed.innerHTML = cust.messages.map(m => `
+        <div class="flex justify-end">
+          <div class="bg-[#DCF8C6] text-ink rounded-2xl rounded-tr-xs px-3 py-2 max-w-[85%] shadow-2xs space-y-1">
+            ${m.image ? `<img src="${m.image}" class="w-full rounded-lg max-h-56 object-contain bg-white border border-black/5" />` : ''}
+            ${m.text ? `<p class="text-xs whitespace-pre-line leading-relaxed">${m.text}</p>` : ''}
+            <p class="text-[9.5px] text-muted text-right">${m.time || 'Now'} ✓✓</p>
+          </div>
+        </div>
+      `).join('');
+      feed.scrollTop = feed.scrollHeight;
+    }
+
+    function sendTextInCustomerChat() {
+      const cust = appState.customers.find(c => c.id === activeCustomerId);
+      const inp = document.getElementById('chat-text-input');
+      const txt = (inp?.value || '').trim();
+      if (!cust || !txt) return;
+      const time = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+      cust.messages.push({ sender: 'shop', text: txt, time });
+      autoUpdateStatusFromChatText(cust, txt);
+      inp.value = '';
+      saveState();
+      renderCustomerChatMessages();
+    }
+
+    function sendQuickChatPreset(txt) {
+      const cust = appState.customers.find(c => c.id === activeCustomerId);
+      if (!cust) return;
+      const time = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+      cust.messages.push({ sender: 'shop', text: txt, time });
+      autoUpdateStatusFromChatText(cust, txt);
+      saveState();
+      renderCustomerChatMessages();
+    }
+
+    function autoUpdateStatusFromChatText(cust, txt) {
+      const low = txt.toLowerCase();
+      if (low.includes('ready for deliver') || low.includes('ready') || low.includes('तैयार')) {
+        cust.status = 'Ready for Delivery';
+        document.getElementById('chat-cust-meta').textContent = `${cust.id} • ${cust.phone} • Ready for Delivery ✓`;
+        showToast(`Track ID ${cust.id} → Ready for Delivery अपडेट हो गया ✓`);
+      } else if (low.includes('delivered') || low.includes('डिलीवर')) {
+        cust.status = 'Delivered';
+        document.getElementById('chat-cust-meta').textContent = `${cust.id} • ${cust.phone} • Delivered ✓`;
+      }
+    }
+
+    function sendPhotoInCustomerChat(input) {
+      const cust = appState.customers.find(c => c.id === activeCustomerId);
+      const file = input.files && input.files[0];
+      if (!cust || !file) return;
+      const reader = new FileReader();
+      reader.onload = e => {
+        const time = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+        cust.messages.push({ sender: 'shop', text: 'Photo attached', image: e.target.result, time });
+        saveState();
+        renderCustomerChatMessages();
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function openBillBuilderFromChat() {
+      if (activeCustomerId) openCustomerReceipt(activeCustomerId);
+    }
+
+    function quickSearchFromChatToBill(query) {
+      if (!activeCustomerId) return;
+      openCustomerReceipt(activeCustomerId);
+      const billSearchInp = document.getElementById('bill-code-search');
+      if (billSearchInp) {
+        billSearchInp.value = query;
+        billSearchInp.focus();
+        openBillPickerDrawer();
+        filterBillPickerSuggestions();
+      }
+    }
+
+    function openCustomerReceipt(custId) {
+      const cust = appState.customers.find(c => c.id === custId);
+      if (!cust) return;
+      activeCustomerId = custId;
+      document.getElementById('receipt-cust-id-pill').textContent = cust.id;
+      document.getElementById('receipt-cust-name').textContent = cust.name;
+      document.getElementById('receipt-cust-phone').textContent = cust.phone;
+      document.getElementById('receipt-status-select').value = cust.status || 'Order Received';
+      document.getElementById('bill-final-input').value = cust.finalTotal || 0;
+      document.getElementById('bill-adv-input').value = cust.advance || 0;
+      document.getElementById('bill-naap-notes').value = cust.naap || '';
+      renderBillPickerList();
+      renderSelectedBillItems();
+      recalcBillDiscountAndBalance();
+      showKhataSubView('receipt');
+    }
+
+    function updateCustomerStatus(newStatus) {
+      const cust = appState.customers.find(c => c.id === activeCustomerId);
+      if (!cust) return;
+      cust.status = newStatus;
+      saveState();
+      showToast('Status Updated: ' + newStatus);
+    }
+
+    function saveCustomerNaapNotes(val) {
+      const cust = appState.customers.find(c => c.id === activeCustomerId);
+      if (!cust) return;
+      cust.naap = val;
+      saveState();
+    }
+
+    function openBillPickerDrawer() {
+      document.getElementById('bill-picker-drawer').classList.remove('hidden');
+    }
+
+    function toggleBillPickerDrawer() {
+      document.getElementById('bill-picker-drawer').classList.toggle('hidden');
+      renderBillPickerList();
+    }
+
+    function setBillPickerTab(tab) {
+      billPickerTab = tab;
+      ['all', 'stitching', 'readymade'].forEach(t => {
+        const btn = document.getElementById('bp-tab-' + t);
+        if (btn) {
+          btn.className = t === tab
+            ? 'py-1 text-[10.5px] font-bold rounded bg-maroon text-white'
+            : 'py-1 text-[10.5px] font-bold rounded text-ink';
+        }
+      });
+      renderBillPickerList();
+    }
+
+    function filterBillPickerSuggestions() {
+      openBillPickerDrawer();
+      renderBillPickerList();
+    }
+
+    function searchAndHighlightBillItem() {
+      openBillPickerDrawer();
+      renderBillPickerList();
+    }
+
+    function renderBillPickerList() {
+      const list = document.getElementById('bill-picker-list');
+      if (!list) return;
+      const q = (document.getElementById('bill-code-search')?.value || '').trim().toLowerCase();
+
+      const stitchingItems = appState.rates.map(r => ({
+        kind: 'stitching',
+        code: r.code || 'ST',
+        name: r.name,
+        price: Number(r.price) || 0,
+        thumb: (Array.isArray(r.mediaList) && r.mediaList[0] ? r.mediaList[0].url : r.mediaUrl) || 'https://placehold.co/100x100/F3ECEA/5C1628?text=ST',
+        isVid: (Array.isArray(r.mediaList) && r.mediaList[0] ? r.mediaList[0].type === 'video' : r.mediaType === 'video')
+      }));
+
+      const readymadeItems = appState.products.map(p => ({
+        kind: 'readymade',
+        code: p.code || 'AC',
+        name: p.title,
+        price: Number(p.price) || 0,
+        thumb: p.image || 'https://placehold.co/100x100/F3ECEA/5C1628?text=AC',
+        isVid: p.mediaType === 'video'
+      }));
+
+      let combined = [];
+      if (billPickerTab === 'stitching') combined = stitchingItems;
+      else if (billPickerTab === 'readymade') combined = readymadeItems;
+      else combined = [...stitchingItems, ...readymadeItems];
+
+      const filtered = combined.filter(it =>
+        !q || it.code.toLowerCase().includes(q) || it.name.toLowerCase().includes(q)
+      );
+
+      if (!filtered.length) {
+        list.innerHTML = `<p class="text-[11px] text-muted text-center py-3">कोई मिलता-जुलता डिज़ाइन या कोड नहीं मिला।</p>`;
+        return;
+      }
+
+      list.innerHTML = filtered.map(it => `
+        <div onclick="addWebsiteItemToBill('${it.code.replace(/'/g, "\\'")}', '${it.name.replace(/'/g, "\\'")}', ${it.price})" class="bg-white border border-borderWarm rounded-lg p-1.5 flex items-center justify-between gap-2 cursor-pointer hover:border-brand active:scale-[0.99]">
+          <div class="flex items-center gap-2 min-w-0">
+            <div class="w-10 h-10 rounded-lg overflow-hidden bg-warmSand shrink-0">
+              ${it.isVid
+                ? `<video src="${it.thumb}" class="w-full h-full object-cover" muted></video>`
+                : `<img src="${it.thumb}" class="w-full h-full object-cover" />`
+              }
+            </div>
+            <div class="min-w-0">
+              <div class="flex items-center gap-1">
+                <span class="text-[9.5px] font-extrabold bg-amber-100 text-maroon px-1.5 rounded">${it.code}</span>
+                <span class="text-[9px] font-bold text-muted uppercase">${it.kind === 'stitching' ? 'सिलाई' : 'रेडीमेड'}</span>
+              </div>
+              <p class="text-[11px] font-bold text-ink truncate mt-0.5">${it.name}</p>
+            </div>
+          </div>
+          <div class="text-right shrink-0">
+            <p class="text-xs font-extrabold text-brand">₹${it.price}</p>
+            <span class="text-[9.5px] font-bold text-emerald-700">+ जोड़ें</span>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function addWebsiteItemToBill(code, name, price) {
+      const cust = appState.customers.find(c => c.id === activeCustomerId);
+      if (!cust) return;
+      if (!Array.isArray(cust.items)) cust.items = [];
+      const existing = cust.items.find(i => i.code === code && i.name === name);
+      if (existing) {
+        existing.qty = (existing.qty || 1) + 1;
+      } else {
+        cust.items.push({ code, name, price: Number(price) || 0, qty: 1 });
+      }
+      const fullSub = cust.items.reduce((sum, it) => sum + (it.price * (it.qty || 1)), 0);
+      cust.finalTotal = fullSub;
+      document.getElementById('bill-final-input').value = fullSub;
+      saveState();
+      renderSelectedBillItems();
+      recalcBillDiscountAndBalance();
+      showToast(`${name} बिल में जुड़ गया ✓`);
+    }
+
+    function addCustomBillItem() {
+      const name = (document.getElementById('bill-custom-name')?.value || '').trim();
+      const price = Number(document.getElementById('bill-custom-price')?.value || 0);
+      if (!name || price <= 0) {
+        showToast('आइटम का नाम और ₹ रेट लिखें');
+        return;
+      }
+      addWebsiteItemToBill('CUST', name, price);
+      document.getElementById('bill-custom-name').value = '';
+      document.getElementById('bill-custom-price').value = '';
+    }
+
+    function removeBillItemAt(idx) {
+      const cust = appState.customers.find(c => c.id === activeCustomerId);
+      if (!cust || !Array.isArray(cust.items)) return;
+      cust.items.splice(idx, 1);
+      const fullSub = cust.items.reduce((sum, it) => sum + (it.price * (it.qty || 1)), 0);
+      cust.finalTotal = fullSub;
+      document.getElementById('bill-final-input').value = fullSub;
+      saveState();
+      renderSelectedBillItems();
+      recalcBillDiscountAndBalance();
+    }
+
+    function renderSelectedBillItems() {
+      const cust = appState.customers.find(c => c.id === activeCustomerId);
+      const list = document.getElementById('bill-selected-items-list');
+      if (!cust || !list) return;
+      const items = Array.isArray(cust.items) ? cust.items : [];
+      document.getElementById('bill-items-count').textContent = items.length;
+      const subTotal = items.reduce((s, it) => s + (it.price * (it.qty || 1)), 0);
+      document.getElementById('bill-items-subtotal').textContent = subTotal;
+
+      if (!items.length) {
+        list.innerHTML = `<p class="text-[11px] text-muted py-1">ऊपर सर्च बार से रेडीमेड या सिलाई डिज़ाइन चुनें।</p>`;
+        return;
+      }
+      list.innerHTML = items.map((it, idx) => `
+        <div class="bg-cream border border-borderWarm rounded-lg px-2.5 py-1.5 flex items-center justify-between text-xs">
+          <div class="min-w-0 pr-2">
+            <p class="font-bold text-ink truncate"><span class="text-maroon">[${it.code}]</span> ${it.name}</p>
+            <p class="text-[10px] text-muted">₹${it.price} × ${it.qty || 1} = ₹${it.price * (it.qty || 1)}</p>
+          </div>
+          <button onclick="removeBillItemAt(${idx})" class="text-brand text-xs px-1.5"><i class="fa-solid fa-trash"></i></button>
+        </div>
+      `).join('');
+    }
+
+    function recalcBillDiscountAndBalance() {
+      const cust = appState.customers.find(c => c.id === activeCustomerId);
+      if (!cust) return;
+      const items = Array.isArray(cust.items) ? cust.items : [];
+      const fullSub = items.reduce((s, it) => s + (it.price * (it.qty || 1)), 0);
+      const finalVal = Number(document.getElementById('bill-final-input')?.value || 0);
+      const advVal = Number(document.getElementById('bill-adv-input')?.value || 0);
+      const due = Math.max(0, finalVal - advVal);
+
+      cust.finalTotal = finalVal;
+      cust.advance = advVal;
+      saveState();
+
+      document.getElementById('bill-balance-display').textContent = '₹' + due;
+      const banner = document.getElementById('bill-auto-discount-banner');
+      const discText = document.getElementById('bill-auto-discount-text');
+      if (fullSub > 0 && finalVal < fullSub) {
+        const saved = fullSub - finalVal;
+        const pct = Math.round((saved / fullSub) * 100);
+        banner.classList.remove('hidden');
+        discText.textContent = `${pct}% OFF (-₹${saved})`;
+      } else {
+        banner.classList.add('hidden');
+      }
+    }
+
+    function buildFormattedBillText(cust) {
+      const items = Array.isArray(cust.items) ? cust.items : [];
+      const fullSub = items.reduce((s, it) => s + (it.price * (it.qty || 1)), 0);
+      const finalVal = Number(cust.finalTotal || 0);
+      const advVal = Number(cust.advance || 0);
+      const due = Math.max(0, finalVal - advVal);
+      const lines = items.map((it, i) => `${i + 1}. [${it.code}] ${it.name} x${it.qty || 1} = ₹${it.price * (it.qty || 1)}`).join('\n');
+      let discLine = '';
+      if (fullSub > 0 && finalVal < fullSub) {
+        const saved = fullSub - finalVal;
+        const pct = Math.round((saved / fullSub) * 100);
+        discLine = `\n• Full Amount: ₹${fullSub}\n• Hamari Taraf Se Chhoot (Discount): ${pct}% OFF (-₹${saved})`;
+      }
+      return `*FIRDOUS LADIES TAILOR • ANSAR COLLECTION*\nJaipur • Ph: +91 6350517782\n--------------------------------\n*Track ID:* ${cust.id}\n*Customer:* ${cust.name} (${cust.phone})\n*Status:* ${cust.status}\n--------------------------------\n${lines || 'Custom Order'}${discLine}\n*Final Bill:* ₹${finalVal}\n*Advance Paid:* ₹${advVal}\n*Balance Due:* ₹${due}\n${cust.naap ? '*Naap:* ' + cust.naap : ''}`;
+    }
+
+    function generateReceiptCanvasDataUrl(cust) {
+      const canvas = document.createElement('canvas');
+      canvas.width = 720;
+      const items = Array.isArray(cust.items) ? cust.items : [];
+      canvas.height = 540 + (items.length * 42);
+      const ctx = canvas.getContext('2d');
+
+      ctx.fillStyle = '#FAF7F5';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      ctx.fillStyle = '#5C1628';
+      ctx.fillRect(0, 0, canvas.width, 115);
+
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = 'bold 30px Georgia, serif';
+      ctx.fillText('Firdous Ladies Tailor', 32, 52);
+      ctx.font = 'bold 15px sans-serif';
+      ctx.fillStyle = '#FDE68A';
+      ctx.fillText('ANSAR COLLECTION • JAIPUR (+91 6350517782)', 32, 82);
+
+      ctx.fillStyle = '#1E1618';
+      ctx.font = 'bold 20px sans-serif';
+      ctx.fillText(`Track ID: ${cust.id}   |   Status: ${cust.status}`, 32, 155);
+      ctx.font = '18px sans-serif';
+      ctx.fillText(`Customer: ${cust.name} (${cust.phone})`, 32, 188);
+
+      ctx.strokeStyle = '#E6D9D5';
+      ctx.beginPath();
+      ctx.moveTo(32, 210);
+      ctx.lineTo(688, 210);
+      ctx.stroke();
+
+      let y = 248;
+      items.forEach((it, idx) => {
+        ctx.fillStyle = '#1E1618';
+        ctx.font = 'bold 17px sans-serif';
+        ctx.fillText(`${idx + 1}. [${it.code}] ${it.name.slice(0, 34)} x${it.qty || 1}`, 32, y);
+        ctx.fillText(`₹${it.price * (it.qty || 1)}`, 590, y);
+        y += 40;
+      });
+
+      const fullSub = items.reduce((s, it) => s + (it.price * (it.qty || 1)), 0);
+      const finalVal = Number(cust.finalTotal || 0);
+      const advVal = Number(cust.advance || 0);
+      const due = Math.max(0, finalVal - advVal);
+
+      y += 15;
+      ctx.beginPath();
+      ctx.moveTo(32, y);
+      ctx.lineTo(688, y);
+      ctx.stroke();
+      y += 38;
+
+      if (fullSub > 0 && finalVal < fullSub) {
+        const saved = fullSub - finalVal;
+        const pct = Math.round((saved / fullSub) * 100);
+        ctx.fillStyle = '#6D5E62';
+        ctx.font = '18px sans-serif';
+        ctx.fillText(`Full Amount: ₹${fullSub}`, 32, y);
+        y += 32;
+        ctx.fillStyle = '#0F766E';
+        ctx.font = 'bold 19px sans-serif';
+        ctx.fillText(`Hamari Taraf Se Discount: ${pct}% OFF (-₹${saved})`, 32, y);
+        y += 38;
+      }
+
+      ctx.fillStyle = '#1E1618';
+      ctx.font = 'bold 24px sans-serif';
+      ctx.fillText(`Final Bill: ₹${finalVal}   |   Paid: ₹${advVal}   |   Due: ₹${due}`, 32, y);
+
+      return canvas.toDataURL('image/png');
+    }
+
+    function postBillBubbleInChatOnly() {
+      const cust = appState.customers.find(c => c.id === activeCustomerId);
+      if (!cust) return;
+      const imgUrl = generateReceiptCanvasDataUrl(cust);
+      const txt = buildFormattedBillText(cust);
+      const time = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+      if (!Array.isArray(cust.messages)) cust.messages = [];
+      cust.messages.push({ sender: 'shop', text: txt, image: imgUrl, time });
+      saveState();
+      showToast('HD Receipt Saved in Chat ✓');
+      openCustomerChat(cust.id);
+    }
+
+    function shareBillImageAndText(appType) {
+      const cust = appState.customers.find(c => c.id === activeCustomerId);
+      if (!cust) return;
+      const imgUrl = generateReceiptCanvasDataUrl(cust);
+      const txt = buildFormattedBillText(cust);
+      const time = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+      if (!Array.isArray(cust.messages)) cust.messages = [];
+      cust.messages.push({ sender: 'shop', text: txt, image: imgUrl, time });
+      saveState();
+
+      const a = document.createElement('a');
+      a.href = imgUrl;
+      a.download = `${cust.id}_Receipt.png`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+
+      let cleanPhone = (cust.phone || '').replace(/\D/g, '');
+      if (cleanPhone.length === 10) cleanPhone = '91' + cleanPhone;
+      const waBase = appType === 'business'
+        ? `https://api.whatsapp.com/send?phone=${cleanPhone}&text=${encodeURIComponent(txt)}`
+        : `https://wa.me/${cleanPhone}?text=${encodeURIComponent(txt)}`;
+      window.open(waBase, '_blank');
+      showToast('HD Receipt Photo Downloaded & Opening WhatsApp ✓');
+    }
+
+    // ==================== CATALOG & RATES ADMIN EDITORS ====================
+    function renderAdminCatalogPanel() {
+      const catSel = document.getElementById('new-prod-cat');
+      if (catSel) {
+        catSel.innerHTML = appState.categories.filter(c => c.name !== 'All').map(c => `<option value="${c.name}">${c.name}</option>`).join('');
+      }
+      document.getElementById('admin-prod-count').textContent = appState.products.length;
+      const list = document.getElementById('admin-products-list');
+      list.innerHTML = appState.products.map((p, idx) => `
+        <div class="bg-white border border-borderWarm rounded-xl p-2.5 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <img src="${p.image}" class="w-12 h-12 rounded-lg object-cover bg-warmSand shrink-0" />
+            <div class="min-w-0">
+              <p class="text-[10px] font-extrabold text-maroon">${p.code || 'AC'} • ${p.category}</p>
+              <h4 class="font-bold text-xs text-ink truncate">${p.title}</h4>
+              <p class="text-xs font-extrabold text-brand">₹${p.price}</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button onclick="openEditProductModal('${p.id}')" class="w-8 h-8 rounded-full bg-cream border border-borderWarm text-ink flex items-center justify-center text-xs"><i class="fa-solid fa-pen"></i></button>
+            <button onclick="deleteCatalogProduct(${idx})" class="w-8 h-8 rounded-full bg-rose-50 text-brand flex items-center justify-center text-xs"><i class="fa-solid fa-trash"></i></button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function pasteSampleProduct() {
+      document.getElementById('new-prod-title').value = 'Jaipuri Pure Cotton Suit with Hand Block Dupatta';
+      document.getElementById('new-prod-price').value = '1150';
+      document.getElementById('new-prod-fabric').value = '100% Pure Mulmul Cotton • M, L, XL';
+      document.getElementById('new-prod-desc').value = 'Soft breathable Jaipuri cotton suit with mirror lace neck.';
+    }
+
+    function autoParseSmartPaste(txt) {
+      if (!txt) return;
+      const priceMatch = txt.match(/(?:₹|rs\.?|inr)\s*(\d{2,5})/i);
+      if (priceMatch) document.getElementById('new-prod-price').value = priceMatch[1];
+      const firstLine = txt.split('\n').map(l => l.trim()).find(l => l.length > 4);
+      if (firstLine && !document.getElementById('new-prod-title').value) {
+        document.getElementById('new-prod-title').value = firstLine.slice(0, 60);
+      }
+      document.getElementById('new-prod-desc').value = txt.trim();
+    }
+
+    function handleNewProductFiles(input) {
+      const files = Array.from(input.files || []);
+      if (!files.length) return;
+      pendingNewProdPhotos = [];
+      pendingNewProdIsVideo = files[0].type.startsWith('video/');
+      if (pendingNewProdIsVideo) {
+        pendingNewProdPhotos.push(URL.createObjectURL(files[0]));
+        document.getElementById('new-prod-photo-label').textContent = '1 Video ✓';
+        return;
+      }
+      files.forEach(file => {
+        const reader = new FileReader();
+        reader.onload = e => {
+          pendingNewProdPhotos.push(e.target.result);
+          document.getElementById('new-prod-photo-label').textContent = `${pendingNewProdPhotos.length} Photo(s) ✓`;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function publishNewProduct() {
+      const title = document.getElementById('new-prod-title').value.trim();
+      const price = Number(document.getElementById('new-prod-price').value || 0);
+      const category = document.getElementById('new-prod-cat').value || 'Ladies Suits';
+      const fabric = document.getElementById('new-prod-fabric').value.trim() || 'Premium Boutique Fabric';
+      const description = document.getElementById('new-prod-desc').value.trim() || 'Custom boutique fitting available.';
+      if (!title || price <= 0) {
+        showToast('Product Title aur Price ₹ likhein');
+        return;
+      }
+      const imgs = pendingNewProdPhotos.length
+        ? [...pendingNewProdPhotos]
+        : ['https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=600&q=80'];
+      const code = 'AC-' + (101 + appState.products.length);
+      appState.products.unshift({
+        id: 'prod-' + Date.now(),
+        code,
+        title,
+        price,
+        category,
+        fabric,
+        description,
+        isOffer: true,
+        mediaType: pendingNewProdIsVideo ? 'video' : 'image',
+        image: imgs[0],
+        images: imgs
+      });
+
+      // Auto-sync video to 9:16 Reels feed so it plays automatically in Reels tab
+      if (pendingNewProdIsVideo) {
+        appState.reels.unshift({
+          id: 'reel-' + Date.now(),
+          title: `${title} (${code})`,
+          price,
+          type: 'video',
+          url: imgs[0],
+          likes: 1,
+          views: 1,
+          liked: false
+        });
+      }
+
+      pendingNewProdPhotos = [];
+      pendingNewProdIsVideo = false;
+      document.getElementById('new-prod-title').value = '';
+      document.getElementById('new-prod-price').value = '';
+      document.getElementById('new-prod-desc').value = '';
+      document.getElementById('smart-paste-box').value = '';
+      document.getElementById('new-prod-photo-label').textContent = 'Gallery';
+      saveState();
+      renderAdminCatalogPanel();
+      renderShopGrid();
+      showToast('नया डिज़ाइन लाइव हो गया ✓');
+    }
+
+    function deleteCatalogProduct(idx) {
+      appState.products.splice(idx, 1);
+      saveState();
+      renderAdminCatalogPanel();
+      renderShopGrid();
+    }
+
+    function openEditProductModal(prodId) {
+      const prod = appState.products.find(p => p.id === prodId);
+      if (!prod) return;
+      editingProductId = prodId;
+      editingProductPhotos = Array.isArray(prod.images) && prod.images.length ? [...prod.images] : [prod.image];
+      document.getElementById('edit-prod-code').value = prod.code || 'AC-101';
+      document.getElementById('edit-prod-price').value = prod.price;
+      document.getElementById('edit-prod-title').value = prod.title;
+      document.getElementById('edit-prod-fabric').value = prod.fabric || '';
+      document.getElementById('edit-prod-desc').value = prod.description || '';
+      const catSel = document.getElementById('edit-prod-cat');
+      catSel.innerHTML = appState.categories.filter(c => c.name !== 'All').map(c => `<option value="${c.name}" ${c.name === prod.category ? 'selected' : ''}>${c.name}</option>`).join('');
+      renderEditProductPhotosGrid();
+      document.getElementById('edit-product-modal').classList.remove('hidden');
+    }
+
+    function closeEditProductModal() {
+      document.getElementById('edit-product-modal').classList.add('hidden');
+    }
+
+    function renderEditProductPhotosGrid() {
+      document.getElementById('edit-photo-count').textContent = editingProductPhotos.length;
+      document.getElementById('edit-photos-grid').innerHTML = editingProductPhotos.map((src, idx) => `
+        <div class="relative aspect-square rounded-xl overflow-hidden border border-borderWarm bg-warmSand">
+          ${src.startsWith('blob:') || src.startsWith('data:video')
+            ? `<video src="${src}" class="w-full h-full object-cover" muted></video>`
+            : `<img src="${src}" class="w-full h-full object-cover" />`
+          }
+          <button onclick="removeEditingProductPhoto(${idx})" class="absolute top-1 right-1 w-6 h-6 rounded-full bg-black/70 text-white text-[10px] flex items-center justify-center">✕</button>
+        </div>
+      `).join('');
+    }
+
+    function addMorePhotosToEditingProduct(input) {
+      const files = Array.from(input.files || []);
+      files.forEach(file => {
+        if (file.type.startsWith('video/')) {
+          editingProductPhotos.push(URL.createObjectURL(file));
+          renderEditProductPhotosGrid();
+        } else {
+          const reader = new FileReader();
+          reader.onload = e => {
+            editingProductPhotos.push(e.target.result);
+            renderEditProductPhotosGrid();
+          };
+          reader.readAsDataURL(file);
+        }
+      });
+    }
+
+    function removeEditingProductPhoto(idx) {
+      if (editingProductPhotos.length <= 1) {
+        showToast('कम से कम 1 फोटो ज़रूरी है');
+        return;
+      }
+      editingProductPhotos.splice(idx, 1);
+      renderEditProductPhotosGrid();
+    }
+
+    function saveEditedProduct() {
+      const prod = appState.products.find(p => p.id === editingProductId);
+      if (!prod) return;
+      prod.code = document.getElementById('edit-prod-code').value.trim() || prod.code;
+      prod.price = Number(document.getElementById('edit-prod-price').value || prod.price);
+      prod.title = document.getElementById('edit-prod-title').value.trim() || prod.title;
+      prod.category = document.getElementById('edit-prod-cat').value;
+      prod.fabric = document.getElementById('edit-prod-fabric').value.trim();
+      prod.description = document.getElementById('edit-prod-desc').value.trim();
+      prod.images = [...editingProductPhotos];
+      prod.image = editingProductPhotos[0];
+      prod.mediaType = (prod.image.startsWith('blob:') || prod.image.startsWith('data:video')) ? 'video' : 'image';
+      saveState();
+      closeEditProductModal();
+      renderAdminCatalogPanel();
+      renderShopGrid();
+      showToast('Design Updated ✓');
+    }
+
+    // ==================== 16:9 BANNERS & 9:16 REELS ADMIN ====================
+    function renderAdminMediaPanel() {
+      document.getElementById('admin-banners-list').innerHTML = appState.banners.map((b, idx) => `
+        <div class="bg-cream border border-borderWarm rounded-xl p-2 flex items-center justify-between gap-2">
+          <span class="text-xs font-semibold text-ink truncate">${idx + 1}. ${b.caption || b.type}</span>
+          <button onclick="deleteBanner(${idx})" class="text-brand text-xs px-2"><i class="fa-solid fa-trash"></i></button>
+        </div>
+      `).join('');
+
+      document.getElementById('admin-reels-list').innerHTML = appState.reels.map((r, idx) => `
+        <div class="bg-cream border border-borderWarm rounded-xl p-2 flex items-center justify-between gap-2">
+          <span class="text-xs font-semibold text-ink truncate">${r.title} (₹${r.price}) • ❤️ ${r.likes || 0} • 👁️ ${r.views || 0}</span>
+          <button onclick="deleteReel(${idx})" class="text-brand text-xs px-2"><i class="fa-solid fa-trash"></i></button>
+        </div>
+      `).join('');
+    }
+
+    function addYouTubeBanner() {
+      const url = document.getElementById('new-banner-yt').value.trim();
+      const caption = document.getElementById('new-banner-caption').value.trim() || 'Firdous Ladies Tailor • Video Showcase';
+      if (!getYouTubeEmbedUrl(url)) {
+        showToast('सही YouTube लिंक डालें');
+        return;
+      }
+      appState.banners.unshift({ id: 'ban-' + Date.now(), type: 'youtube', url, caption });
+      document.getElementById('new-banner-yt').value = '';
+      saveState();
+      renderAdminMediaPanel();
+      renderHeroBanners();
+      showToast('YouTube Banner Added ✓');
+    }
+
+    function handleUploadBannerMedia(input) {
+      const file = input.files && input.files[0];
+      if (!file) return;
+      const caption = document.getElementById('new-banner-caption').value.trim() || 'New Boutique Offer';
+      if (file.type.startsWith('video/')) {
+        const url = URL.createObjectURL(file);
+        appState.banners.unshift({ id: 'ban-' + Date.now(), type: 'video', url, caption });
+        renderAdminMediaPanel();
+        renderHeroBanners();
+        showToast('16:9 Video Banner Live ✓');
+      } else {
+        const reader = new FileReader();
+        reader.onload = e => {
+          appState.banners.unshift({ id: 'ban-' + Date.now(), type: 'image', url: e.target.result, caption });
+          saveState();
+          renderAdminMediaPanel();
+          renderHeroBanners();
+          showToast('16:9 Photo Banner Live ✓');
+        };
+        reader.readAsDataURL(file);
+      }
+    }
+
+    function deleteBanner(idx) {
+      if (appState.banners.length <= 1) return;
+      appState.banners.splice(idx, 1);
+      saveState();
+      renderAdminMediaPanel();
+      renderHeroBanners();
+    }
+
+    function handleSelectReelFile(input) {
+      const file = input.files && input.files[0];
+      if (!file) return;
+      if (file.type.startsWith('video/')) {
+        pendingReelMedia = { type: 'video', url: URL.createObjectURL(file) };
+        showToast('9:16 Video Ready — Post Reel दबाएं');
+      } else {
+        const reader = new FileReader();
+        reader.onload = e => {
+          pendingReelMedia = { type: 'image', url: e.target.result };
+          showToast('Photo Ready — Post Reel दबाएं');
+        };
+        reader.readAsDataURL(file);
+      }
+    }
+
+    function publishNewReel() {
+      const title = document.getElementById('new-reel-title').value.trim() || 'Firdous Boutique Reel';
+      const price = Number(document.getElementById('new-reel-price').value || 999);
+      const yt = document.getElementById('new-reel-yt').value.trim();
+      if (yt && getYouTubeEmbedUrl(yt)) {
+        appState.reels.unshift({ id: 'reel-' + Date.now(), title, price, type: 'youtube', url: yt, likes: 1, views: 1, liked: false });
+      } else if (pendingReelMedia) {
+        appState.reels.unshift({ id: 'reel-' + Date.now(), title, price, type: pendingReelMedia.type, url: pendingReelMedia.url, likes: 1, views: 1, liked: false });
+      } else {
+        showToast('पहले Camera/Gallery से वीडियो चुनें या YouTube लिंक डालें');
+        return;
+      }
+      pendingReelMedia = null;
+      document.getElementById('new-reel-title').value = '';
+      document.getElementById('new-reel-price').value = '';
+      document.getElementById('new-reel-yt').value = '';
+      saveState();
+      renderAdminMediaPanel();
+      showToast('9:16 Reel Published ✓');
+    }
+
+    function deleteReel(idx) {
+      appState.reels.splice(idx, 1);
+      saveState();
+      renderAdminMediaPanel();
+    }
+
+    // ==================== STITCHING RATES & FULL CATALOGUE EDITOR ====================
+    function renderAdminRatesPanel() {
+      document.getElementById('admin-categories-pills').innerHTML = appState.categories.filter(c => c.name !== 'All').map((c, idx) => `
+        <span class="bg-cream border border-borderWarm px-2.5 py-1 rounded-full text-xs font-bold text-ink flex items-center gap-1.5">
+          ${c.name}
+          <button onclick="deleteCategory(${idx + 1})" class="text-brand text-[10px]">✕</button>
+        </span>
+      `).join('');
+
+      const rateCatSel = document.getElementById('new-rate-cat');
+      if (rateCatSel) {
+        rateCatSel.innerHTML = appState.categories.filter(c => c.name !== 'All').map(c => `<option value="${c.name}">${c.name}</option>`).join('');
+      }
+
+      document.getElementById('admin-rates-count').textContent = appState.rates.length;
+      document.getElementById('admin-rates-list').innerHTML = appState.rates.map((r, idx) => {
+        const mediaArr = Array.isArray(r.mediaList) && r.mediaList.length
+          ? r.mediaList
+          : [{ type: r.mediaType || 'image', url: r.mediaUrl || 'https://placehold.co/120x120/F3ECEA/5C1628?text=ST' }];
+        const first = mediaArr[0];
+        const isVid = first.type === 'video' || (first.url && (first.url.startsWith('blob:') || first.url.startsWith('data:video')));
+        return `
+          <div class="bg-cream border border-borderWarm rounded-xl p-2.5 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <div class="w-12 h-12 rounded-lg overflow-hidden bg-white border border-borderWarm shrink-0 relative">
+                ${isVid
+                  ? `<video src="${first.url}" class="w-full h-full object-cover" muted></video>`
+                  : `<img src="${first.url}" class="w-full h-full object-cover" />`
+                }
+              </div>
+              <div class="min-w-0">
+                <p class="text-[10px] font-extrabold text-maroon">${r.code || 'ST'} • ${r.category || 'Ladies Suits'}</p>
+                <h4 class="font-bold text-xs text-ink truncate">${r.name}</h4>
+                <p class="text-xs font-extrabold text-brand">₹${r.price} <span class="text-[10px] text-muted font-normal">• ${mediaArr.length} Media</span></p>
+              </div>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button onclick="openEditRateModal('${r.id}')" class="w-8 h-8 rounded-full bg-white border border-borderWarm text-ink flex items-center justify-center text-xs"><i class="fa-solid fa-pen"></i></button>
+              <button onclick="deleteRateItem(${idx})" class="w-8 h-8 rounded-full bg-rose-50 text-brand flex items-center justify-center text-xs"><i class="fa-solid fa-trash"></i></button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function addNewCategory() {
+      const name = document.getElementById('new-cat-name').value.trim();
+      if (!name) return;
+      appState.categories.push({
+        name,
+        thumb: 'https://images.unsplash.com/photo-1583391733956-6c78276477e2?auto=format&fit=crop&w=200&q=80'
+      });
+      document.getElementById('new-cat-name').value = '';
+      saveState();
+      renderAdminRatesPanel();
+      renderCategories();
+      showToast('Category Added ✓');
+    }
+
+    function deleteCategory(realIdx) {
+      appState.categories.splice(realIdx, 1);
+      saveState();
+      renderAdminRatesPanel();
+      renderCategories();
+    }
+
+    function handleNewRateMediaSelect(input) {
+      const files = Array.from(input.files || []);
+      if (!files.length) return;
+      pendingNewRateMediaList = [];
+      files.forEach(file => {
+        if (file.type.startsWith('video/')) {
+          pendingNewRateMediaList.push({ type: 'video', url: URL.createObjectURL(file) });
+          document.getElementById('new-rate-media-label').textContent = `${pendingNewRateMediaList.length} Media ✓`;
+        } else {
+          const reader = new FileReader();
+          reader.onload = e => {
+            pendingNewRateMediaList.push({ type: 'image', url: e.target.result });
+            document.getElementById('new-rate-media-label').textContent = `${pendingNewRateMediaList.length} Media ✓`;
+          };
+          reader.readAsDataURL(file);
+        }
+      });
+    }
+
+    function addNewRateService() {
+      const name = document.getElementById('new-rate-name').value.trim();
+      const price = Number(document.getElementById('new-rate-price').value || 0);
+      const category = document.getElementById('new-rate-cat').value || 'Ladies Suits';
+      const days = document.getElementById('new-rate-days').value.trim() || '3–4 Days';
+      const fabricRequired = document.getElementById('new-rate-fabric-req').value.trim();
+      const details = document.getElementById('new-rate-details').value.trim();
+      if (!name || price <= 0) {
+        showToast('डिज़ाइन का नाम और ₹ रेट लिखें');
+        return;
+      }
+      const mediaList = pendingNewRateMediaList.length
+        ? [...pendingNewRateMediaList]
+        : [{ type: 'image', url: 'https://images.unsplash.com/photo-1583391733956-6c78276477e2?auto=format&fit=crop&w=600&q=80' }];
+      const code = 'ST-' + (301 + appState.rates.length);
+      appState.rates.unshift({
+        id: 'rate-' + Date.now(),
+        code,
+        category,
+        name,
+        price,
+        days,
+        fabricRequired,
+        details,
+        neck: 'Custom Boutique Neckline',
+        mediaType: mediaList[0].type,
+        mediaUrl: mediaList[0].url,
+        mediaList
+      });
+
+      // Automatically push any stitching video into the 9:16 Reels section so it plays there too
+      mediaList.forEach(m => {
+        if (m.type === 'video') {
+          appState.reels.unshift({
+            id: 'reel-' + Date.now() + Math.random().toString(36).slice(2, 5),
+            title: `${name} (${code} • Silai)`,
+            price,
+            type: 'video',
+            url: m.url,
+            likes: 1,
+            views: 1,
+            liked: false
+          });
+        }
+      });
+
+      pendingNewRateMediaList = [];
+      document.getElementById('new-rate-name').value = '';
+      document.getElementById('new-rate-price').value = '';
+      document.getElementById('new-rate-days').value = '';
+      document.getElementById('new-rate-fabric-req').value = '';
+      document.getElementById('new-rate-details').value = '';
+      document.getElementById('new-rate-media-label').textContent = 'Gallery (Multi)';
+      saveState();
+      renderAdminRatesPanel();
+      renderStitchingCatalog();
+      showToast('नया सिलाई डिज़ाइन जुड़ गया ✓');
+    }
+
+    function deleteRateItem(idx) {
+      appState.rates.splice(idx, 1);
+      saveState();
+      renderAdminRatesPanel();
+      renderStitchingCatalog();
+    }
+
+    function openEditRateModal(rateId) {
+      const rate = appState.rates.find(r => r.id === rateId);
+      if (!rate) return;
+      editingRateId = rateId;
+      editingRateMediaList = Array.isArray(rate.mediaList) && rate.mediaList.length
+        ? JSON.parse(JSON.stringify(rate.mediaList))
+        : [{ type: rate.mediaType || 'image', url: rate.mediaUrl || 'https://placehold.co/400x400/F3ECEA/5C1628?text=ST' }];
+      document.getElementById('edit-rate-code').value = rate.code || 'ST-301';
+      document.getElementById('edit-rate-price').value = rate.price;
+      document.getElementById('edit-rate-name').value = rate.name;
+      document.getElementById('edit-rate-days').value = rate.days || '3–4 Days';
+      document.getElementById('edit-rate-fabric').value = rate.fabricRequired || '';
+      document.getElementById('edit-rate-details').value = rate.details || '';
+      const catSel = document.getElementById('edit-rate-cat');
+      catSel.innerHTML = appState.categories.filter(c => c.name !== 'All').map(c => `<option value="${c.name}" ${c.name === (rate.category || 'Ladies Suits') ? 'selected' : ''}>${c.name}</option>`).join('');
+      renderEditRateMediaGrid();
+      document.getElementById('edit-rate-modal').classList.remove('hidden');
+    }
+
+    function closeEditRateModal() {
+      document.getElementById('edit-rate-modal').classList.add('hidden');
+    }
+
+    function renderEditRateMediaGrid() {
+      document.getElementById('edit-rate-media-count').textContent = editingRateMediaList.length;
+      document.getElementById('edit-rate-media-grid').innerHTML = editingRateMediaList.map((m, idx) => `
+        <div class="relative aspect-square rounded-xl overflow-hidden border border-borderWarm bg-black">
+          ${m.type === 'video'
+            ? `<video src="${m.url}" class="w-full h-full object-cover" muted></video>`
+            : `<img src="${m.url}" class="w-full h-full object-cover" />`
+          }
+          <button onclick="removeEditingRateMedia(${idx})" class="absolute top-1 right-1 w-6 h-6 rounded-full bg-black/75 text-white text-[10px] flex items-center justify-center">✕</button>
+        </div>
+      `).join('');
+    }
+
+    function addMoreMediaToEditingRate(input) {
+      const files = Array.from(input.files || []);
+      files.forEach(file => {
+        if (file.type.startsWith('video/')) {
+          const vidUrl = URL.createObjectURL(file);
+          editingRateMediaList.push({ type: 'video', url: vidUrl });
+          appState.reels.unshift({
+            id: 'reel-' + Date.now() + Math.random().toString(36).slice(2, 5),
+            title: (document.getElementById('edit-rate-name')?.value || 'Stitching Design') + ' (Silai Video)',
+            price: Number(document.getElementById('edit-rate-price')?.value || 500),
+            type: 'video',
+            url: vidUrl,
+            likes: 1,
+            views: 1,
+            liked: false
+          });
+          renderEditRateMediaGrid();
+        } else {
+          const reader = new FileReader();
+          reader.onload = e => {
+            editingRateMediaList.push({ type: 'image', url: e.target.result });
+            renderEditRateMediaGrid();
+          };
+          reader.readAsDataURL(file);
+        }
+      });
+    }
+
+    function removeEditingRateMedia(idx) {
+      if (editingRateMediaList.length <= 1) {
+        showToast('कम से कम 1 फोटो या वीडियो ज़रूरी है');
+        return;
+      }
+      editingRateMediaList.splice(idx, 1);
+      renderEditRateMediaGrid();
+    }
+
+    function saveEditedRate() {
+      const rate = appState.rates.find(r => r.id === editingRateId);
+      if (!rate) return;
+      rate.code = document.getElementById('edit-rate-code').value.trim() || rate.code;
+      rate.price = Number(document.getElementById('edit-rate-price').value || rate.price);
+      rate.name = document.getElementById('edit-rate-name').value.trim() || rate.name;
+      rate.category = document.getElementById('edit-rate-cat').value;
+      rate.days = document.getElementById('edit-rate-days').value.trim();
+      rate.fabricRequired = document.getElementById('edit-rate-fabric').value.trim();
+      rate.details = document.getElementById('edit-rate-details').value.trim();
+      rate.mediaList = JSON.parse(JSON.stringify(editingRateMediaList));
+      rate.mediaType = editingRateMediaList[0].type;
+      rate.mediaUrl = editingRateMediaList[0].url;
+      saveState();
+      closeEditRateModal();
+      renderAdminRatesPanel();
+      renderStitchingCatalog();
+      showToast('Stitching Design Updated ✓');
+    }
+
+    // ==================== REELS SORTING BY LIKES & VIEWS ====================
+    function toggleReelLike(reelId) {
+      const r = appState.reels.find(item => item.id === reelId);
+      if (!r) return;
+      r.liked = !r.liked;
+      r.likes = Math.max(0, (r.likes || 0) + (r.liked ? 1 : -1));
+      saveState();
+      renderReelsFeed();
+    }
+
+    function incrementReelView(reelId) {
+      const r = appState.reels.find(item => item.id === reelId);
+      if (!r) return;
+      r.views = (r.views || 0) + 1;
+      saveState();
+    }
+
+    const _origRenderReelsFeed = renderReelsFeed;
+    renderReelsFeed = function () {
+      const container = document.getElementById('reels-feed-container');
+      if (!container) return;
+
+      // Sort reels so most-liked & most-viewed appear at the top automatically
+      const sortedReels = [...appState.reels].sort((a, b) => {
+        const scoreA = ((a.likes || 0) * 3) + (a.views || 0);
+        const scoreB = ((b.likes || 0) * 3) + (b.views || 0);
+        return scoreB - scoreA;
+      });
+
+      container.innerHTML = sortedReels.map((r, rankIdx) => {
+        const likes = r.likes || 0;
+        const views = (r.views || 0) + 1;
+        r.views = views;
+        let media = '';
+        if (r.type === 'youtube') {
+          const yt = getYouTubeEmbedUrl(r.url);
+          media = `<iframe src="${yt}" class="w-full h-full" frameborder="0" allow="autoplay; encrypted-media"></iframe>`;
+        } else if (r.type === 'video') {
+          media = `<video src="${r.url}" class="w-full h-full object-cover" controls autoplay loop muted playsinline></video>`;
+        } else {
+          media = `<img src="${r.url}" class="w-full h-full object-cover" />`;
+        }
+        return `
+          <div class="relative aspect-[9/16] w-full bg-neutral-900 overflow-hidden">
+            ${media}
+            ${rankIdx === 0 ? `<span class="absolute top-3 left-3 bg-brand text-white text-[10px] font-extrabold px-2.5 py-1 rounded-full shadow"><i class="fa-solid fa-fire mr-1"></i>#1 Top Trending</span>` : ''}
+            <div class="absolute right-3 bottom-20 flex flex-col items-center gap-3 z-20">
+              <button onclick="toggleReelLike('${r.id}')" class="w-10 h-10 rounded-full bg-black/55 backdrop-blur flex flex-col items-center justify-center text-white active:scale-90 transition-transform">
+                <i class="fa-solid fa-heart text-sm ${r.liked ? 'text-brand' : 'text-white'}"></i>
+                <span class="text-[9.5px] font-bold mt-0.5">${likes}</span>
+              </button>
+              <div class="w-10 h-10 rounded-full bg-black/55 backdrop-blur flex flex-col items-center justify-center text-white">
+                <i class="fa-solid fa-eye text-xs"></i>
+                <span class="text-[9.5px] font-bold mt-0.5">${views}</span>
+              </div>
+            </div>
+            <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 via-black/45 to-transparent p-3.5 flex items-end justify-between">
+              <div class="pr-12">
+                <p class="text-[10px] font-bold uppercase tracking-wider text-amber-300">Firdous Tailor • Ansar Collection</p>
+                <h3 class="font-bold text-sm text-white mt-0.5">${r.title}</h3>
+                <p class="font-extrabold text-base text-amber-200 mt-0.5">₹${r.price}</p>
+              </div>
+              <a href="https://wa.me/916350517782?text=${encodeURIComponent('Mujhe yeh Reel design pasand aaya: ' + r.title + ' (₹' + r.price + ')')}" target="_blank" class="bg-brand text-white font-bold text-xs px-3.5 py-2 rounded-full flex items-center gap-1.5 shadow shrink-0">
+                <i class="fa-brands fa-whatsapp"></i>
+                <span>Order</span>
+              </a>
+            </div>
+          </div>
+        `;
+      }).join('');
+      saveState();
+    };
+
+    window.onload = function () {
+      loadState();
+      renderHeroBanners();
+      renderCategories();
+      renderShopGrid();
+      updateBottomNavHighlights();
+    };
+  </script>
+</body>
+</html>
