@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -960,6 +961,23 @@
           </div>
           <button onclick="saveSecuritySettingsFromDashboard()" class="w-full bg-maroon text-white font-bold text-xs py-3 rounded-xl">Save Security & PIN</button>
         </div>
+
+        <!-- 100% FREE FIREBASE CLOUD SYNC SETTINGS -->
+        <div class="bg-white border-2 border-emerald-600/30 rounded-2xl p-3.5 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <h3 class="font-bold text-xs text-emerald-800 flex items-center gap-1.5">
+              <i class="fa-solid fa-cloud-arrow-up text-emerald-600"></i>
+              <span>100% Free Live Cloud Sync (Firebase)</span>
+            </h3>
+            <span id="cloud-sync-badge" class="text-[10px] font-extrabold bg-amber-100 text-maroon px-2 py-0.5 rounded-full">Local Only</span>
+          </div>
+          <p class="text-[11px] text-muted leading-relaxed">अपना फ़्री Firebase Realtime Database URL पेस्ट करें—ताकि आपके नए डिज़ाइन, रेट और ऑर्डर हर कस्टमर के फ़ोन पर लाइव दिखें।</p>
+          <input id="firebase-db-url-input" type="url" placeholder="https://your-project-default-rtdb.firebaseio.com" class="w-full bg-cream border border-borderWarm rounded-xl px-3 py-2 text-xs font-semibold" />
+          <div class="grid grid-cols-2 gap-2">
+            <button onclick="connectAndPushFirebase()" class="bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs py-2.5 rounded-xl shadow-2xs">Connect & Push Live ↑</button>
+            <button onclick="pullFromFirebase(true)" class="bg-cream border border-borderWarm text-ink font-bold text-xs py-2.5 rounded-xl">Pull Latest ↓</button>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -1294,12 +1312,83 @@
       }
     }
 
+    // अपना फ़्री Firebase URL यहाँ भी डाल सकते हैं ताकि हर नए फोन में अपने-आप लाइव डेटा खुले:
+    const DEFAULT_FIREBASE_URL = 'https://firdous-tailor-default-rtdb.firebaseio.com';
+    const FIREBASE_URL_KEY = 'firdous_firebase_db_url_v1';
+
+    function getFirebaseUrl() {
+      return (localStorage.getItem(FIREBASE_URL_KEY) || DEFAULT_FIREBASE_URL || '').trim().replace(/\/+$/, '');
+    }
+
+    function updateCloudBadge(text, isLive) {
+      const b = document.getElementById('cloud-sync-badge');
+      if (!b) return;
+      b.textContent = text;
+      b.className = isLive
+        ? 'text-[10px] font-extrabold bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-full'
+        : 'text-[10px] font-extrabold bg-amber-100 text-maroon px-2 py-0.5 rounded-full';
+    }
+
+    async function pushToFirebase(silent) {
+      const dbUrl = getFirebaseUrl();
+      if (!dbUrl) return;
+      try {
+        const cleanPayload = JSON.parse(JSON.stringify(appState));
+        const res = await fetch(`${dbUrl}/firdous_store.json`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(cleanPayload)
+        });
+        if (res.ok) {
+          updateCloudBadge('Live Synced ✓', true);
+          if (!silent) showToast('पब्लिक के सभी फ़ोन पर लाइव अपडेट हो गया ✓');
+        }
+      } catch (e) {
+        updateCloudBadge('Sync Retry', false);
+      }
+    }
+
+    async function pullFromFirebase(manual) {
+      const dbUrl = getFirebaseUrl();
+      if (!dbUrl) return;
+      try {
+        const res = await fetch(`${dbUrl}/firdous_store.json?t=${Date.now()}`);
+        if (!res.ok) return;
+        const cloudData = await res.json();
+        if (cloudData && typeof cloudData === 'object') {
+          appState = Object.assign({}, DEFAULT_STATE, cloudData);
+          if (!appState.security) appState.security = DEFAULT_STATE.security;
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+          renderHeroBanners();
+          renderCategories();
+          if (currentStoreMode === 'stitching') renderStitchingCatalog();
+          else renderShopGrid();
+          updateCloudBadge('Live Synced ✓', true);
+          if (manual) showToast('ताज़ा डिज़ाइन लोड हो गए ✓');
+        }
+      } catch (e) {
+        console.warn('Cloud fetch skipped', e);
+      }
+    }
+
+    function connectAndPushFirebase() {
+      const inp = document.getElementById('firebase-db-url-input');
+      const url = (inp?.value || '').trim().replace(/\/+$/, '');
+      if (!url || !url.startsWith('https://')) {
+        showToast('सही https://...firebaseio.com लिंक डालें');
+        return;
+      }
+      localStorage.setItem(FIREBASE_URL_KEY, url);
+      pushToFirebase(false);
+    }
+
     function saveState() {
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
       } catch (e) {
         showToast('Not enough storage for large file; use YouTube link for permanent save.');
       }
+      pushToFirebase(true);
     }
 
     function showToast(msg) {
@@ -3375,7 +3464,13 @@
       renderCategories();
       renderShopGrid();
       updateBottomNavHighlights();
+      const savedFb = getFirebaseUrl();
+      if (savedFb && document.getElementById('firebase-db-url-input')) {
+        document.getElementById('firebase-db-url-input').value = savedFb;
+      }
+      pullFromFirebase(false);
     };
   </script>
 </body>
 </html>
+```
