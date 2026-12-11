@@ -3,7 +3,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>Firdous Ladies Tailor & Ansar Collection • Jaipur</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -47,6 +47,7 @@
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
     .app-shell {
+      width: 100%;
       max-width: 480px;
       margin: 0 auto;
       min-height: 100vh;
@@ -130,7 +131,7 @@
               </button>
               <button onclick="closeMenuDrawer(); switchAdminTab('security')" class="w-full flex items-center gap-2.5 px-2.5 py-2 rounded-lg hover:bg-white text-left font-semibold text-ink text-xs">
                 <i class="fa-solid fa-shield-halved text-brand w-4"></i>
-                <span>पासवर्ड और सिक्योरिटी सवाल</span>
+                <span>पासवर्ड, लाइव सिंक और सिक्योरिटी</span>
               </button>
               <button onclick="closeMenuDrawer(); exitAdminMode()" class="w-full flex items-center gap-2.5 px-2.5 py-2 rounded-lg bg-maroon text-white text-left font-bold text-xs mt-1">
                 <i class="fa-solid fa-right-from-bracket w-4"></i>
@@ -225,9 +226,12 @@
 
       <!-- READY-MADE SHOP SECTION -->
       <div id="section-readymade" class="px-3 pt-3 space-y-3">
-        <div>
-          <h2 class="font-serif font-bold text-[19px] text-ink leading-tight">Ansar Collection</h2>
-          <p class="text-[11px] text-muted">किसी भी डिज़ाइन पर टैप करें और सीधे WhatsApp पर ऑर्डर करें</p>
+        <div class="flex items-center justify-between">
+          <div>
+            <h2 class="font-serif font-bold text-[19px] text-ink leading-tight">Ansar Collection</h2>
+            <p class="text-[11px] text-muted">किसी भी डिज़ाइन पर टैप करें और सीधे WhatsApp पर ऑर्डर करें</p>
+          </div>
+          <span id="cloud-sync-pill" class="text-[9.5px] font-bold bg-emerald-50 text-emerald-800 border border-emerald-200 px-2 py-0.5 rounded-full">● Live</span>
         </div>
 
         <!-- Search Box -->
@@ -670,12 +674,17 @@
         </div>
       </div>
 
-      <!-- TAB B: ADD & EDIT CATALOG DESIGNS -->
+      <!-- TAB B: ADD & EDIT CATALOG DESIGNS (SMART LINK BOX + GALLERY) -->
       <div id="admin-tab-catalog" class="hidden p-3 space-y-3">
         <div class="bg-white border border-borderWarm rounded-2xl p-3 space-y-2">
           <div class="flex items-center justify-between">
-            <h3 class="font-bold text-xs text-ink">One-Box Smart Catalog Adder</h3>
+            <h3 class="font-bold text-xs text-ink">Smart Link & Catalog Adder</h3>
             <button onclick="pasteSampleProduct()" class="text-[10.5px] font-bold text-brand underline">Paste Sample</button>
+          </div>
+          <!-- Universal Smart Media Link Box -->
+          <div class="bg-rose-50/70 border border-brand/25 rounded-xl p-2 space-y-1.5">
+            <label class="text-[10px] font-extrabold text-maroon block">🔗 Universal Media Link Box (YouTube / Shorts / Google Drive Photo या Video)</label>
+            <input id="new-prod-smart-link" type="url" placeholder="YouTube Shorts या Google Drive लिंक यहाँ पेस्ट करें (ऑटो-पहचान)..." class="w-full bg-white border border-borderWarm rounded-lg px-2.5 py-1.5 text-xs" />
           </div>
           <textarea id="smart-paste-box" rows="2" oninput="autoParseSmartPaste(this.value)" placeholder="Meesho ya WhatsApp Business se copy kiya hua text yahan paste karein..." class="w-full bg-cream border border-borderWarm rounded-xl px-2.5 py-1.5 text-xs"></textarea>
           <div class="grid grid-cols-2 gap-2">
@@ -698,32 +707,32 @@
               <span id="new-prod-photo-label">Gallery</span>
               <input type="file" accept="image/*,video/*" multiple onchange="handleNewProductFiles(this)" class="hidden" />
             </label>
-            <button onclick="publishNewProduct()" class="bg-brand text-white font-bold text-xs py-2 rounded-xl shadow-2xs">Publish ↑</button>
+            <button onclick="publishNewProduct()" class="bg-brand text-white font-bold text-xs py-2 rounded-xl shadow-2xs">Publish Live ↑</button>
           </div>
         </div>
 
         <div class="space-y-2">
           <div class="flex items-center justify-between px-1">
             <h3 class="font-bold text-xs text-ink">Manage Store Designs (<span id="admin-prod-count">0</span>)</h3>
-            <span class="text-[10px] text-muted">पेंसिल पर टैप करके फोटो जोड़ें/हटाएं</span>
+            <span class="text-[10px] text-muted">पेंसिल पर टैप करके लिंक/फोटो जोड़ें/हटाएं</span>
           </div>
           <div id="admin-products-list" class="space-y-2"></div>
         </div>
 
-        <!-- Multi-Photo Product Editor Modal -->
+        <!-- Multi-Photo & Link Product Editor Modal -->
         <div id="edit-product-modal" class="hidden fixed inset-0 z-50 bg-cream overflow-y-auto pb-20">
           <div class="max-w-[480px] mx-auto bg-white min-h-screen">
             <div class="sticky top-0 z-20 bg-maroon text-white px-3 py-2.5 flex items-center justify-between">
               <button onclick="closeEditProductModal()" class="text-xs font-bold flex items-center gap-1">
                 <i class="fa-solid fa-arrow-left"></i> Back
               </button>
-              <span class="text-xs font-bold">Edit Product & Multi-Photos</span>
+              <span class="text-xs font-bold">Edit Product & Smart Media</span>
               <button onclick="saveEditedProduct()" class="bg-brand text-white text-xs font-bold px-3 py-1 rounded-full">Save</button>
             </div>
             <div class="p-3.5 space-y-3">
               <div>
                 <div class="flex items-center justify-between mb-2">
-                  <label class="text-xs font-bold text-ink">Design Photos (<span id="edit-photo-count">0</span>)</label>
+                  <label class="text-xs font-bold text-ink">Design Media (<span id="edit-photo-count">0</span>)</label>
                   <div class="flex items-center gap-1.5">
                     <label class="bg-brand text-white text-[10.5px] font-bold px-2.5 py-1.5 rounded-full cursor-pointer flex items-center gap-1">
                       <i class="fa-solid fa-camera"></i>
@@ -736,6 +745,10 @@
                       <input type="file" accept="image/*,video/*" multiple onchange="addMorePhotosToEditingProduct(this)" class="hidden" />
                     </label>
                   </div>
+                </div>
+                <div class="flex gap-1.5 mb-2">
+                  <input id="edit-prod-add-link" type="url" placeholder="YouTube / Google Drive फोटो या वीडियो लिंक जोड़ें..." class="flex-1 bg-cream border border-borderWarm rounded-xl px-2.5 py-1.5 text-xs" />
+                  <button onclick="addSmartLinkToEditingProduct()" class="bg-ink text-white text-xs font-bold px-3 py-1.5 rounded-xl">+ Link</button>
                 </div>
                 <div id="edit-photos-grid" class="grid grid-cols-3 gap-2"></div>
               </div>
@@ -771,14 +784,14 @@
         </div>
       </div>
 
-      <!-- TAB C: 16:9 BANNERS & 9:16 REELS -->
+      <!-- TAB C: 16:9 BANNERS & 9:16 REELS (SMART LINK BOX) -->
       <div id="admin-tab-media" class="hidden p-3 space-y-3">
         <div class="bg-white border border-borderWarm rounded-2xl p-3 space-y-2.5">
-          <h3 class="font-bold text-xs text-ink">Add 16:9 Top Offer Banner / YouTube</h3>
+          <h3 class="font-bold text-xs text-ink">Add 16:9 Top Offer Banner (YouTube / Google Drive / Photo)</h3>
           <input id="new-banner-caption" type="text" placeholder="1-Line Offer Caption (उदा. Flat 20% OFF Suits)" class="w-full bg-cream border border-borderWarm rounded-xl px-3 py-2 text-xs" />
           <div class="flex gap-2">
-            <input id="new-banner-yt" type="url" placeholder="Paste YouTube Link..." class="flex-1 bg-cream border border-borderWarm rounded-xl px-3 py-2 text-xs" />
-            <button onclick="addYouTubeBanner()" class="bg-maroon text-white font-bold text-xs px-3 py-2 rounded-xl">Add YT</button>
+            <input id="new-banner-yt" type="url" placeholder="Paste YouTube / Google Drive / Image Link..." class="flex-1 bg-cream border border-borderWarm rounded-xl px-3 py-2 text-xs" />
+            <button onclick="addSmartBannerLink()" class="bg-maroon text-white font-bold text-xs px-3 py-2 rounded-xl">Add Link</button>
           </div>
           <div class="grid grid-cols-2 gap-2">
             <label class="bg-rose-50 border border-dashed border-brand rounded-xl py-2.5 text-center text-[11px] font-bold text-brand cursor-pointer flex items-center justify-center gap-1.5">
@@ -796,12 +809,12 @@
         </div>
 
         <div class="bg-white border border-borderWarm rounded-2xl p-3 space-y-2.5">
-          <h3 class="font-bold text-xs text-ink">Post 9:16 Video Reel</h3>
+          <h3 class="font-bold text-xs text-ink">Post 9:16 Video Reel (YouTube Shorts / Google Drive / Video)</h3>
           <div class="grid grid-cols-3 gap-2">
             <input id="new-reel-title" type="text" placeholder="Reel Title" class="col-span-2 bg-cream border border-borderWarm rounded-xl px-3 py-2 text-xs" />
             <input id="new-reel-price" type="number" placeholder="Price ₹" class="bg-cream border border-borderWarm rounded-xl px-2.5 py-2 text-xs font-bold" />
           </div>
-          <input id="new-reel-yt" type="url" placeholder="YouTube Shorts Link (Optional)" class="w-full bg-cream border border-borderWarm rounded-xl px-3 py-2 text-xs" />
+          <input id="new-reel-yt" type="url" placeholder="YouTube Shorts / Google Drive Video या Photo लिंक पेस्ट करें..." class="w-full bg-cream border border-borderWarm rounded-xl px-3 py-2 text-xs" />
           <div class="grid grid-cols-3 gap-1.5">
             <label class="bg-rose-50 border border-dashed border-brand rounded-xl py-2 text-center text-[10.5px] font-bold text-brand cursor-pointer flex items-center justify-center gap-1">
               <i class="fa-solid fa-video"></i>
@@ -819,7 +832,7 @@
         </div>
       </div>
 
-      <!-- TAB D: STITCHING RATES & CATEGORIES EDITOR (FULL CATALOGUE LIKE READYMADE) -->
+      <!-- TAB D: STITCHING RATES & CATEGORIES EDITOR (SMART LINK + FULL CATALOGUE) -->
       <div id="admin-tab-rates" class="hidden p-3 space-y-3">
         <div class="bg-white border border-borderWarm rounded-2xl p-3 space-y-2">
           <h3 class="font-bold text-xs text-ink">Store Categories</h3>
@@ -831,8 +844,9 @@
         </div>
 
         <div class="bg-white border border-borderWarm rounded-2xl p-3 space-y-2.5">
-          <h3 class="font-bold text-xs text-ink">Stitching Rate Catalogue (कैटेगरी, मल्टी-फोटो/वीडियो और कपड़ा डिटेल)</h3>
+          <h3 class="font-bold text-xs text-ink">Stitching Rate Catalogue (Smart Link Box, कैटेगरी व कपड़ा डिटेल)</h3>
           <div class="space-y-2 bg-cream border border-borderWarm rounded-xl p-2.5">
+            <input id="new-rate-smart-link" type="url" placeholder="🔗 YouTube Shorts / Google Drive फोटो या वीडियो लिंक पेस्ट करें..." class="w-full bg-white border border-borderWarm rounded-lg px-2.5 py-1.5 text-xs" />
             <div class="grid grid-cols-3 gap-1.5">
               <input id="new-rate-name" type="text" placeholder="डिज़ाइन का नाम (जैसे: शरारा सूट)..." class="col-span-2 bg-white border border-borderWarm rounded-lg px-2.5 py-1.5 text-xs font-semibold" />
               <input id="new-rate-price" type="number" placeholder="₹ रेट" class="bg-white border border-borderWarm rounded-lg px-2.5 py-1.5 text-xs font-bold" />
@@ -859,19 +873,19 @@
           </div>
           <div class="flex items-center justify-between px-1 pt-1">
             <span class="text-xs font-bold text-ink">Manage Stitching Designs (<span id="admin-rates-count">0</span>)</span>
-            <span class="text-[10px] text-muted">पेंसिल दबाकर पूरा एडिट व मल्टी-फोटो करें</span>
+            <span class="text-[10px] text-muted">पेंसिल दबाकर पूरा एडिट व मल्टी-मीडिया करें</span>
           </div>
           <div id="admin-rates-list" class="space-y-2"></div>
         </div>
 
-        <!-- Full Stitching Design Editor Modal (Multi-Photo/Video + Category + Full Details) -->
+        <!-- Full Stitching Design Editor Modal -->
         <div id="edit-rate-modal" class="hidden fixed inset-0 z-50 bg-cream overflow-y-auto pb-20">
           <div class="max-w-[480px] mx-auto bg-white min-h-screen">
             <div class="sticky top-0 z-20 bg-maroon text-white px-3 py-2.5 flex items-center justify-between">
               <button onclick="closeEditRateModal()" class="text-xs font-bold flex items-center gap-1">
                 <i class="fa-solid fa-arrow-left"></i> Back
               </button>
-              <span class="text-xs font-bold">Edit Stitching Design & Multi-Media</span>
+              <span class="text-xs font-bold">Edit Stitching Design & Smart Media</span>
               <button onclick="saveEditedRate()" class="bg-brand text-white text-xs font-bold px-3 py-1 rounded-full">Save</button>
             </div>
             <div class="p-3.5 space-y-3">
@@ -890,6 +904,10 @@
                       <input type="file" accept="image/*,video/*" multiple onchange="addMoreMediaToEditingRate(this)" class="hidden" />
                     </label>
                   </div>
+                </div>
+                <div class="flex gap-1.5 mb-2">
+                  <input id="edit-rate-add-link" type="url" placeholder="YouTube / Google Drive फोटो या वीडियो लिंक जोड़ें..." class="flex-1 bg-cream border border-borderWarm rounded-xl px-2.5 py-1.5 text-xs" />
+                  <button onclick="addSmartLinkToEditingRate()" class="bg-ink text-white text-xs font-bold px-3 py-1.5 rounded-xl">+ Link</button>
                 </div>
                 <div id="edit-rate-media-grid" class="grid grid-cols-3 gap-2"></div>
               </div>
@@ -931,8 +949,24 @@
         </div>
       </div>
 
-      <!-- TAB E: SECURITY QUESTIONS & PIN SETTINGS -->
+      <!-- TAB E: SECURITY QUESTIONS, PIN & FIREBASE LIVE CLOUD SYNC -->
       <div id="admin-tab-security" class="hidden p-3 space-y-3">
+        <!-- Firebase Live Cloud Sync Control -->
+        <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-3.5 space-y-2">
+          <div class="flex items-center justify-between">
+            <h3 class="font-bold text-xs text-emerald-950 flex items-center gap-1.5">
+              <i class="fa-solid fa-cloud-arrow-up text-emerald-700"></i>
+              <span>Firebase Live Cloud Sync (सभी फ़ोन पर लाइव)</span>
+            </h3>
+            <span id="firebase-sync-status" class="text-[10.5px] font-extrabold text-emerald-700">Connected ✓</span>
+          </div>
+          <p class="text-[11px] text-emerald-900/80">आपका सारा कैटलॉग, बैनर, रील्स और सिलाई रेट इस क्लाउड डेटाबेस से हर कस्टमर के फ़ोन पर लाइव सिंक होता है।</p>
+          <input id="set-firebase-url" type="url" class="w-full bg-white border border-emerald-200 rounded-xl px-3 py-2 text-xs font-mono" />
+          <button onclick="pushStateToFirebase(true)" class="w-full bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs py-2.5 rounded-xl shadow">
+            Connect & Push Live ↑ (अभी लाइव अपडेट करें)
+          </button>
+        </div>
+
         <div class="bg-white border border-borderWarm rounded-2xl p-3.5 space-y-2.5">
           <h3 class="font-bold text-xs text-maroon flex items-center gap-1.5">
             <i class="fa-solid fa-shield-halved text-brand"></i>
@@ -960,23 +994,6 @@
             <input id="set-owner-pin" type="password" inputmode="numeric" maxlength="6" placeholder="नया PIN लिखें" class="w-full bg-cream border border-borderWarm rounded-xl px-3 py-2 text-xs font-bold mt-0.5" />
           </div>
           <button onclick="saveSecuritySettingsFromDashboard()" class="w-full bg-maroon text-white font-bold text-xs py-3 rounded-xl">Save Security & PIN</button>
-        </div>
-
-        <!-- 100% FREE FIREBASE CLOUD SYNC SETTINGS -->
-        <div class="bg-white border-2 border-emerald-600/30 rounded-2xl p-3.5 space-y-2.5">
-          <div class="flex items-center justify-between">
-            <h3 class="font-bold text-xs text-emerald-800 flex items-center gap-1.5">
-              <i class="fa-solid fa-cloud-arrow-up text-emerald-600"></i>
-              <span>100% Free Live Cloud Sync (Firebase)</span>
-            </h3>
-            <span id="cloud-sync-badge" class="text-[10px] font-extrabold bg-amber-100 text-maroon px-2 py-0.5 rounded-full">Local Only</span>
-          </div>
-          <p class="text-[11px] text-muted leading-relaxed">अपना फ़्री Firebase Realtime Database URL पेस्ट करें—ताकि आपके नए डिज़ाइन, रेट और ऑर्डर हर कस्टमर के फ़ोन पर लाइव दिखें।</p>
-          <input id="firebase-db-url-input" type="url" placeholder="https://your-project-default-rtdb.firebaseio.com" class="w-full bg-cream border border-borderWarm rounded-xl px-3 py-2 text-xs font-semibold" />
-          <div class="grid grid-cols-2 gap-2">
-            <button onclick="connectAndPushFirebase()" class="bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs py-2.5 rounded-xl shadow-2xs">Connect & Push Live ↑</button>
-            <button onclick="pullFromFirebase(true)" class="bg-cream border border-borderWarm text-ink font-bold text-xs py-2.5 rounded-xl">Pull Latest ↓</button>
-          </div>
         </div>
       </div>
     </section>
@@ -1031,8 +1048,11 @@
   </div>
 
   <script>
-    const STORAGE_KEY = 'firdous_ansar_pwa_state_v8';
+    const STORAGE_KEY = 'firdous_ansar_pwa_state_v9';
+    const DEFAULT_FIREBASE_URL = 'https://firdous-tailor-default-rtdb.firebaseio.com';
+
     const DEFAULT_STATE = {
+      firebaseUrl: DEFAULT_FIREBASE_URL,
       ownerPin: '7860',
       security: {
         q1: 'Aapki dukaan kis road par hai?',
@@ -1073,21 +1093,122 @@
       ],
       reels: [
         {
+          id: 'reel-yt-1',
+          title: 'Latest Modest Abaya Collection 2026 (AC-105)',
+          price: 699,
+          type: 'youtube',
+          url: 'https://www.youtube.com/shorts/ozqEWs480gI',
+          likes: 42,
+          views: 310,
+          liked: false
+        },
+        {
+          id: 'reel-yt-2',
+          title: 'Classic Jet-Black Dubai Style Abaya (AC-106)',
+          price: 499,
+          type: 'youtube',
+          url: 'https://www.youtube.com/shorts/HhLWMoqSUj8',
+          likes: 35,
+          views: 240,
+          liked: false
+        },
+        {
+          id: 'reel-yt-3',
+          title: 'Maroon Heavy Party Wear Sharara Suit (AC-108)',
+          price: 1899,
+          type: 'youtube',
+          url: 'https://www.youtube.com/shorts/4aTrACQTcNc',
+          likes: 58,
+          views: 490,
+          liked: false
+        },
+        {
           id: 'reel-1',
           title: 'New Bridal Sharara & Gota-Patti Work',
           price: 2450,
           type: 'image',
-          url: 'https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=700&q=80'
+          url: 'https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=700&q=80',
+          likes: 24,
+          views: 180,
+          liked: false
         },
         {
           id: 'reel-2',
           title: 'Ansar Collection Dubai Nida Matte Abaya',
           price: 1690,
           type: 'image',
-          url: 'https://images.unsplash.com/photo-1585487000160-6ebcfceb0d03?auto=format&fit=crop&w=700&q=80'
+          url: 'https://images.unsplash.com/photo-1585487000160-6ebcfceb0d03?auto=format&fit=crop&w=700&q=80',
+          likes: 19,
+          views: 150,
+          liked: false
         }
       ],
       products: [
+        {
+          id: 'prod-yt-105',
+          code: 'AC-105',
+          title: 'Latest Modest Abaya Collection 2026 with Hijab Look',
+          price: 699,
+          category: 'Abaya & Burqa',
+          fabric: 'Premium Nida & Firdous Crepe • Sizes 52, 54, 56',
+          description: 'Trendy lightweight daily & festive wear Abaya with graceful flare and matching hijab look. Watch video inside.',
+          isOffer: true,
+          mediaType: 'youtube',
+          image: 'https://www.youtube.com/shorts/ozqEWs480gI',
+          images: ['https://www.youtube.com/shorts/ozqEWs480gI']
+        },
+        {
+          id: 'prod-yt-106',
+          code: 'AC-106',
+          title: 'Classic Jet-Black Dubai Style Abaya Burkha',
+          price: 499,
+          category: 'Abaya & Burqa',
+          fabric: 'Soft Korean Georgette & Nida • Free Size',
+          description: 'Elegant jet-black full-length Burkha Abaya with neat sleeve cuffs and comfortable loose fit.',
+          isOffer: true,
+          mediaType: 'youtube',
+          image: 'https://www.youtube.com/shorts/HhLWMoqSUj8',
+          images: ['https://www.youtube.com/shorts/HhLWMoqSUj8']
+        },
+        {
+          id: 'prod-yt-107',
+          code: 'AC-107',
+          title: 'Designer Festive Abaya & Chiffon Hijab Set',
+          price: 949,
+          category: 'Abaya & Burqa',
+          fabric: 'Imported Satin-Blend & Chiffon • All Sizes',
+          description: 'Boutique-finish modest Abaya design with flowing drape, ideal for Eid & family gatherings.',
+          isOffer: true,
+          mediaType: 'youtube',
+          image: 'https://www.youtube.com/shorts/kpquSY4Dlmo',
+          images: ['https://www.youtube.com/shorts/kpquSY4Dlmo']
+        },
+        {
+          id: 'prod-yt-108',
+          code: 'AC-108',
+          title: 'Maroon Heavy Party Wear Zari Sharara Suit',
+          price: 1899,
+          category: 'Ladies Suits',
+          fabric: 'Pure Georgette with Zari Embroidery • M, L, XL',
+          description: 'Rich maroon designer sharara suit with intricate border work and matching dupatta.',
+          isOffer: true,
+          mediaType: 'youtube',
+          image: 'https://www.youtube.com/shorts/4aTrACQTcNc',
+          images: ['https://www.youtube.com/shorts/4aTrACQTcNc']
+        },
+        {
+          id: 'prod-yt-109',
+          code: 'AC-109',
+          title: 'Mirror Work Short Kurti & Flared Sharara Set',
+          price: 1650,
+          category: 'Ladies Suits',
+          fabric: 'Chinon Silk with Real Mirror Detailing • M, L, XL',
+          description: 'Trending wedding & festive short kurti sharara outfit with heavy mirror-work flare.',
+          isOffer: true,
+          mediaType: 'youtube',
+          image: 'https://www.youtube.com/shorts/79o0UuhcjsU',
+          images: ['https://www.youtube.com/shorts/79o0UuhcjsU']
+        },
         {
           id: 'prod-101',
           code: 'AC-101',
@@ -1299,96 +1420,158 @@
     let editingRateMediaList = [];
     let selectedStitchingCategory = 'All';
 
+    // Smart Universal Media Link Parser (YouTube, Shorts, Google Drive Image/Video, Local Video, Direct Image)
+    function resolveSmartMedia(rawUrl, fallbackType = 'image') {
+      const url = (rawUrl || '').trim();
+      if (!url) {
+        return {
+          kind: 'image',
+          url: 'https://placehold.co/400x500/F3ECEA/5C1628?text=Ansar+Collection',
+          thumbUrl: 'https://placehold.co/400x500/F3ECEA/5C1628?text=Ansar+Collection',
+          embedUrl: ''
+        };
+      }
+      // 1. YouTube / Shorts / Embed
+      const ytMatch = url.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/|live\/))([A-Za-z0-9_-]{11})/);
+      if (ytMatch && ytMatch[1]) {
+        const vid = ytMatch[1];
+        return {
+          kind: 'youtube',
+          videoId: vid,
+          url: url,
+          thumbUrl: `https://i.ytimg.com/vi/${vid}/hqdefault.jpg`,
+          embedUrl: `https://www.youtube.com/embed/${vid}?autoplay=1&mute=0&loop=1&playlist=${vid}&rel=0&playsinline=1`
+        };
+      }
+      // 2. Google Drive Links
+      const gdMatch = url.match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?id=)([a-zA-Z0-9_-]+)/);
+      if (gdMatch && gdMatch[1]) {
+        const fid = gdMatch[1];
+        const isVid = fallbackType === 'video' || /video|mp4|mov|reel/i.test(url);
+        return {
+          kind: isVid ? 'gdrive-video' : 'image',
+          url: `https://drive.google.com/uc?export=view&id=${fid}`,
+          thumbUrl: `https://drive.google.com/thumbnail?id=${fid}&sz=w800`,
+          embedUrl: `https://drive.google.com/file/d/${fid}/preview`
+        };
+      }
+      // 3. Direct / Blob / Data Video
+      if (fallbackType === 'video' || url.startsWith('blob:') || url.startsWith('data:video') || /\.(mp4|webm|ogg|mov)(\?.*)?$/i.test(url)) {
+        return { kind: 'video', url: url, thumbUrl: url, embedUrl: url };
+      }
+      // 4. Image URL / Data Image
+      return { kind: 'image', url: url, thumbUrl: url, embedUrl: url };
+    }
+
+    // Auto-Compress uploaded local photos so Firebase sync stays fast & reliable
+    function compressImageDataUrl(file, maxDim = 900, quality = 0.78) {
+      return new Promise(resolve => {
+        const reader = new FileReader();
+        reader.onload = e => {
+          const img = new Image();
+          img.onload = () => {
+            let w = img.width;
+            let h = img.height;
+            if (w > maxDim || h > maxDim) {
+              if (w > h) { h = Math.round((h * maxDim) / w); w = maxDim; }
+              else { w = Math.round((w * maxDim) / h); h = maxDim; }
+            }
+            const canvas = document.createElement('canvas');
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, w, h);
+            resolve(canvas.toDataURL('image/jpeg', quality));
+          };
+          img.onerror = () => resolve(e.target.result);
+          img.src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function mergeDefaultCatalogItems(st) {
+      if (!st.security) st.security = DEFAULT_STATE.security;
+      if (!st.firebaseUrl) st.firebaseUrl = DEFAULT_FIREBASE_URL;
+      if (!Array.isArray(st.products)) st.products = [];
+      if (!Array.isArray(st.reels)) st.reels = [];
+
+      const prodIds = new Set(st.products.map(p => p.id));
+      [...DEFAULT_STATE.products].reverse().forEach(dp => {
+        if (!prodIds.has(dp.id)) st.products.unshift(JSON.parse(JSON.stringify(dp)));
+      });
+
+      const reelIds = new Set(st.reels.map(r => r.id));
+      [...DEFAULT_STATE.reels].reverse().forEach(dr => {
+        if (!reelIds.has(dr.id)) st.reels.unshift(JSON.parse(JSON.stringify(dr)));
+      });
+      return st;
+    }
+
     function loadState() {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY);
+        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('firdous_ansar_pwa_state_v8');
         if (raw) {
           const parsed = JSON.parse(raw);
-          appState = Object.assign({}, DEFAULT_STATE, parsed);
-          if (!appState.security) appState.security = DEFAULT_STATE.security;
+          appState = mergeDefaultCatalogItems(Object.assign({}, DEFAULT_STATE, parsed));
         }
       } catch (e) {
         console.warn('State fallback', e);
       }
     }
 
-    // अपना फ़्री Firebase URL यहाँ भी डाल सकते हैं ताकि हर नए फोन में अपने-आप लाइव डेटा खुले:
-    const DEFAULT_FIREBASE_URL = 'https://firdous-tailor-default-rtdb.firebaseio.com';
-    const FIREBASE_URL_KEY = 'firdous_firebase_db_url_v1';
-
-    function getFirebaseUrl() {
-      return (localStorage.getItem(FIREBASE_URL_KEY) || DEFAULT_FIREBASE_URL || '').trim().replace(/\/+$/, '');
-    }
-
-    function updateCloudBadge(text, isLive) {
-      const b = document.getElementById('cloud-sync-badge');
-      if (!b) return;
-      b.textContent = text;
-      b.className = isLive
-        ? 'text-[10px] font-extrabold bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-full'
-        : 'text-[10px] font-extrabold bg-amber-100 text-maroon px-2 py-0.5 rounded-full';
-    }
-
-    async function pushToFirebase(silent) {
-      const dbUrl = getFirebaseUrl();
-      if (!dbUrl) return;
+    function saveState(skipCloud = false) {
       try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (e) {
+        showToast('Storage full: please use YouTube/Google Drive links for large videos.');
+      }
+      if (!skipCloud) {
+        pushStateToFirebase(false);
+      }
+    }
+
+    async function pushStateToFirebase(manual = false) {
+      const baseUrl = (appState.firebaseUrl || DEFAULT_FIREBASE_URL).replace(/\/+$/, '');
+      const pill = document.getElementById('cloud-sync-pill');
+      const statusText = document.getElementById('firebase-sync-status');
+      if (pill) pill.textContent = '↻ Syncing...';
+      try {
+        // Strip temporary blob: URLs before sending to cloud
         const cleanPayload = JSON.parse(JSON.stringify(appState));
-        const res = await fetch(`${dbUrl}/firdous_store.json`, {
+        const res = await fetch(`${baseUrl}/firdousBoutiqueV9.json`, {
           method: 'PUT',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(cleanPayload)
         });
-        if (res.ok) {
-          updateCloudBadge('Live Synced ✓', true);
-          if (!silent) showToast('पब्लिक के सभी फ़ोन पर लाइव अपडेट हो गया ✓');
-        }
-      } catch (e) {
-        updateCloudBadge('Sync Retry', false);
+        if (!res.ok) throw new Error('Cloud sync error');
+        if (pill) pill.textContent = '● Live Synced';
+        if (statusText) statusText.textContent = 'Live Synced ✓';
+        if (manual) showToast('सारा डेटा लाइव पब्लिश हो गया ✓');
+      } catch (err) {
+        if (pill) pill.textContent = '● Local Saved';
+        if (statusText) statusText.textContent = 'Offline / Retry';
+        if (manual) showToast('Saved locally. Check internet or Firebase rules.');
       }
     }
 
-    async function pullFromFirebase(manual) {
-      const dbUrl = getFirebaseUrl();
-      if (!dbUrl) return;
+    async function fetchStateFromFirebase() {
+      const baseUrl = (appState.firebaseUrl || DEFAULT_FIREBASE_URL).replace(/\/+$/, '');
       try {
-        const res = await fetch(`${dbUrl}/firdous_store.json?t=${Date.now()}`);
+        const res = await fetch(`${baseUrl}/firdousBoutiqueV9.json`);
         if (!res.ok) return;
         const cloudData = await res.json();
         if (cloudData && typeof cloudData === 'object') {
-          appState = Object.assign({}, DEFAULT_STATE, cloudData);
-          if (!appState.security) appState.security = DEFAULT_STATE.security;
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+          appState = mergeDefaultCatalogItems(Object.assign({}, DEFAULT_STATE, cloudData));
+          saveState(true);
           renderHeroBanners();
           renderCategories();
+          renderShopGrid();
           if (currentStoreMode === 'stitching') renderStitchingCatalog();
-          else renderShopGrid();
-          updateCloudBadge('Live Synced ✓', true);
-          if (manual) showToast('ताज़ा डिज़ाइन लोड हो गए ✓');
+        } else {
+          pushStateToFirebase(false);
         }
-      } catch (e) {
-        console.warn('Cloud fetch skipped', e);
-      }
-    }
-
-    function connectAndPushFirebase() {
-      const inp = document.getElementById('firebase-db-url-input');
-      const url = (inp?.value || '').trim().replace(/\/+$/, '');
-      if (!url || !url.startsWith('https://')) {
-        showToast('सही https://...firebaseio.com लिंक डालें');
-        return;
-      }
-      localStorage.setItem(FIREBASE_URL_KEY, url);
-      pushToFirebase(false);
-    }
-
-    function saveState() {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
-      } catch (e) {
-        showToast('Not enough storage for large file; use YouTube link for permanent save.');
-      }
-      pushToFirebase(true);
+      } catch (e) {}
     }
 
     function showToast(msg) {
@@ -1540,14 +1723,17 @@
       if (bannerSlideIdx >= appState.banners.length) bannerSlideIdx = 0;
 
       const b = appState.banners[bannerSlideIdx];
+      const smart = resolveSmartMedia(b.url, b.type || 'image');
       let mediaHtml = '';
-      if (b.type === 'youtube') {
+      if (smart.kind === 'youtube') {
         const yt = getYouTubeEmbedUrl(b.url);
         mediaHtml = `<iframe src="${yt}" class="w-full h-full pointer-events-none" frameborder="0" allow="autoplay; encrypted-media"></iframe>`;
-      } else if (b.type === 'video') {
-        mediaHtml = `<video id="hero-active-video" src="${b.url}" class="w-full h-full object-cover" autoplay loop ${bannerMuted ? 'muted' : ''} playsinline></video>`;
+      } else if (smart.kind === 'gdrive-video') {
+        mediaHtml = `<iframe src="${smart.embedUrl}" class="w-full h-full pointer-events-none" frameborder="0"></iframe>`;
+      } else if (smart.kind === 'video') {
+        mediaHtml = `<video id="hero-active-video" src="${smart.url}" class="w-full h-full object-cover" autoplay loop ${bannerMuted ? 'muted' : ''} playsinline></video>`;
       } else {
-        mediaHtml = `<img src="${b.url}" alt="Offer Banner" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/800x450/5C1628/FFFFFF?text=Firdous+Ladies+Tailor'" />`;
+        mediaHtml = `<img src="${smart.url}" alt="Offer Banner" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/800x450/5C1628/FFFFFF?text=Firdous+Ladies+Tailor'" />`;
       }
 
       stage.innerHTML = `
@@ -1653,17 +1839,18 @@
 
       grid.innerHTML = filtered.map(item => {
         const photoCount = (Array.isArray(item.images) && item.images.length) ? item.images.length : 1;
-        const isVid = item.mediaType === 'video' || (item.image && (item.image.startsWith('blob:') || item.image.startsWith('data:video')));
+        const smart = resolveSmartMedia(item.image, item.mediaType || 'image');
+        const isVid = smart.kind === 'youtube' || smart.kind === 'gdrive-video' || smart.kind === 'video';
         return `
           <article onclick="openProductDetail('${item.id}')" class="bg-white border border-borderWarm rounded-xl overflow-hidden flex flex-col cursor-pointer shadow-2xs active:scale-[0.99] transition-transform">
             <div class="aspect-[4/5] w-full bg-warmSand relative overflow-hidden">
-              ${isVid
-                ? `<video src="${item.image}" class="w-full h-full object-cover" autoplay loop muted playsinline></video>`
-                : `<img src="${item.image}" alt="${item.title}" class="w-full h-full object-cover" loading="lazy" onerror="this.src='https://placehold.co/400x500/F3ECEA/5C1628?text=Ansar+Collection'" />`
+              ${smart.kind === 'video'
+                ? `<video src="${smart.url}" class="w-full h-full object-cover" autoplay loop muted playsinline></video>`
+                : `<img src="${smart.thumbUrl}" alt="${item.title}" class="w-full h-full object-cover" loading="lazy" onerror="this.src='https://placehold.co/400x500/F3ECEA/5C1628?text=Ansar+Collection'" />`
               }
               <span class="absolute top-1.5 left-1.5 bg-maroon/85 text-white text-[9px] font-bold px-1.5 py-0.5 rounded">${item.code || 'AC'}</span>
-              <span class="absolute top-1.5 right-1.5 bg-black/60 text-white text-[9px] font-semibold px-1.5 py-0.5 rounded-full">
-                ${isVid ? '<i class="fa-solid fa-video mr-0.5"></i>Video' : `<i class="fa-regular fa-images mr-0.5"></i>${photoCount}`}
+              <span class="absolute top-1.5 right-1.5 bg-black/65 text-white text-[9px] font-semibold px-1.5 py-0.5 rounded-full">
+                ${isVid ? '<i class="fa-solid fa-play mr-0.5"></i>Video' : `<i class="fa-regular fa-images mr-0.5"></i>${photoCount}`}
               </span>
             </div>
             <div class="p-2 flex-1 flex flex-col justify-between">
@@ -1681,6 +1868,20 @@
       }).join('');
     }
 
+    function renderMediaStageHtml(rawUrl, fallbackType, title = '') {
+      const smart = resolveSmartMedia(rawUrl, fallbackType);
+      if (smart.kind === 'youtube') {
+        return `<iframe src="${smart.embedUrl}" class="w-full h-full border-0" allow="autoplay; encrypted-media" allowfullscreen></iframe>`;
+      }
+      if (smart.kind === 'gdrive-video') {
+        return `<iframe src="${smart.embedUrl}" class="w-full h-full border-0" allow="autoplay"></iframe>`;
+      }
+      if (smart.kind === 'video') {
+        return `<video src="${smart.url}" class="w-full h-full object-cover" controls autoplay loop playsinline></video>`;
+      }
+      return `<img id="detail-main-photo" src="${smart.url}" alt="${title}" class="w-full h-full object-cover" />`;
+    }
+
     function openProductDetail(prodId) {
       const prod = appState.products.find(p => p.id === prodId);
       if (!prod) return;
@@ -1691,26 +1892,25 @@
 
       const prodGallery = (Array.isArray(prod.images) && prod.images.length) ? prod.images : [prod.image];
       const related = appState.products.filter(p => p.id !== prod.id).slice(0, 2);
-      const isVid = prod.mediaType === 'video' || (prodGallery[0] && (prodGallery[0].startsWith('blob:') || prodGallery[0].startsWith('data:video')));
 
       const container = document.getElementById('product-detail-content');
       container.innerHTML = `
         <div class="w-full bg-warmSand/70 py-2.5 flex items-center justify-center relative border-b border-borderWarm">
-          <div class="w-[68%] max-w-[260px] aspect-[4/5] rounded-xl overflow-hidden bg-white shadow-xs border border-borderWarm relative">
-            ${isVid
-              ? `<video src="${prodGallery[0]}" class="w-full h-full object-cover" controls autoplay loop playsinline></video>`
-              : `<img id="detail-main-photo" src="${prodGallery[0]}" alt="${prod.title}" class="w-full h-full object-cover" />`
-            }
+          <div id="detail-media-stage" class="w-[68%] max-w-[260px] aspect-[4/5] rounded-xl overflow-hidden bg-white shadow-xs border border-borderWarm relative">
+            ${renderMediaStageHtml(prodGallery[0], prod.mediaType || 'image', prod.title)}
             ${prodGallery.length > 1 ? `<span id="detail-photo-counter" class="absolute bottom-1.5 right-1.5 bg-black/65 text-white text-[9.5px] font-bold px-2 py-0.5 rounded-full">1 / ${prodGallery.length}</span>` : ''}
           </div>
         </div>
         ${prodGallery.length > 1 ? `
           <div class="flex items-center justify-center gap-1.5 px-3 pt-2 overflow-x-auto no-scrollbar">
-            ${prodGallery.map((src, idx) => `
-              <button onclick="switchDetailPhoto(${idx})" class="w-11 h-11 rounded-lg overflow-hidden border-2 ${idx === 0 ? 'border-brand' : 'border-borderWarm'} shrink-0 detail-thumb-btn">
-                <img src="${src}" class="w-full h-full object-cover" />
-              </button>
-            `).join('')}
+            ${prodGallery.map((src, idx) => {
+              const sm = resolveSmartMedia(src);
+              return `
+                <button onclick="switchDetailPhoto(${idx})" class="w-11 h-11 rounded-lg overflow-hidden border-2 ${idx === 0 ? 'border-brand' : 'border-borderWarm'} shrink-0 detail-thumb-btn">
+                  <img src="${sm.thumbUrl}" class="w-full h-full object-cover" />
+                </button>
+              `;
+            }).join('')}
           </div>
         ` : ''}
         <div class="p-3 space-y-2.5">
@@ -1761,15 +1961,18 @@
             <div class="pt-1">
               <h3 class="font-serif font-bold text-sm text-ink mb-2">Related Designs / ये भी देखें</h3>
               <div class="grid grid-cols-2 gap-2">
-                ${related.map(r => `
-                  <div onclick="openProductDetail('${r.id}')" class="bg-cream border border-borderWarm rounded-xl overflow-hidden cursor-pointer">
-                    <img src="${r.image}" class="aspect-[4/4] w-full object-cover" />
-                    <div class="p-2">
-                      <p class="text-[11px] font-bold text-ink truncate">${r.title}</p>
-                      <p class="text-xs font-extrabold text-brand mt-0.5">₹${r.price}</p>
+                ${related.map(r => {
+                  const rsm = resolveSmartMedia(r.image);
+                  return `
+                    <div onclick="openProductDetail('${r.id}')" class="bg-cream border border-borderWarm rounded-xl overflow-hidden cursor-pointer">
+                      <img src="${rsm.thumbUrl}" class="aspect-[4/4] w-full object-cover" />
+                      <div class="p-2">
+                        <p class="text-[11px] font-bold text-ink truncate">${r.title}</p>
+                        <p class="text-xs font-extrabold text-brand mt-0.5">₹${r.price}</p>
+                      </div>
                     </div>
-                  </div>
-                `).join('')}
+                  `;
+                }).join('')}
               </div>
             </div>
           ` : ''}
@@ -1782,12 +1985,12 @@
       const prod = appState.products.find(p => p.id === currentProductId);
       if (!prod || !prod.images) return;
       activeDetailPhotoIdx = idx;
-      const img = document.getElementById('detail-main-photo');
-      if (img) img.src = prod.images[idx];
-      const cnt = document.getElementById('detail-photo-counter');
-      if (cnt) cnt.textContent = `${idx + 1} / ${prod.images.length}`;
+      const stage = document.getElementById('detail-media-stage');
+      if (stage) {
+        stage.innerHTML = renderMediaStageHtml(prod.images[idx], 'image', prod.title);
+      }
       document.querySelectorAll('.detail-thumb-btn').forEach((b, i) => {
-        b.className = `w-14 h-14 rounded-lg overflow-hidden border-2 ${i === idx ? 'border-brand' : 'border-borderWarm'} shrink-0 detail-thumb-btn`;
+        b.className = `w-11 h-11 rounded-lg overflow-hidden border-2 ${i === idx ? 'border-brand' : 'border-borderWarm'} shrink-0 detail-thumb-btn`;
       });
     }
 
@@ -1860,13 +2063,14 @@
           ? item.mediaList
           : [{ type: item.mediaType || 'image', url: item.mediaUrl || 'https://placehold.co/400x400/F3ECEA/5C1628?text=Stitching' }];
         const first = mediaArr[0];
-        const isVid = first.type === 'video' || (first.url && (first.url.startsWith('blob:') || first.url.startsWith('data:video')));
+        const smart = resolveSmartMedia(first.url, first.type);
+        const isVid = smart.kind === 'youtube' || smart.kind === 'gdrive-video' || smart.kind === 'video';
         return `
           <article onclick="openStitchingCustomizer('${item.id}')" class="bg-white border border-borderWarm rounded-xl overflow-hidden flex flex-col cursor-pointer shadow-2xs">
             <div class="aspect-[4/4] w-full bg-warmSand relative overflow-hidden">
-              ${isVid
-                ? `<video src="${first.url}" class="w-full h-full object-cover" autoplay loop muted playsinline></video>`
-                : `<img src="${first.url}" class="w-full h-full object-cover" />`
+              ${smart.kind === 'video'
+                ? `<video src="${smart.url}" class="w-full h-full object-cover" autoplay loop muted playsinline></video>`
+                : `<img src="${smart.thumbUrl}" class="w-full h-full object-cover" />`
               }
               <span class="absolute top-1.5 left-1.5 bg-maroon/85 text-white text-[9px] font-bold px-1.5 py-0.5 rounded">${item.code || 'ST'}</span>
               <span class="absolute top-1.5 right-1.5 bg-black/65 text-white text-[9px] font-bold px-1.5 py-0.5 rounded-full">
@@ -1903,27 +2107,23 @@
         ? item.mediaList
         : [{ type: item.mediaType || 'image', url: item.mediaUrl }];
       const first = mediaArr[0];
-      const isVid = first.type === 'video' || (first.url && (first.url.startsWith('blob:') || first.url.startsWith('data:video')));
 
       document.getElementById('stitching-detail-content').innerHTML = `
         <div class="w-full bg-warmSand/70 py-2.5 flex items-center justify-center border-b border-borderWarm">
           <div id="stitch-detail-stage" class="w-[68%] max-w-[260px] aspect-[4/5] rounded-xl overflow-hidden bg-white shadow-xs border border-borderWarm relative">
-            ${isVid
-              ? `<video src="${first.url}" class="w-full h-full object-cover" controls autoplay loop playsinline></video>`
-              : `<img src="${first.url}" class="w-full h-full object-cover" />`
-            }
+            ${renderMediaStageHtml(first.url, first.type, item.name)}
           </div>
         </div>
         ${mediaArr.length > 1 ? `
           <div class="flex items-center justify-center gap-1.5 px-3 pt-2 overflow-x-auto no-scrollbar">
-            ${mediaArr.map((m, idx) => `
-              <button onclick="switchStitchingDetailMedia(${idx})" class="w-11 h-11 rounded-lg overflow-hidden border-2 ${idx === 0 ? 'border-brand' : 'border-borderWarm'} shrink-0 stitch-thumb-btn bg-black flex items-center justify-center">
-                ${m.type === 'video'
-                  ? `<video src="${m.url}" class="w-full h-full object-cover" muted></video>`
-                  : `<img src="${m.url}" class="w-full h-full object-cover" />`
-                }
-              </button>
-            `).join('')}
+            ${mediaArr.map((m, idx) => {
+              const sm = resolveSmartMedia(m.url, m.type);
+              return `
+                <button onclick="switchStitchingDetailMedia(${idx})" class="w-11 h-11 rounded-lg overflow-hidden border-2 ${idx === 0 ? 'border-brand' : 'border-borderWarm'} shrink-0 stitch-thumb-btn bg-black flex items-center justify-center">
+                  <img src="${sm.thumbUrl}" class="w-full h-full object-cover" />
+                </button>
+              `;
+            }).join('')}
           </div>
         ` : ''}
         <div class="p-3 space-y-2.5">
@@ -2012,9 +2212,7 @@
       if (!chosen) return;
       const stage = document.getElementById('stitch-detail-stage');
       if (stage) {
-        stage.innerHTML = chosen.type === 'video'
-          ? `<video src="${chosen.url}" class="w-full h-full object-cover" controls autoplay loop playsinline></video>`
-          : `<img src="${chosen.url}" class="w-full h-full object-cover" />`;
+        stage.innerHTML = renderMediaStageHtml(chosen.url, chosen.type, activeStitchingItem.name);
       }
       document.querySelectorAll('.stitch-thumb-btn').forEach((b, i) => {
         b.className = `w-11 h-11 rounded-lg overflow-hidden border-2 ${i === idx ? 'border-brand' : 'border-borderWarm'} shrink-0 stitch-thumb-btn bg-black flex items-center justify-center`;
@@ -2031,26 +2229,50 @@
     function renderReelsFeed() {
       const container = document.getElementById('reels-feed-container');
       if (!container) return;
-      container.innerHTML = appState.reels.map(r => {
+
+      const sortedReels = [...appState.reels].sort((a, b) => {
+        const scoreA = ((a.likes || 0) * 3) + (a.views || 0);
+        const scoreB = ((b.likes || 0) * 3) + (b.views || 0);
+        return scoreB - scoreA;
+      });
+
+      container.innerHTML = sortedReels.map((r, rankIdx) => {
+        const likes = r.likes || 0;
+        const views = (r.views || 0) + 1;
+        r.views = views;
+        const smart = resolveSmartMedia(r.url, r.type || 'video');
         let media = '';
-        if (r.type === 'youtube') {
+        if (smart.kind === 'youtube') {
           const yt = getYouTubeEmbedUrl(r.url);
           media = `<iframe src="${yt}" class="w-full h-full" frameborder="0" allow="autoplay; encrypted-media"></iframe>`;
-        } else if (r.type === 'video') {
-          media = `<video src="${r.url}" class="w-full h-full object-cover" controls autoplay loop playsinline></video>`;
+        } else if (smart.kind === 'gdrive-video') {
+          media = `<iframe src="${smart.embedUrl}" class="w-full h-full" frameborder="0" allow="autoplay"></iframe>`;
+        } else if (smart.kind === 'video') {
+          media = `<video src="${smart.url}" class="w-full h-full object-cover" controls autoplay loop muted playsinline></video>`;
         } else {
-          media = `<img src="${r.url}" class="w-full h-full object-cover" />`;
+          media = `<img src="${smart.url}" class="w-full h-full object-cover" />`;
         }
         return `
           <div class="relative aspect-[9/16] w-full bg-neutral-900 overflow-hidden">
             ${media}
-            <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 via-black/45 to-transparent p-4 flex items-end justify-between">
-              <div>
+            ${rankIdx === 0 ? `<span class="absolute top-3 left-3 bg-brand text-white text-[10px] font-extrabold px-2.5 py-1 rounded-full shadow"><i class="fa-solid fa-fire mr-1"></i>#1 Top Trending</span>` : ''}
+            <div class="absolute right-3 bottom-20 flex flex-col items-center gap-3 z-20">
+              <button onclick="toggleReelLike('${r.id}')" class="w-10 h-10 rounded-full bg-black/55 backdrop-blur flex flex-col items-center justify-center text-white active:scale-90 transition-transform">
+                <i class="fa-solid fa-heart text-sm ${r.liked ? 'text-brand' : 'text-white'}"></i>
+                <span class="text-[9.5px] font-bold mt-0.5">${likes}</span>
+              </button>
+              <div class="w-10 h-10 rounded-full bg-black/55 backdrop-blur flex flex-col items-center justify-center text-white">
+                <i class="fa-solid fa-eye text-xs"></i>
+                <span class="text-[9.5px] font-bold mt-0.5">${views}</span>
+              </div>
+            </div>
+            <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 via-black/45 to-transparent p-3.5 flex items-end justify-between">
+              <div class="pr-12">
                 <p class="text-[10px] font-bold uppercase tracking-wider text-amber-300">Firdous Tailor • Ansar Collection</p>
                 <h3 class="font-bold text-sm text-white mt-0.5">${r.title}</h3>
                 <p class="font-extrabold text-base text-amber-200 mt-0.5">₹${r.price}</p>
               </div>
-              <a href="https://wa.me/916350517782?text=${encodeURIComponent('Mujhe yeh Reel design pasand aaya: ' + r.title + ' (₹' + r.price + ')')}" target="_blank" class="bg-brand text-white font-bold text-xs px-3.5 py-2 rounded-full flex items-center gap-1.5 shadow">
+              <a href="https://wa.me/916350517782?text=${encodeURIComponent('Mujhe yeh Reel design pasand aaya: ' + r.title + ' (₹' + r.price + ')')}" target="_blank" class="bg-brand text-white font-bold text-xs px-3.5 py-2 rounded-full flex items-center gap-1.5 shadow shrink-0">
                 <i class="fa-brands fa-whatsapp"></i>
                 <span>Order</span>
               </a>
@@ -2058,6 +2280,7 @@
           </div>
         `;
       }).join('');
+      saveState(true);
     }
 
     function submitRapidoPickup() {
@@ -2174,7 +2397,7 @@
         catalog: 'Add & Edit Designs',
         media: '16:9 Banners & 9:16 Reels',
         rates: 'Stitching Rate Catalogue',
-        security: 'Security & Owner PIN'
+        security: 'Live Cloud Sync & Security'
       };
       document.getElementById('admin-section-title').textContent = titles[tab] || 'Owner Workspace';
 
@@ -2198,6 +2421,7 @@
       } else if (tab === 'rates') {
         renderAdminRatesPanel();
       } else if (tab === 'security') {
+        document.getElementById('set-firebase-url').value = appState.firebaseUrl || DEFAULT_FIREBASE_URL;
         document.getElementById('set-sec-q1').value = appState.security.q1;
         document.getElementById('set-sec-a1').value = appState.security.a1;
         document.getElementById('set-sec-q2').value = appState.security.q2;
@@ -2207,6 +2431,7 @@
     }
 
     function saveSecuritySettingsFromDashboard() {
+      const fbUrl = document.getElementById('set-firebase-url').value.trim();
       const q1 = document.getElementById('set-sec-q1').value.trim();
       const a1 = document.getElementById('set-sec-a1').value.trim();
       const q2 = document.getElementById('set-sec-q2').value.trim();
@@ -2216,6 +2441,7 @@
         showToast('दोनों सवाल और जवाब भरना ज़रूरी है');
         return;
       }
+      if (fbUrl) appState.firebaseUrl = fbUrl;
       appState.security = { q1, a1, q2, a2 };
       if (pin.length >= 4) appState.ownerPin = pin;
       saveState();
@@ -2454,18 +2680,15 @@
       }
     }
 
-    function sendPhotoInCustomerChat(input) {
+    async function sendPhotoInCustomerChat(input) {
       const cust = appState.customers.find(c => c.id === activeCustomerId);
       const file = input.files && input.files[0];
       if (!cust || !file) return;
-      const reader = new FileReader();
-      reader.onload = e => {
-        const time = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-        cust.messages.push({ sender: 'shop', text: 'Photo attached', image: e.target.result, time });
-        saveState();
-        renderCustomerChatMessages();
-      };
-      reader.readAsDataURL(file);
+      const compressed = await compressImageDataUrl(file);
+      const time = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+      cust.messages.push({ sender: 'shop', text: 'Photo attached', image: compressed, time });
+      saveState();
+      renderCustomerChatMessages();
     }
 
     function openBillBuilderFromChat() {
@@ -2553,23 +2776,28 @@
       if (!list) return;
       const q = (document.getElementById('bill-code-search')?.value || '').trim().toLowerCase();
 
-      const stitchingItems = appState.rates.map(r => ({
-        kind: 'stitching',
-        code: r.code || 'ST',
-        name: r.name,
-        price: Number(r.price) || 0,
-        thumb: (Array.isArray(r.mediaList) && r.mediaList[0] ? r.mediaList[0].url : r.mediaUrl) || 'https://placehold.co/100x100/F3ECEA/5C1628?text=ST',
-        isVid: (Array.isArray(r.mediaList) && r.mediaList[0] ? r.mediaList[0].type === 'video' : r.mediaType === 'video')
-      }));
+      const stitchingItems = appState.rates.map(r => {
+        const rawThumb = (Array.isArray(r.mediaList) && r.mediaList[0] ? r.mediaList[0].url : r.mediaUrl) || '';
+        const sm = resolveSmartMedia(rawThumb);
+        return {
+          kind: 'stitching',
+          code: r.code || 'ST',
+          name: r.name,
+          price: Number(r.price) || 0,
+          thumb: sm.thumbUrl
+        };
+      });
 
-      const readymadeItems = appState.products.map(p => ({
-        kind: 'readymade',
-        code: p.code || 'AC',
-        name: p.title,
-        price: Number(p.price) || 0,
-        thumb: p.image || 'https://placehold.co/100x100/F3ECEA/5C1628?text=AC',
-        isVid: p.mediaType === 'video'
-      }));
+      const readymadeItems = appState.products.map(p => {
+        const sm = resolveSmartMedia(p.image);
+        return {
+          kind: 'readymade',
+          code: p.code || 'AC',
+          name: p.title,
+          price: Number(p.price) || 0,
+          thumb: sm.thumbUrl
+        };
+      });
 
       let combined = [];
       if (billPickerTab === 'stitching') combined = stitchingItems;
@@ -2589,10 +2817,7 @@
         <div onclick="addWebsiteItemToBill('${it.code.replace(/'/g, "\\'")}', '${it.name.replace(/'/g, "\\'")}', ${it.price})" class="bg-white border border-borderWarm rounded-lg p-1.5 flex items-center justify-between gap-2 cursor-pointer hover:border-brand active:scale-[0.99]">
           <div class="flex items-center gap-2 min-w-0">
             <div class="w-10 h-10 rounded-lg overflow-hidden bg-warmSand shrink-0">
-              ${it.isVid
-                ? `<video src="${it.thumb}" class="w-full h-full object-cover" muted></video>`
-                : `<img src="${it.thumb}" class="w-full h-full object-cover" />`
-              }
+              <img src="${it.thumb}" class="w-full h-full object-cover" />
             </div>
             <div class="min-w-0">
               <div class="flex items-center gap-1">
@@ -2839,22 +3064,25 @@
       }
       document.getElementById('admin-prod-count').textContent = appState.products.length;
       const list = document.getElementById('admin-products-list');
-      list.innerHTML = appState.products.map((p, idx) => `
-        <div class="bg-white border border-borderWarm rounded-xl p-2.5 flex items-center justify-between gap-2">
-          <div class="flex items-center gap-2.5 min-w-0">
-            <img src="${p.image}" class="w-12 h-12 rounded-lg object-cover bg-warmSand shrink-0" />
-            <div class="min-w-0">
-              <p class="text-[10px] font-extrabold text-maroon">${p.code || 'AC'} • ${p.category}</p>
-              <h4 class="font-bold text-xs text-ink truncate">${p.title}</h4>
-              <p class="text-xs font-extrabold text-brand">₹${p.price}</p>
+      list.innerHTML = appState.products.map((p, idx) => {
+        const sm = resolveSmartMedia(p.image);
+        return `
+          <div class="bg-white border border-borderWarm rounded-xl p-2.5 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <img src="${sm.thumbUrl}" class="w-12 h-12 rounded-lg object-cover bg-warmSand shrink-0" />
+              <div class="min-w-0">
+                <p class="text-[10px] font-extrabold text-maroon">${p.code || 'AC'} • ${p.category}</p>
+                <h4 class="font-bold text-xs text-ink truncate">${p.title}</h4>
+                <p class="text-xs font-extrabold text-brand">₹${p.price}</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button onclick="openEditProductModal('${p.id}')" class="w-8 h-8 rounded-full bg-cream border border-borderWarm text-ink flex items-center justify-center text-xs"><i class="fa-solid fa-pen"></i></button>
+              <button onclick="deleteCatalogProduct(${idx})" class="w-8 h-8 rounded-full bg-rose-50 text-brand flex items-center justify-center text-xs"><i class="fa-solid fa-trash"></i></button>
             </div>
           </div>
-          <div class="flex items-center gap-1.5 shrink-0">
-            <button onclick="openEditProductModal('${p.id}')" class="w-8 h-8 rounded-full bg-cream border border-borderWarm text-ink flex items-center justify-center text-xs"><i class="fa-solid fa-pen"></i></button>
-            <button onclick="deleteCatalogProduct(${idx})" class="w-8 h-8 rounded-full bg-rose-50 text-brand flex items-center justify-center text-xs"><i class="fa-solid fa-trash"></i></button>
-          </div>
-        </div>
-      `).join('');
+        `;
+      }).join('');
     }
 
     function pasteSampleProduct() {
@@ -2875,7 +3103,7 @@
       document.getElementById('new-prod-desc').value = txt.trim();
     }
 
-    function handleNewProductFiles(input) {
+    async function handleNewProductFiles(input) {
       const files = Array.from(input.files || []);
       if (!files.length) return;
       pendingNewProdPhotos = [];
@@ -2885,17 +3113,15 @@
         document.getElementById('new-prod-photo-label').textContent = '1 Video ✓';
         return;
       }
-      files.forEach(file => {
-        const reader = new FileReader();
-        reader.onload = e => {
-          pendingNewProdPhotos.push(e.target.result);
-          document.getElementById('new-prod-photo-label').textContent = `${pendingNewProdPhotos.length} Photo(s) ✓`;
-        };
-        reader.readAsDataURL(file);
-      });
+      for (const file of files) {
+        const compressed = await compressImageDataUrl(file);
+        pendingNewProdPhotos.push(compressed);
+        document.getElementById('new-prod-photo-label').textContent = `${pendingNewProdPhotos.length} Photo(s) ✓`;
+      }
     }
 
     function publishNewProduct() {
+      const smartLink = (document.getElementById('new-prod-smart-link')?.value || '').trim();
       const title = document.getElementById('new-prod-title').value.trim();
       const price = Number(document.getElementById('new-prod-price').value || 0);
       const category = document.getElementById('new-prod-cat').value || 'Ladies Suits';
@@ -2905,9 +3131,20 @@
         showToast('Product Title aur Price ₹ likhein');
         return;
       }
-      const imgs = pendingNewProdPhotos.length
-        ? [...pendingNewProdPhotos]
-        : ['https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=600&q=80'];
+
+      let imgs = [];
+      let detectedType = 'image';
+      if (smartLink) {
+        const sm = resolveSmartMedia(smartLink);
+        imgs = [smartLink];
+        detectedType = sm.kind === 'youtube' ? 'youtube' : (sm.kind === 'gdrive-video' || sm.kind === 'video' ? 'video' : 'image');
+      } else if (pendingNewProdPhotos.length) {
+        imgs = [...pendingNewProdPhotos];
+        detectedType = pendingNewProdIsVideo ? 'video' : 'image';
+      } else {
+        imgs = ['https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=600&q=80'];
+      }
+
       const code = 'AC-' + (101 + appState.products.length);
       appState.products.unshift({
         id: 'prod-' + Date.now(),
@@ -2918,18 +3155,17 @@
         fabric,
         description,
         isOffer: true,
-        mediaType: pendingNewProdIsVideo ? 'video' : 'image',
+        mediaType: detectedType,
         image: imgs[0],
         images: imgs
       });
 
-      // Auto-sync video to 9:16 Reels feed so it plays automatically in Reels tab
-      if (pendingNewProdIsVideo) {
+      if (detectedType === 'youtube' || detectedType === 'video') {
         appState.reels.unshift({
           id: 'reel-' + Date.now(),
           title: `${title} (${code})`,
           price,
-          type: 'video',
+          type: detectedType,
           url: imgs[0],
           likes: 1,
           views: 1,
@@ -2939,6 +3175,7 @@
 
       pendingNewProdPhotos = [];
       pendingNewProdIsVideo = false;
+      document.getElementById('new-prod-smart-link').value = '';
       document.getElementById('new-prod-title').value = '';
       document.getElementById('new-prod-price').value = '';
       document.getElementById('new-prod-desc').value = '';
@@ -2979,37 +3216,43 @@
 
     function renderEditProductPhotosGrid() {
       document.getElementById('edit-photo-count').textContent = editingProductPhotos.length;
-      document.getElementById('edit-photos-grid').innerHTML = editingProductPhotos.map((src, idx) => `
-        <div class="relative aspect-square rounded-xl overflow-hidden border border-borderWarm bg-warmSand">
-          ${src.startsWith('blob:') || src.startsWith('data:video')
-            ? `<video src="${src}" class="w-full h-full object-cover" muted></video>`
-            : `<img src="${src}" class="w-full h-full object-cover" />`
-          }
-          <button onclick="removeEditingProductPhoto(${idx})" class="absolute top-1 right-1 w-6 h-6 rounded-full bg-black/70 text-white text-[10px] flex items-center justify-center">✕</button>
-        </div>
-      `).join('');
+      document.getElementById('edit-photos-grid').innerHTML = editingProductPhotos.map((src, idx) => {
+        const sm = resolveSmartMedia(src);
+        return `
+          <div class="relative aspect-square rounded-xl overflow-hidden border border-borderWarm bg-warmSand">
+            <img src="${sm.thumbUrl}" class="w-full h-full object-cover" />
+            <button onclick="removeEditingProductPhoto(${idx})" class="absolute top-1 right-1 w-6 h-6 rounded-full bg-black/70 text-white text-[10px] flex items-center justify-center">✕</button>
+          </div>
+        `;
+      }).join('');
     }
 
-    function addMorePhotosToEditingProduct(input) {
+    function addSmartLinkToEditingProduct() {
+      const inp = document.getElementById('edit-prod-add-link');
+      const link = (inp?.value || '').trim();
+      if (!link) return;
+      editingProductPhotos.push(link);
+      inp.value = '';
+      renderEditProductPhotosGrid();
+      showToast('Smart Media Link Added ✓');
+    }
+
+    async function addMorePhotosToEditingProduct(input) {
       const files = Array.from(input.files || []);
-      files.forEach(file => {
+      for (const file of files) {
         if (file.type.startsWith('video/')) {
           editingProductPhotos.push(URL.createObjectURL(file));
-          renderEditProductPhotosGrid();
         } else {
-          const reader = new FileReader();
-          reader.onload = e => {
-            editingProductPhotos.push(e.target.result);
-            renderEditProductPhotosGrid();
-          };
-          reader.readAsDataURL(file);
+          const compressed = await compressImageDataUrl(file);
+          editingProductPhotos.push(compressed);
         }
-      });
+        renderEditProductPhotosGrid();
+      }
     }
 
     function removeEditingProductPhoto(idx) {
       if (editingProductPhotos.length <= 1) {
-        showToast('कम से कम 1 फोटो ज़रूरी है');
+        showToast('कम से कम 1 फोटो या लिंक ज़रूरी है');
         return;
       }
       editingProductPhotos.splice(idx, 1);
@@ -3027,7 +3270,8 @@
       prod.description = document.getElementById('edit-prod-desc').value.trim();
       prod.images = [...editingProductPhotos];
       prod.image = editingProductPhotos[0];
-      prod.mediaType = (prod.image.startsWith('blob:') || prod.image.startsWith('data:video')) ? 'video' : 'image';
+      const sm = resolveSmartMedia(prod.image);
+      prod.mediaType = sm.kind === 'youtube' ? 'youtube' : (sm.kind === 'video' || sm.kind === 'gdrive-video' ? 'video' : 'image');
       saveState();
       closeEditProductModal();
       renderAdminCatalogPanel();
@@ -3052,22 +3296,23 @@
       `).join('');
     }
 
-    function addYouTubeBanner() {
+    function addSmartBannerLink() {
       const url = document.getElementById('new-banner-yt').value.trim();
-      const caption = document.getElementById('new-banner-caption').value.trim() || 'Firdous Ladies Tailor • Video Showcase';
-      if (!getYouTubeEmbedUrl(url)) {
-        showToast('सही YouTube लिंक डालें');
+      const caption = document.getElementById('new-banner-caption').value.trim() || 'Firdous Ladies Tailor • Showcase';
+      if (!url) {
+        showToast('YouTube, Google Drive या फोटो लिंक डालें');
         return;
       }
-      appState.banners.unshift({ id: 'ban-' + Date.now(), type: 'youtube', url, caption });
+      const sm = resolveSmartMedia(url);
+      appState.banners.unshift({ id: 'ban-' + Date.now(), type: sm.kind, url, caption });
       document.getElementById('new-banner-yt').value = '';
       saveState();
       renderAdminMediaPanel();
       renderHeroBanners();
-      showToast('YouTube Banner Added ✓');
+      showToast('16:9 Banner Live ✓');
     }
 
-    function handleUploadBannerMedia(input) {
+    async function handleUploadBannerMedia(input) {
       const file = input.files && input.files[0];
       if (!file) return;
       const caption = document.getElementById('new-banner-caption').value.trim() || 'New Boutique Offer';
@@ -3078,15 +3323,12 @@
         renderHeroBanners();
         showToast('16:9 Video Banner Live ✓');
       } else {
-        const reader = new FileReader();
-        reader.onload = e => {
-          appState.banners.unshift({ id: 'ban-' + Date.now(), type: 'image', url: e.target.result, caption });
-          saveState();
-          renderAdminMediaPanel();
-          renderHeroBanners();
-          showToast('16:9 Photo Banner Live ✓');
-        };
-        reader.readAsDataURL(file);
+        const compressed = await compressImageDataUrl(file, 1000, 0.8);
+        appState.banners.unshift({ id: 'ban-' + Date.now(), type: 'image', url: compressed, caption });
+        saveState();
+        renderAdminMediaPanel();
+        renderHeroBanners();
+        showToast('16:9 Photo Banner Live ✓');
       }
     }
 
@@ -3098,32 +3340,30 @@
       renderHeroBanners();
     }
 
-    function handleSelectReelFile(input) {
+    async function handleSelectReelFile(input) {
       const file = input.files && input.files[0];
       if (!file) return;
       if (file.type.startsWith('video/')) {
         pendingReelMedia = { type: 'video', url: URL.createObjectURL(file) };
         showToast('9:16 Video Ready — Post Reel दबाएं');
       } else {
-        const reader = new FileReader();
-        reader.onload = e => {
-          pendingReelMedia = { type: 'image', url: e.target.result };
-          showToast('Photo Ready — Post Reel दबाएं');
-        };
-        reader.readAsDataURL(file);
+        const compressed = await compressImageDataUrl(file, 800, 0.78);
+        pendingReelMedia = { type: 'image', url: compressed };
+        showToast('Photo Ready — Post Reel दबाएं');
       }
     }
 
     function publishNewReel() {
       const title = document.getElementById('new-reel-title').value.trim() || 'Firdous Boutique Reel';
       const price = Number(document.getElementById('new-reel-price').value || 999);
-      const yt = document.getElementById('new-reel-yt').value.trim();
-      if (yt && getYouTubeEmbedUrl(yt)) {
-        appState.reels.unshift({ id: 'reel-' + Date.now(), title, price, type: 'youtube', url: yt, likes: 1, views: 1, liked: false });
+      const link = document.getElementById('new-reel-yt').value.trim();
+      if (link) {
+        const sm = resolveSmartMedia(link, 'video');
+        appState.reels.unshift({ id: 'reel-' + Date.now(), title, price, type: sm.kind, url: link, likes: 1, views: 1, liked: false });
       } else if (pendingReelMedia) {
         appState.reels.unshift({ id: 'reel-' + Date.now(), title, price, type: pendingReelMedia.type, url: pendingReelMedia.url, likes: 1, views: 1, liked: false });
       } else {
-        showToast('पहले Camera/Gallery से वीडियो चुनें या YouTube लिंक डालें');
+        showToast('पहले YouTube/Google Drive लिंक डालें या Camera/Gallery चुनें');
         return;
       }
       pendingReelMedia = null;
@@ -3161,15 +3401,12 @@
           ? r.mediaList
           : [{ type: r.mediaType || 'image', url: r.mediaUrl || 'https://placehold.co/120x120/F3ECEA/5C1628?text=ST' }];
         const first = mediaArr[0];
-        const isVid = first.type === 'video' || (first.url && (first.url.startsWith('blob:') || first.url.startsWith('data:video')));
+        const sm = resolveSmartMedia(first.url, first.type);
         return `
           <div class="bg-cream border border-borderWarm rounded-xl p-2.5 flex items-center justify-between gap-2">
             <div class="flex items-center gap-2.5 min-w-0">
               <div class="w-12 h-12 rounded-lg overflow-hidden bg-white border border-borderWarm shrink-0 relative">
-                ${isVid
-                  ? `<video src="${first.url}" class="w-full h-full object-cover" muted></video>`
-                  : `<img src="${first.url}" class="w-full h-full object-cover" />`
-                }
+                <img src="${sm.thumbUrl}" class="w-full h-full object-cover" />
               </div>
               <div class="min-w-0">
                 <p class="text-[10px] font-extrabold text-maroon">${r.code || 'ST'} • ${r.category || 'Ladies Suits'}</p>
@@ -3207,26 +3444,23 @@
       renderCategories();
     }
 
-    function handleNewRateMediaSelect(input) {
+    async function handleNewRateMediaSelect(input) {
       const files = Array.from(input.files || []);
       if (!files.length) return;
       pendingNewRateMediaList = [];
-      files.forEach(file => {
+      for (const file of files) {
         if (file.type.startsWith('video/')) {
           pendingNewRateMediaList.push({ type: 'video', url: URL.createObjectURL(file) });
-          document.getElementById('new-rate-media-label').textContent = `${pendingNewRateMediaList.length} Media ✓`;
         } else {
-          const reader = new FileReader();
-          reader.onload = e => {
-            pendingNewRateMediaList.push({ type: 'image', url: e.target.result });
-            document.getElementById('new-rate-media-label').textContent = `${pendingNewRateMediaList.length} Media ✓`;
-          };
-          reader.readAsDataURL(file);
+          const compressed = await compressImageDataUrl(file);
+          pendingNewRateMediaList.push({ type: 'image', url: compressed });
         }
-      });
+        document.getElementById('new-rate-media-label').textContent = `${pendingNewRateMediaList.length} Media ✓`;
+      }
     }
 
     function addNewRateService() {
+      const smartLink = (document.getElementById('new-rate-smart-link')?.value || '').trim();
       const name = document.getElementById('new-rate-name').value.trim();
       const price = Number(document.getElementById('new-rate-price').value || 0);
       const category = document.getElementById('new-rate-cat').value || 'Ladies Suits';
@@ -3237,9 +3471,17 @@
         showToast('डिज़ाइन का नाम और ₹ रेट लिखें');
         return;
       }
-      const mediaList = pendingNewRateMediaList.length
-        ? [...pendingNewRateMediaList]
-        : [{ type: 'image', url: 'https://images.unsplash.com/photo-1583391733956-6c78276477e2?auto=format&fit=crop&w=600&q=80' }];
+
+      let mediaList = [];
+      if (smartLink) {
+        const sm = resolveSmartMedia(smartLink);
+        mediaList = [{ type: sm.kind, url: smartLink }];
+      } else if (pendingNewRateMediaList.length) {
+        mediaList = [...pendingNewRateMediaList];
+      } else {
+        mediaList = [{ type: 'image', url: 'https://images.unsplash.com/photo-1583391733956-6c78276477e2?auto=format&fit=crop&w=600&q=80' }];
+      }
+
       const code = 'ST-' + (301 + appState.rates.length);
       appState.rates.unshift({
         id: 'rate-' + Date.now(),
@@ -3256,14 +3498,13 @@
         mediaList
       });
 
-      // Automatically push any stitching video into the 9:16 Reels section so it plays there too
       mediaList.forEach(m => {
-        if (m.type === 'video') {
+        if (m.type === 'video' || m.type === 'youtube' || m.type === 'gdrive-video') {
           appState.reels.unshift({
             id: 'reel-' + Date.now() + Math.random().toString(36).slice(2, 5),
             title: `${name} (${code} • Silai)`,
             price,
-            type: 'video',
+            type: m.type,
             url: m.url,
             likes: 1,
             views: 1,
@@ -3273,6 +3514,7 @@
       });
 
       pendingNewRateMediaList = [];
+      document.getElementById('new-rate-smart-link').value = '';
       document.getElementById('new-rate-name').value = '';
       document.getElementById('new-rate-price').value = '';
       document.getElementById('new-rate-days').value = '';
@@ -3317,48 +3559,45 @@
 
     function renderEditRateMediaGrid() {
       document.getElementById('edit-rate-media-count').textContent = editingRateMediaList.length;
-      document.getElementById('edit-rate-media-grid').innerHTML = editingRateMediaList.map((m, idx) => `
-        <div class="relative aspect-square rounded-xl overflow-hidden border border-borderWarm bg-black">
-          ${m.type === 'video'
-            ? `<video src="${m.url}" class="w-full h-full object-cover" muted></video>`
-            : `<img src="${m.url}" class="w-full h-full object-cover" />`
-          }
-          <button onclick="removeEditingRateMedia(${idx})" class="absolute top-1 right-1 w-6 h-6 rounded-full bg-black/75 text-white text-[10px] flex items-center justify-center">✕</button>
-        </div>
-      `).join('');
+      document.getElementById('edit-rate-media-grid').innerHTML = editingRateMediaList.map((m, idx) => {
+        const sm = resolveSmartMedia(m.url, m.type);
+        return `
+          <div class="relative aspect-square rounded-xl overflow-hidden border border-borderWarm bg-black">
+            <img src="${sm.thumbUrl}" class="w-full h-full object-cover" />
+            <button onclick="removeEditingRateMedia(${idx})" class="absolute top-1 right-1 w-6 h-6 rounded-full bg-black/75 text-white text-[10px] flex items-center justify-center">✕</button>
+          </div>
+        `;
+      }).join('');
     }
 
-    function addMoreMediaToEditingRate(input) {
+    function addSmartLinkToEditingRate() {
+      const inp = document.getElementById('edit-rate-add-link');
+      const link = (inp?.value || '').trim();
+      if (!link) return;
+      const sm = resolveSmartMedia(link);
+      editingRateMediaList.push({ type: sm.kind, url: link });
+      inp.value = '';
+      renderEditRateMediaGrid();
+      showToast('Smart Link Added ✓');
+    }
+
+    async function addMoreMediaToEditingRate(input) {
       const files = Array.from(input.files || []);
-      files.forEach(file => {
+      for (const file of files) {
         if (file.type.startsWith('video/')) {
           const vidUrl = URL.createObjectURL(file);
           editingRateMediaList.push({ type: 'video', url: vidUrl });
-          appState.reels.unshift({
-            id: 'reel-' + Date.now() + Math.random().toString(36).slice(2, 5),
-            title: (document.getElementById('edit-rate-name')?.value || 'Stitching Design') + ' (Silai Video)',
-            price: Number(document.getElementById('edit-rate-price')?.value || 500),
-            type: 'video',
-            url: vidUrl,
-            likes: 1,
-            views: 1,
-            liked: false
-          });
-          renderEditRateMediaGrid();
         } else {
-          const reader = new FileReader();
-          reader.onload = e => {
-            editingRateMediaList.push({ type: 'image', url: e.target.result });
-            renderEditRateMediaGrid();
-          };
-          reader.readAsDataURL(file);
+          const compressed = await compressImageDataUrl(file);
+          editingRateMediaList.push({ type: 'image', url: compressed });
         }
-      });
+        renderEditRateMediaGrid();
+      }
     }
 
     function removeEditingRateMedia(idx) {
       if (editingRateMediaList.length <= 1) {
-        showToast('कम से कम 1 फोटो या वीडियो ज़रूरी है');
+        showToast('कम से कम 1 फोटो या लिंक ज़रूरी है');
         return;
       }
       editingRateMediaList.splice(idx, 1);
@@ -3395,80 +3634,13 @@
       renderReelsFeed();
     }
 
-    function incrementReelView(reelId) {
-      const r = appState.reels.find(item => item.id === reelId);
-      if (!r) return;
-      r.views = (r.views || 0) + 1;
-      saveState();
-    }
-
-    const _origRenderReelsFeed = renderReelsFeed;
-    renderReelsFeed = function () {
-      const container = document.getElementById('reels-feed-container');
-      if (!container) return;
-
-      // Sort reels so most-liked & most-viewed appear at the top automatically
-      const sortedReels = [...appState.reels].sort((a, b) => {
-        const scoreA = ((a.likes || 0) * 3) + (a.views || 0);
-        const scoreB = ((b.likes || 0) * 3) + (b.views || 0);
-        return scoreB - scoreA;
-      });
-
-      container.innerHTML = sortedReels.map((r, rankIdx) => {
-        const likes = r.likes || 0;
-        const views = (r.views || 0) + 1;
-        r.views = views;
-        let media = '';
-        if (r.type === 'youtube') {
-          const yt = getYouTubeEmbedUrl(r.url);
-          media = `<iframe src="${yt}" class="w-full h-full" frameborder="0" allow="autoplay; encrypted-media"></iframe>`;
-        } else if (r.type === 'video') {
-          media = `<video src="${r.url}" class="w-full h-full object-cover" controls autoplay loop muted playsinline></video>`;
-        } else {
-          media = `<img src="${r.url}" class="w-full h-full object-cover" />`;
-        }
-        return `
-          <div class="relative aspect-[9/16] w-full bg-neutral-900 overflow-hidden">
-            ${media}
-            ${rankIdx === 0 ? `<span class="absolute top-3 left-3 bg-brand text-white text-[10px] font-extrabold px-2.5 py-1 rounded-full shadow"><i class="fa-solid fa-fire mr-1"></i>#1 Top Trending</span>` : ''}
-            <div class="absolute right-3 bottom-20 flex flex-col items-center gap-3 z-20">
-              <button onclick="toggleReelLike('${r.id}')" class="w-10 h-10 rounded-full bg-black/55 backdrop-blur flex flex-col items-center justify-center text-white active:scale-90 transition-transform">
-                <i class="fa-solid fa-heart text-sm ${r.liked ? 'text-brand' : 'text-white'}"></i>
-                <span class="text-[9.5px] font-bold mt-0.5">${likes}</span>
-              </button>
-              <div class="w-10 h-10 rounded-full bg-black/55 backdrop-blur flex flex-col items-center justify-center text-white">
-                <i class="fa-solid fa-eye text-xs"></i>
-                <span class="text-[9.5px] font-bold mt-0.5">${views}</span>
-              </div>
-            </div>
-            <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 via-black/45 to-transparent p-3.5 flex items-end justify-between">
-              <div class="pr-12">
-                <p class="text-[10px] font-bold uppercase tracking-wider text-amber-300">Firdous Tailor • Ansar Collection</p>
-                <h3 class="font-bold text-sm text-white mt-0.5">${r.title}</h3>
-                <p class="font-extrabold text-base text-amber-200 mt-0.5">₹${r.price}</p>
-              </div>
-              <a href="https://wa.me/916350517782?text=${encodeURIComponent('Mujhe yeh Reel design pasand aaya: ' + r.title + ' (₹' + r.price + ')')}" target="_blank" class="bg-brand text-white font-bold text-xs px-3.5 py-2 rounded-full flex items-center gap-1.5 shadow shrink-0">
-                <i class="fa-brands fa-whatsapp"></i>
-                <span>Order</span>
-              </a>
-            </div>
-          </div>
-        `;
-      }).join('');
-      saveState();
-    };
-
     window.onload = function () {
       loadState();
       renderHeroBanners();
       renderCategories();
       renderShopGrid();
       updateBottomNavHighlights();
-      const savedFb = getFirebaseUrl();
-      if (savedFb && document.getElementById('firebase-db-url-input')) {
-        document.getElementById('firebase-db-url-input').value = savedFb;
-      }
-      pullFromFirebase(false);
+      fetchStateFromFirebase();
     };
   </script>
 </body>
