@@ -1495,22 +1495,12 @@
       if (!st.firebaseUrl) st.firebaseUrl = DEFAULT_FIREBASE_URL;
       if (!Array.isArray(st.products)) st.products = [];
       if (!Array.isArray(st.reels)) st.reels = [];
-
-      const prodIds = new Set(st.products.map(p => p.id));
-      [...DEFAULT_STATE.products].reverse().forEach(dp => {
-        if (!prodIds.has(dp.id)) st.products.unshift(JSON.parse(JSON.stringify(dp)));
-      });
-
-      const reelIds = new Set(st.reels.map(r => r.id));
-      [...DEFAULT_STATE.reels].reverse().forEach(dr => {
-        if (!reelIds.has(dr.id)) st.reels.unshift(JSON.parse(JSON.stringify(dr)));
-      });
       return st;
     }
 
     function loadState() {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('firdous_ansar_pwa_state_v8');
+        const raw = localStorage.getItem(STORAGE_KEY);
         if (raw) {
           const parsed = JSON.parse(raw);
           appState = mergeDefaultCatalogItems(Object.assign({}, DEFAULT_STATE, parsed));
@@ -1521,6 +1511,7 @@
     }
 
     function saveState(skipCloud = false) {
+      appState.lastUpdated = Date.now();
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
       } catch (e) {
@@ -1537,41 +1528,57 @@
       const statusText = document.getElementById('firebase-sync-status');
       if (pill) pill.textContent = '↻ Syncing...';
       try {
-        // Strip temporary blob: URLs before sending to cloud
         const cleanPayload = JSON.parse(JSON.stringify(appState));
-        const res = await fetch(`${baseUrl}/firdousBoutiqueV9.json`, {
+        cleanPayload.lastUpdated = Date.now();
+        // Exclude private customer khata/messages from public catalog node if needed, or sync full state
+        const res = await fetch(`${baseUrl}/firdousBoutiqueLive.json`, {
           method: 'PUT',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(cleanPayload)
         });
-        if (!res.ok) throw new Error('Cloud sync error');
+        if (!res.ok) throw new Error('HTTP ' + res.status);
         if (pill) pill.textContent = '● Live Synced';
         if (statusText) statusText.textContent = 'Live Synced ✓';
-        if (manual) showToast('सारा डेटा लाइव पब्लिश हो गया ✓');
+        if (manual) showToast('सारा डेटा सभी फ़ोन पर लाइव हो गया ✓');
       } catch (err) {
-        if (pill) pill.textContent = '● Local Saved';
-        if (statusText) statusText.textContent = 'Offline / Retry';
-        if (manual) showToast('Saved locally. Check internet or Firebase rules.');
+        if (pill) pill.textContent = '● Sync Error';
+        if (statusText) statusText.textContent = 'Error: ' + err.message;
+        if (manual) showToast('Firebase Sync Error: ' + err.message);
       }
     }
 
     async function fetchStateFromFirebase() {
       const baseUrl = (appState.firebaseUrl || DEFAULT_FIREBASE_URL).replace(/\/+$/, '');
+      const pill = document.getElementById('cloud-sync-pill');
       try {
-        const res = await fetch(`${baseUrl}/firdousBoutiqueV9.json`);
-        if (!res.ok) return;
+        const res = await fetch(`${baseUrl}/firdousBoutiqueLive.json?t=${Date.now()}`, {
+          cache: 'no-store'
+        });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
         const cloudData = await res.json();
         if (cloudData && typeof cloudData === 'object') {
-          appState = mergeDefaultCatalogItems(Object.assign({}, DEFAULT_STATE, cloudData));
-          saveState(true);
-          renderHeroBanners();
-          renderCategories();
-          renderShopGrid();
-          if (currentStoreMode === 'stitching') renderStitchingCatalog();
+          const localTime = Number(appState.lastUpdated || 0);
+          const cloudTime = Number(cloudData.lastUpdated || 0);
+          if (cloudTime >= localTime || !localStorage.getItem(STORAGE_KEY)) {
+            appState = mergeDefaultCatalogItems(Object.assign({}, DEFAULT_STATE, cloudData));
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+            renderHeroBanners();
+            renderCategories();
+            if (currentView === 'shop') {
+              if (currentStoreMode === 'stitching') renderStitchingCatalog();
+              else renderShopGrid();
+            } else if (currentView === 'reels') {
+              renderReelsFeed();
+            }
+          }
+          if (pill) pill.textContent = '● Live';
         } else {
-          pushStateToFirebase(false);
+          // First time initialization on cloud
+          await pushStateToFirebase(false);
         }
-      } catch (e) {}
+      } catch (e) {
+        if (pill) pill.textContent = '● Offline';
+      }
     }
 
     function showToast(msg) {
@@ -3641,6 +3648,11 @@
       renderShopGrid();
       updateBottomNavHighlights();
       fetchStateFromFirebase();
+      setInterval(() => {
+        if (!isAdminUnlocked && document.visibilityState === 'visible') {
+          fetchStateFromFirebase();
+        }
+      }, 8000);
     };
   </script>
 </body>
