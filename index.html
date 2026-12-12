@@ -4,6 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>Firdous Ladies Tailor & Ansar Collection • Jaipur</title>
+  <meta name="theme-color" content="#5C1628" />
+  <meta name="description" content="Firdous Ladies Tailor • Ansar Collection, Jaipur. Boutique stitching, ladies wear, abaya, offers and WhatsApp orders." />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" href="./icon.svg" type="image/svg+xml" />
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -3769,6 +3773,11 @@
         }
       }, 8000);
     };
+  </script>
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js", { scope: "./" }).catch(() => {}));
+    }
   </script>
 </body>
 </html>
