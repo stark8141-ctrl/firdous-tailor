@@ -1,4 +1,3 @@
-```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -1526,24 +1525,43 @@
       const baseUrl = (appState.firebaseUrl || DEFAULT_FIREBASE_URL).replace(/\/+$/, '');
       const pill = document.getElementById('cloud-sync-pill');
       const statusText = document.getElementById('firebase-sync-status');
-      if (pill) pill.textContent = '↻ Syncing...';
+      if (pill) {
+        pill.textContent = '↻ Saving Live...';
+        pill.className = 'text-[9.5px] font-bold bg-amber-50 text-amber-800 border border-amber-200 px-2 py-0.5 rounded-full';
+      }
       try {
+        // Strip heavy blob: URLs that only work on one phone so cloud sync never fails
         const cleanPayload = JSON.parse(JSON.stringify(appState));
         cleanPayload.lastUpdated = Date.now();
-        // Exclude private customer khata/messages from public catalog node if needed, or sync full state
+        if (Array.isArray(cleanPayload.products)) {
+          cleanPayload.products = cleanPayload.products.map(p => ({
+            ...p,
+            image: (p.image && p.image.startsWith('blob:')) ? 'https://placehold.co/400x500/F3ECEA/5C1628?text=Ansar+Collection' : p.image,
+            images: Array.isArray(p.images) ? p.images.filter(u => u && !u.startsWith('blob:')) : []
+          }));
+        }
         const res = await fetch(`${baseUrl}/firdousBoutiqueLive.json`, {
           method: 'PUT',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(cleanPayload)
         });
-        if (!res.ok) throw new Error('HTTP ' + res.status);
-        if (pill) pill.textContent = '● Live Synced';
-        if (statusText) statusText.textContent = 'Live Synced ✓';
-        if (manual) showToast('सारा डेटा सभी फ़ोन पर लाइव हो गया ✓');
+        if (!res.ok) {
+          const errBody = await res.text();
+          throw new Error(`HTTP ${res.status}: ${errBody.slice(0, 60)}`);
+        }
+        if (pill) {
+          pill.textContent = '● Live Synced ✓';
+          pill.className = 'text-[9.5px] font-bold bg-emerald-50 text-emerald-800 border border-emerald-200 px-2 py-0.5 rounded-full';
+        }
+        if (statusText) statusText.textContent = 'Live on All Phones ✓';
+        if (manual) showToast('सारा डेटा अब सभी फ़ोन पर लाइव हो गया ✓');
       } catch (err) {
-        if (pill) pill.textContent = '● Sync Error';
+        if (pill) {
+          pill.textContent = '● Sync Failed!';
+          pill.className = 'text-[9.5px] font-bold bg-rose-50 text-brand border border-brand/30 px-2 py-0.5 rounded-full';
+        }
         if (statusText) statusText.textContent = 'Error: ' + err.message;
-        if (manual) showToast('Firebase Sync Error: ' + err.message);
+        showToast('Cloud Save Error: ' + err.message);
       }
     }
 
@@ -1551,17 +1569,30 @@
       const baseUrl = (appState.firebaseUrl || DEFAULT_FIREBASE_URL).replace(/\/+$/, '');
       const pill = document.getElementById('cloud-sync-pill');
       try {
-        const res = await fetch(`${baseUrl}/firdousBoutiqueLive.json?t=${Date.now()}`, {
+        const res = await fetch(`${baseUrl}/firdousBoutiqueLive.json?nocache=${Date.now()}`, {
           cache: 'no-store'
         });
         if (!res.ok) throw new Error('HTTP ' + res.status);
         const cloudData = await res.json();
-        if (cloudData && typeof cloudData === 'object') {
-          const localTime = Number(appState.lastUpdated || 0);
-          const cloudTime = Number(cloudData.lastUpdated || 0);
-          if (cloudTime >= localTime || !localStorage.getItem(STORAGE_KEY)) {
-            appState = mergeDefaultCatalogItems(Object.assign({}, DEFAULT_STATE, cloudData));
-            localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+        if (cloudData && typeof cloudData === 'object' && (cloudData.products || cloudData.rates || cloudData.banners)) {
+          // Always prioritize Cloud Data on customer phones regardless of device clock
+          const prevHash = JSON.stringify({
+            p: appState.products,
+            r: appState.rates,
+            b: appState.banners,
+            rl: appState.reels,
+            c: appState.categories
+          });
+          appState = mergeDefaultCatalogItems(Object.assign({}, DEFAULT_STATE, cloudData));
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+          const newHash = JSON.stringify({
+            p: appState.products,
+            r: appState.rates,
+            b: appState.banners,
+            rl: appState.reels,
+            c: appState.categories
+          });
+          if (prevHash !== newHash) {
             renderHeroBanners();
             renderCategories();
             if (currentView === 'shop') {
@@ -1571,121 +1602,17 @@
               renderReelsFeed();
             }
           }
-          if (pill) pill.textContent = '● Live';
-        } else {
-          // First time initialization on cloud
+          if (pill) {
+            pill.textContent = '● Live';
+            pill.className = 'text-[9.5px] font-bold bg-emerald-50 text-emerald-800 border border-emerald-200 px-2 py-0.5 rounded-full';
+          }
+        } else if (isAdminUnlocked) {
           await pushStateToFirebase(false);
         }
       } catch (e) {
-        if (pill) pill.textContent = '● Offline';
-      }
-    }
-
-    function showToast(msg) {
-      const t = document.getElementById('toast');
-      const m = document.getElementById('toast-msg');
-      if (!t || !m) return;
-      m.textContent = msg;
-      t.classList.remove('hidden');
-      clearTimeout(window._toastTimer);
-      window._toastTimer = setTimeout(() => t.classList.add('hidden'), 2400);
-    }
-
-    function handleHeaderSecretTap() {
-      if (isAdminUnlocked) {
-        navigateTo('shop');
-        return;
-      }
-      headerTapCount++;
-      clearTimeout(headerTapTimer);
-      headerTapTimer = setTimeout(() => { headerTapCount = 0; }, 1600);
-      if (headerTapCount >= 5) {
-        headerTapCount = 0;
-        openAdminLogin();
-      }
-    }
-
-    function handleHeaderRightAction() {
-      if (isAdminUnlocked) {
-        switchAdminTab('stores');
-      } else {
-        navigateTo('pickup');
-      }
-    }
-
-    function openMenuDrawer() {
-      document.getElementById('menu-drawer').classList.remove('hidden');
-    }
-
-    function closeMenuDrawer() {
-      document.getElementById('menu-drawer').classList.add('hidden');
-    }
-
-    function hideAllViews() {
-      const views = [
-        'view-shop',
-        'view-product-detail',
-        'view-stitching-detail',
-        'view-reels',
-        'view-pickup',
-        'view-track',
-        'view-admin-login',
-        'view-admin-workspace'
-      ];
-      views.forEach(id => {
-        const el = document.getElementById(id);
-        if (el) el.classList.add('hidden');
-      });
-    }
-
-    function navigateTo(view) {
-      currentView = view;
-      hideAllViews();
-      const target = document.getElementById('view-' + view);
-      if (target) target.classList.remove('hidden');
-      updateBottomNavHighlights();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-      if (view === 'reels') renderReelsFeed();
-    }
-
-    function updateBottomNavHighlights() {
-      if (isAdminUnlocked) {
-        document.getElementById('customer-bottom-nav').classList.add('hidden');
-        document.getElementById('admin-bottom-nav').classList.remove('hidden');
-        document.getElementById('drawer-admin-section').classList.remove('hidden');
-        document.getElementById('header-sub-badge').textContent = 'OWNER MODE • ANSAR COLLECTION';
-        document.getElementById('header-right-icon').className = 'fa-solid fa-plus text-xs text-white';
-
-        const adminBtns = ['anav-store', 'anav-khata', 'anav-catalog', 'anav-media', 'anav-rates'];
-        adminBtns.forEach(id => {
-          const b = document.getElementById(id);
-          if (b) b.className = 'flex flex-col items-center justify-center gap-0.5 text-muted';
-        });
-        if (currentView === 'shop') {
-          document.getElementById('anav-store').className = 'flex flex-col items-center justify-center gap-0.5 text-brand font-bold';
-        }
-      } else {
-        document.getElementById('customer-bottom-nav').classList.remove('hidden');
-        document.getElementById('admin-bottom-nav').classList.add('hidden');
-        document.getElementById('drawer-admin-section').classList.add('hidden');
-        document.getElementById('header-sub-badge').textContent = 'ANSAR COLLECTION • JAIPUR';
-        document.getElementById('header-right-icon').className = 'fa-solid fa-motorcycle text-xs text-white';
-
-        const custBtns = ['cnav-shop', 'cnav-stitching', 'cnav-reels', 'cnav-pickup', 'cnav-track'];
-        custBtns.forEach(id => {
-          const b = document.getElementById(id);
-          if (b) b.className = 'flex flex-col items-center justify-center gap-0.5 text-muted';
-        });
-        if (currentView === 'shop' && currentStoreMode === 'readymade') {
-          document.getElementById('cnav-shop').className = 'flex flex-col items-center justify-center gap-0.5 text-brand font-bold';
-        } else if (currentView === 'shop' && currentStoreMode === 'stitching') {
-          document.getElementById('cnav-stitching').className = 'flex flex-col items-center justify-center gap-0.5 text-brand font-bold';
-        } else if (currentView === 'reels') {
-          document.getElementById('cnav-reels').className = 'flex flex-col items-center justify-center gap-0.5 text-brand font-bold';
-        } else if (currentView === 'pickup') {
-          document.getElementById('cnav-pickup').className = 'flex flex-col items-center justify-center gap-0.5 text-brand font-bold';
-        } else if (currentView === 'track') {
-          document.getElementById('cnav-track').className = 'flex flex-col items-center justify-center gap-0.5 text-brand font-bold';
+        if (pill) {
+          pill.textContent = '● Offline';
+          pill.className = 'text-[9.5px] font-bold bg-amber-50 text-amber-800 border border-amber-200 px-2 py-0.5 rounded-full';
         }
       }
     }
