@@ -1,0 +1,20 @@
+{
+  "name": "Firdous Ladies Tailor • Ansar Collection",
+  "short_name": "Firdous Tailor",
+  "description": "Firdous Ladies Tailor and Ansar Collection, Jaipur",
+  "lang": "hi",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FAF7F5",
+  "theme_color": "#5C1628",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
