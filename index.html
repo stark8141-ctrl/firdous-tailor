@@ -1495,29 +1495,95 @@
       if (!Array.isArray(st.products)) st.products = [];
       if (!Array.isArray(st.reels)) st.reels = [];
       return st;
+    function handleHeaderSecretTap() {
+      if (isAdminUnlocked) {
+        navigateTo('shop');
+        return;
+      }
+      headerTapCount++;
+      clearTimeout(headerTapTimer);
+      headerTapTimer = setTimeout(() => { headerTapCount = 0; }, 3500);
+      if (headerTapCount >= 5) {
+        headerTapCount = 0;
+        openAdminLogin();
+      }
     }
+    let bannerTouchStartX = 0;
 
-    function loadState() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          appState = mergeDefaultCatalogItems(Object.assign({}, DEFAULT_STATE, parsed));
+    function initBannerSwipe(stage) {
+      if (!stage || stage.dataset.swipeBound) return;
+      stage.dataset.swipeBound = '1';
+      stage.addEventListener('touchstart', e => {
+        bannerTouchStartX = e.changedTouches[0].clientX;
+      }, { passive: true });
+      stage.addEventListener('touchend', e => {
+        const diff = e.changedTouches[0].clientX - bannerTouchStartX;
+        if (Math.abs(diff) > 40) {
+          if (diff < 0) {
+            bannerSlideIdx = (bannerSlideIdx + 1) % appState.banners.length;
+          } else {
+            bannerSlideIdx = (bannerSlideIdx - 1 + appState.banners.length) % appState.banners.length;
+          }
+          renderHeroBanners();
         }
-      } catch (e) {
-        console.warn('State fallback', e);
-      }
+      }, { passive: true });
     }
 
-    function saveState(skipCloud = false) {
-      appState.lastUpdated = Date.now();
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
-      } catch (e) {
-        showToast('Storage full: please use YouTube/Google Drive links for large videos.');
+    function nextBannerSlide() {
+      bannerSlideIdx = (bannerSlideIdx + 1) % appState.banners.length;
+      renderHeroBanners();
+    }
+
+    function prevBannerSlide() {
+      bannerSlideIdx = (bannerSlideIdx - 1 + appState.banners.length) % appState.banners.length;
+      renderHeroBanners();
+    }
+
+    function renderHeroBanners() {
+      const stage = document.getElementById('hero-banner-stage');
+      const dots = document.getElementById('hero-banner-dots');
+      if (!stage || !appState.banners.length) return;
+      if (bannerSlideIdx >= appState.banners.length) bannerSlideIdx = 0;
+      initBannerSwipe(stage);
+
+      const b = appState.banners[bannerSlideIdx];
+      const smart = resolveSmartMedia(b.url, b.type || 'image');
+      let mediaHtml = '';
+      const isVideoBanner = smart.kind === 'youtube' || smart.kind === 'gdrive-video' || smart.kind === 'video';
+
+      if (smart.kind === 'youtube') {
+        const yt = getYouTubeEmbedUrl(b.url).replace('loop=1&', '');
+        mediaHtml = `<iframe src="${yt}" class="w-full h-full" frameborder="0" allow="autoplay; encrypted-media"></iframe>`;
+      } else if (smart.kind === 'gdrive-video') {
+        mediaHtml = `<iframe src="${smart.embedUrl}" class="w-full h-full" frameborder="0" allow="autoplay"></iframe>`;
+      } else if (smart.kind === 'video') {
+        mediaHtml = `<video id="hero-active-video" src="${smart.url}" class="w-full h-full object-cover" autoplay ${bannerMuted ? 'muted' : ''} playsinline onended="nextBannerSlide()"></video>`;
+      } else {
+        mediaHtml = `<img src="${smart.url}" alt="Offer Banner" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/800x450/5C1628/FFFFFF?text=Firdous+Ladies+Tailor'" />`;
       }
-      if (!skipCloud) {
-        pushStateToFirebase(false);
+
+      stage.innerHTML = `
+        ${mediaHtml}
+        <button onclick="prevBannerSlide()" aria-label="Previous" class="absolute left-2 top-1/2 -translate-y-1/2 z-20 w-7 h-7 rounded-full bg-black/45 text-white flex items-center justify-center text-xs">
+          <i class="fa-solid fa-chevron-left"></i>
+        </button>
+        <button onclick="nextBannerSlide()" aria-label="Next" class="absolute right-2 top-1/2 -translate-y-1/2 z-20 w-7 h-7 rounded-full bg-black/45 text-white flex items-center justify-center text-xs">
+          <i class="fa-solid fa-chevron-right"></i>
+        </button>
+        <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/40 to-transparent px-3 py-2 flex items-center justify-between pointer-events-none">
+          <p class="text-white text-[11px] font-bold truncate pr-2">${b.caption || 'Firdous Ladies Tailor • Jaipur'}</p>
+        </div>
+      `;
+
+      dots.innerHTML = appState.banners.map((_, i) => `
+        <button onclick="setBannerSlide(${i})" class="h-1.5 rounded-full transition-all ${i === bannerSlideIdx ? 'w-4 bg-white' : 'w-1.5 bg-white/50'}"></button>
+      `).join('');
+
+      clearInterval(bannerTimer);
+      if (!isVideoBanner) {
+        bannerTimer = setInterval(() => {
+          nextBannerSlide();
+        }, 5000);
       }
     }
 
@@ -3583,5 +3649,3 @@
     };
   </script>
 </body>
-</html>
-```
