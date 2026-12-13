@@ -13,6 +13,12 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+    const SUPABASE_URL = 'https://cicjrtjvwhgrsstxgsak.supabase.co';
+    const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_IAkWyy8_pkSJ52Su_D25pw_qmQatHfn';
+    const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+  </script>
   <script>
     tailwind.config = {
       theme: {
@@ -410,15 +416,13 @@
 
         <div id="pin-login-box" class="space-y-3 pt-1">
           <div class="text-center">
-            <div class="w-11 h-11 rounded-full bg-maroon text-white mx-auto flex items-center justify-center mb-2">
-              <i class="fa-solid fa-lock"></i>
-            </div>
+            <div class="w-11 h-11 rounded-full bg-maroon text-white mx-auto flex items-center justify-center mb-2"><i class="fa-solid fa-shield-halved"></i></div>
             <h2 class="font-serif font-bold text-base text-ink">Firdous Ladies Tailor Admin</h2>
-            <p class="text-[11px] text-muted">अपना Owner PIN डालें</p>
+            <p class="text-[11px] text-muted">सुरक्षित Owner Login — ईमेल पर Login Link आएगा</p>
           </div>
-          <input id="admin-pin-input" type="password" inputmode="numeric" maxlength="6" placeholder="••••" class="w-full bg-cream border border-borderWarm rounded-xl px-3 py-2.5 text-center text-lg font-extrabold tracking-[0.4em]" />
-          <button onclick="verifyAdminPin()" class="w-full bg-brand hover:bg-brandDark text-white font-bold text-xs py-3 rounded-xl shadow">Unlock Owner Mode</button>
-          <button onclick="toggleSecurityResetBox(true)" class="w-full text-[11px] font-bold text-maroon underline pt-1">PIN भूल गए? 2 सिक्योरिटी सवालों से बदलें</button>
+          <input id="admin-email-input" type="email" autocomplete="email" value="stark8141@gmail.com" placeholder="Owner email" class="w-full bg-cream border border-borderWarm rounded-xl px-3 py-3 text-sm" />
+          <button onclick="sendAdminMagicLink()" class="w-full bg-brand hover:bg-brandDark text-white font-bold text-xs py-3 rounded-xl shadow">ईमेल पर Login Link भेजें</button>
+          <p id="admin-auth-message" class="text-[11px] text-muted text-center">केवल मालिक का अधिकृत ईमेल ही Admin खोल सकता है।</p>
         </div>
 
         <div id="security-reset-box" class="hidden space-y-2.5 pt-1">
@@ -965,7 +969,7 @@
           </div>
           <p class="text-[11px] text-emerald-900/80">आपका सारा कैटलॉग, बैनर, रील्स और सिलाई रेट इस क्लाउड डेटाबेस से हर कस्टमर के फ़ोन पर लाइव सिंक होता है।</p>
           <input id="set-firebase-url" type="url" class="w-full bg-white border border-emerald-200 rounded-xl px-3 py-2 text-xs font-mono" />
-          <button onclick="pushStateToFirebase(true)" class="w-full bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs py-2.5 rounded-xl shadow">
+          <button onclick="pushStateToSupabase(true)" class="w-full bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs py-2.5 rounded-xl shadow">
             Connect & Push Live ↑ (अभी लाइव अपडेट करें)
           </button>
         </div>
@@ -1522,7 +1526,7 @@
         showToast('Not enough storage for large file; use YouTube/Drive link.');
       }
       if (!skipCloud) {
-        pushStateToFirebase(false);
+        if (isAdminUnlocked) pushStateToSupabase(false);
       }
     }
 
@@ -1713,101 +1717,90 @@
       }
     }
 
-    async function pushStateToFirebase(manual = false) {
-      const baseUrl = (appState.firebaseUrl || DEFAULT_FIREBASE_URL).replace(/\/+$/, '');
+    async function uploadInlineMedia(value, path = 'media') {
+      if (typeof value === 'string' && /^data:(image|video)\//i.test(value)) {
+        const blob = await (await fetch(value)).blob();
+        const ext = (blob.type.split('/')[1] || 'bin').replace('jpeg','jpg').split(';')[0];
+        const filePath = path.replace(/[^a-z0-9/_-]/gi,'_') + '-' + Date.now() + '-' + Math.random().toString(36).slice(2,8) + '.' + ext;
+        const { error } = await supabaseClient.storage.from('store-media').upload(filePath, blob, { contentType: blob.type, upsert: false });
+        if (error) throw error;
+        return supabaseClient.storage.from('store-media').getPublicUrl(filePath).data.publicUrl;
+      }
+      if (Array.isArray(value)) return Promise.all(value.map((v,i)=>uploadInlineMedia(v, path+'-'+i)));
+      if (value && typeof value === 'object') {
+        const out = {};
+        for (const [k,v] of Object.entries(value)) out[k] = await uploadInlineMedia(v, path+'-'+k);
+        return out;
+      }
+      return value;
+    }
+
+    async function pushStateToSupabase(manual = false) {
       const pill = document.getElementById('cloud-sync-pill');
       const statusText = document.getElementById('firebase-sync-status');
-      if (pill) {
-        pill.textContent = '↻ Saving Live...';
-        pill.className = 'text-[9.5px] font-bold bg-amber-50 text-amber-800 border border-amber-200 px-2 py-0.5 rounded-full';
-      }
+      if (!supabaseClient || !isAdminUnlocked) { if (manual) showToast('पहले Owner ईमेल से लॉगिन करें।'); return; }
+      if (pill) { pill.textContent = '↻ Saving Cloud...'; pill.className = 'text-[9.5px] font-bold bg-amber-50 text-amber-800 border border-amber-200 px-2 py-0.5 rounded-full'; }
       try {
-        // Strip heavy blob: URLs that only work on one phone so cloud sync never fails
         const cleanPayload = JSON.parse(JSON.stringify(appState));
-        cleanPayload.lastUpdated = Date.now();
-        if (Array.isArray(cleanPayload.products)) {
-          cleanPayload.products = cleanPayload.products.map(p => ({
-            ...p,
-            image: (p.image && p.image.startsWith('blob:')) ? 'https://placehold.co/400x500/F3ECEA/5C1628?text=Ansar+Collection' : p.image,
-            images: Array.isArray(p.images) ? p.images.filter(u => u && !u.startsWith('blob:')) : []
-          }));
-        }
-        const res = await fetch(`${baseUrl}/firdousBoutiqueLive.json`, {
-          method: 'PUT',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(cleanPayload)
-        });
-        if (!res.ok) {
-          const errBody = await res.text();
-          throw new Error(`HTTP ${res.status}: ${errBody.slice(0, 60)}`);
-        }
-        if (pill) {
-          pill.textContent = '● Live Synced ✓';
-          pill.className = 'text-[9.5px] font-bold bg-emerald-50 text-emerald-800 border border-emerald-200 px-2 py-0.5 rounded-full';
-        }
-        if (statusText) statusText.textContent = 'Live on All Phones ✓';
-        if (manual) showToast('सारा डेटा अब सभी फ़ोन पर लाइव हो गया ✓');
+        delete cleanPayload.ownerPin;
+        if (cleanPayload.security) { delete cleanPayload.security.a1; delete cleanPayload.security.a2; }
+        const payload = await uploadInlineMedia(cleanPayload, 'catalog');
+        payload.lastUpdated = Date.now();
+        const { error } = await supabaseClient.from('site_state').upsert({ id: 'main', payload, updated_at: new Date().toISOString() }, { onConflict: 'id' });
+        if (error) throw error;
+        if (pill) { pill.textContent = '● Cloud Synced ✓'; pill.className = 'text-[9.5px] font-bold bg-emerald-50 text-emerald-800 border border-emerald-200 px-2 py-0.5 rounded-full'; }
+        if (statusText) statusText.textContent = 'Supabase Cloud Connected ✓';
+        if (manual) showToast('डेटा और मीडिया Cloud पर सेव हो गए ✓');
       } catch (err) {
-        if (pill) {
-          pill.textContent = '● Sync Failed!';
-          pill.className = 'text-[9.5px] font-bold bg-rose-50 text-brand border border-brand/30 px-2 py-0.5 rounded-full';
-        }
-        if (statusText) statusText.textContent = 'Error: ' + err.message;
-        showToast('Cloud Save Error: ' + err.message);
+        if (pill) { pill.textContent = '● Sync Failed'; pill.className = 'text-[9.5px] font-bold bg-rose-50 text-brand border border-brand/30 px-2 py-0.5 rounded-full'; }
+        if (statusText) statusText.textContent = 'Error: ' + (err.message || err);
+        showToast('Cloud Save Error: ' + (err.message || err));
       }
     }
 
-    async function fetchStateFromFirebase() {
-      const baseUrl = (appState.firebaseUrl || DEFAULT_FIREBASE_URL).replace(/\/+$/, '');
+    async function fetchStateFromSupabase() {
       const pill = document.getElementById('cloud-sync-pill');
       try {
-        const res = await fetch(`${baseUrl}/firdousBoutiqueLive.json?nocache=${Date.now()}`, {
-          cache: 'no-store'
-        });
-        if (!res.ok) throw new Error('HTTP ' + res.status);
-        const cloudData = await res.json();
-        if (cloudData && typeof cloudData === 'object' && (cloudData.products || cloudData.rates || cloudData.banners)) {
-          // Always prioritize Cloud Data on customer phones regardless of device clock
-          const prevHash = JSON.stringify({
-            p: appState.products,
-            r: appState.rates,
-            b: appState.banners,
-            rl: appState.reels,
-            c: appState.categories
-          });
-          appState = mergeDefaultCatalogItems(Object.assign({}, DEFAULT_STATE, cloudData));
+        const { data, error } = await supabaseClient.from('site_state').select('payload').eq('id','main').maybeSingle();
+        if (error) throw error;
+        if (data && data.payload && typeof data.payload === 'object') {
+          const prevHash = JSON.stringify({p:appState.products,r:appState.rates,b:appState.banners,rl:appState.reels,c:appState.categories});
+          appState = mergeDefaultCatalogItems(Object.assign({}, DEFAULT_STATE, data.payload));
           localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
-          const newHash = JSON.stringify({
-            p: appState.products,
-            r: appState.rates,
-            b: appState.banners,
-            rl: appState.reels,
-            c: appState.categories
-          });
-          if (prevHash !== newHash) {
-            renderHeroBanners();
-            renderCategories();
-            if (currentView === 'shop') {
-              if (currentStoreMode === 'stitching') renderStitchingCatalog();
-              else renderShopGrid();
-            } else if (currentView === 'reels') {
-              renderReelsFeed();
-            }
+          const nextHash = JSON.stringify({p:appState.products,r:appState.rates,b:appState.banners,rl:appState.reels,c:appState.categories});
+          if (prevHash !== nextHash) {
+            renderHeroBanners(); renderCategories();
+            if (currentView === 'shop') { if (currentStoreMode === 'stitching') renderStitchingCatalog(); else renderShopGrid(); }
+            else if (currentView === 'reels') renderReelsFeed();
           }
-          if (pill) {
-            pill.textContent = '● Live';
-            pill.className = 'text-[9.5px] font-bold bg-emerald-50 text-emerald-800 border border-emerald-200 px-2 py-0.5 rounded-full';
-          }
+          if (pill) { pill.textContent = '● Live'; pill.className = 'text-[9.5px] font-bold bg-emerald-50 text-emerald-800 border border-emerald-200 px-2 py-0.5 rounded-full'; }
+          const status = document.getElementById('firebase-sync-status');
+          if (status) status.textContent = 'Supabase Cloud Connected ✓';
         } else if (isAdminUnlocked) {
-          await pushStateToFirebase(false);
+          await pushStateToSupabase(false);
+        } else if (pill) {
+          pill.textContent = '● Cloud Ready'; pill.className = 'text-[9.5px] font-bold bg-sky-50 text-sky-800 border border-sky-200 px-2 py-0.5 rounded-full';
         }
       } catch (e) {
-        if (pill) {
-          pill.textContent = '● Offline';
-          pill.className = 'text-[9.5px] font-bold bg-amber-50 text-amber-800 border border-amber-200 px-2 py-0.5 rounded-full';
-        }
+        if (pill) { pill.textContent = '● Offline'; pill.className = 'text-[9.5px] font-bold bg-amber-50 text-amber-800 border border-amber-200 px-2 py-0.5 rounded-full'; }
+        console.warn('Supabase read failed:', e);
       }
     }
+
+    async function sendAdminMagicLink() {
+      const email = (document.getElementById('admin-email-input')?.value || '').trim().toLowerCase();
+      const msg = document.getElementById('admin-auth-message');
+      if (email !== 'stark8141@gmail.com') { if (msg) msg.textContent = 'यह Owner ईमेल अधिकृत नहीं है।'; return; }
+      if (!supabaseClient) { if (msg) msg.textContent = 'Cloud अभी लोड नहीं हुआ। पेज Refresh करें।'; return; }
+      if (msg) msg.textContent = 'Login link भेजा जा रहा है...';
+      const { error } = await supabaseClient.auth.signInWithOtp({ email, options: { emailRedirectTo: window.location.href } });
+      if (error) { if (msg) msg.textContent = 'ईमेल भेजने में समस्या: ' + error.message; showToast(error.message); }
+      else if (msg) msg.textContent = 'ईमेल भेज दिया गया। Inbox में Login Link खोलें, फिर यह पेज Admin Mode में खुलेगा।';
+    }
+
+    function verifyAdminPin() { sendAdminMagicLink(); }
+    function toggleSecurityResetBox() { showToast('अब PIN की जगह सुरक्षित ईमेल Login इस्तेमाल होता है।'); }
+    function resetPinWithSecurityQuestions() { showToast('Security Questions बंद हैं। ईमेल Login इस्तेमाल करें।'); }
 
     function setStoreMode(mode) {
       currentStoreMode = mode;
@@ -2448,7 +2441,8 @@
 
     // ==================== ADMIN LOGIN & 2 SECURITY QUESTIONS ====================
     function openAdminLogin() {
-      document.getElementById('admin-pin-input').value = '';
+      const emailInput = document.getElementById('admin-email-input');
+      if (emailInput) emailInput.value = 'stark8141@gmail.com';
       toggleSecurityResetBox(false);
       navigateTo('admin-login');
     }
@@ -2498,8 +2492,9 @@
       navigateTo('shop');
     }
 
-    function exitAdminMode() {
+    async function exitAdminMode() {
       isAdminUnlocked = false;
+      if (supabaseClient) await supabaseClient.auth.signOut();
       showToast('Customer View Active');
       navigateTo('shop');
     }
@@ -3766,10 +3761,10 @@
       renderCategories();
       renderShopGrid();
       updateBottomNavHighlights();
-      fetchStateFromFirebase();
+      fetchStateFromSupabase();
       setInterval(() => {
         if (!isAdminUnlocked && document.visibilityState === 'visible') {
-          fetchStateFromFirebase();
+          fetchStateFromSupabase();
         }
       }, 8000);
     };
