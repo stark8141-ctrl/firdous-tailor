@@ -3761,12 +3761,27 @@
       renderCategories();
       renderShopGrid();
       updateBottomNavHighlights();
-      fetchStateFromSupabase();
-      setInterval(() => {
-        if (!isAdminUnlocked && document.visibilityState === 'visible') {
-          fetchStateFromSupabase();
+
+      supabaseClient.auth.getSession().then(({ data }) => {
+        const email = data?.session?.user?.email?.toLowerCase();
+        isAdminUnlocked = email === 'stark8141@gmail.com';
+        fetchStateFromSupabase();
+        if (isAdminUnlocked) { showToast('Owner Login सक्रिय ✓'); }
+      }).catch(() => fetchStateFromSupabase());
+
+      supabaseClient.auth.onAuthStateChange((event, session) => {
+        const email = session?.user?.email?.toLowerCase();
+        isAdminUnlocked = email === 'stark8141@gmail.com';
+        if (isAdminUnlocked) {
+          setTimeout(() => { fetchStateFromSupabase(); showToast('Owner Login सफल ✓'); }, 0);
+        } else if (event === 'SIGNED_OUT') {
+          showToast('Admin logout हो गया।');
         }
-      }, 8000);
+      });
+
+      setInterval(() => {
+        if (!isAdminUnlocked && document.visibilityState === 'visible') fetchStateFromSupabase();
+      }, 15000);
     };
   </script>
   <script>
