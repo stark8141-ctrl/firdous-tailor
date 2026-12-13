@@ -958,19 +958,18 @@
 
       <!-- TAB E: SECURITY QUESTIONS, PIN & FIREBASE LIVE CLOUD SYNC -->
       <div id="admin-tab-security" class="hidden p-3 space-y-3">
-        <!-- Firebase Live Cloud Sync Control -->
+        <!-- Supabase Live Cloud Sync Control -->
         <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-3.5 space-y-2">
           <div class="flex items-center justify-between">
             <h3 class="font-bold text-xs text-emerald-950 flex items-center gap-1.5">
               <i class="fa-solid fa-cloud-arrow-up text-emerald-700"></i>
-              <span>Firebase Live Cloud Sync (सभी फ़ोन पर लाइव)</span>
+              <span>Supabase Live Cloud Sync</span>
             </h3>
-            <span id="firebase-sync-status" class="text-[10.5px] font-extrabold text-emerald-700">Connected ✓</span>
+            <span id="firebase-sync-status" class="text-[10.5px] font-extrabold text-emerald-700">Cloud ready</span>
           </div>
-          <p class="text-[11px] text-emerald-900/80">आपका सारा कैटलॉग, बैनर, रील्स और सिलाई रेट इस क्लाउड डेटाबेस से हर कस्टमर के फ़ोन पर लाइव सिंक होता है।</p>
-          <input id="set-firebase-url" type="url" class="w-full bg-white border border-emerald-200 rounded-xl px-3 py-2 text-xs font-mono" />
+          <p class="text-[11px] text-emerald-900/80">कैटलॉग, बैनर, रील्स, सिलाई रेट और फोटो/वीडियो सभी फ़ोन पर सिंक होंगे। बदलाव सेव करने के लिए Owner Login जरूरी है।</p>
           <button onclick="pushStateToSupabase(true)" class="w-full bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs py-2.5 rounded-xl shadow">
-            Connect & Push Live ↑ (अभी लाइव अपडेट करें)
+            Save & Sync All Changes ↑
           </button>
         </div>
 
@@ -1060,12 +1059,12 @@
 
     const DEFAULT_STATE = {
       firebaseUrl: DEFAULT_FIREBASE_URL,
-      ownerPin: '7860',
+      ownerPin: '',
       security: {
         q1: 'Aapki dukaan kis road par hai?',
-        a1: '60 feet road',
+        a1: '',
         q2: 'Aapke shehar ka naam kya hai?',
-        a2: 'jaipur'
+        a2: ''
       },
       partnerStores: [
         {
