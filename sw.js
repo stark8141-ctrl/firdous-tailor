@@ -1,4 +1,4 @@
-const CACHE_NAME = "firdous-tailor-v1";
+const CACHE_NAME = "firdous-tailor-v2";
 const APP_SHELL = ["./", "./index.html", "./manifest.webmanifest", "./icon.svg"];
 
 self.addEventListener("install", event => {
@@ -22,7 +22,7 @@ self.addEventListener("fetch", event => {
     }).catch(() => caches.match("./index.html")));
     return;
   }
-  if (url.origin === self.location.origin || ["fonts.googleapis.com","fonts.gstatic.com","cdnjs.cloudflare.com","cdn.tailwindcss.com"].includes(url.hostname)) {
+  if (url.origin === self.location.origin || ["fonts.googleapis.com","fonts.gstatic.com","cdnjs.cloudflare.com","cdn.tailwindcss.com","cdn.jsdelivr.net"].includes(url.hostname)) {
     event.respondWith(caches.match(request).then(cached => {
       const network = fetch(request).then(response => {
         if (response && (response.ok || response.type === "opaque")) {
