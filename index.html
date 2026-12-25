@@ -32,11 +32,11 @@
         }
     </script>
     <style>
-        /* Custom scrollbar hiding for horizontal rail & tabs */
+        /* Hide scrollbars cleanly for horizontal rails & tabs */
         .no-scrollbar::-webkit-scrollbar { display: none; }
         .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
-        /* Smooth bag fly-in animation */
+        /* Realistic MANTO paper bag fly-in animation */
         @keyframes bagPop {
             0% { transform: translate(-50%, 40px) scale(0.8); opacity: 0; }
             25% { transform: translate(-50%, 0) scale(1.05); opacity: 1; }
@@ -82,33 +82,34 @@
 
     <!-- ==================== STICKY HEADER ==================== -->
     <header class="sticky top-0 z-30 bg-cream/95 backdrop-blur-md border-b border-subtle">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2">
             <!-- Brand Wordmark -->
-            <a href="#top" class="flex flex-col leading-none">
-                <span class="font-serif text-xl sm:text-2xl font-bold tracking-[0.18em] text-charcoal">MANTO</span>
-                <span class="text-[9px] uppercase tracking-[0.22em] text-muted mt-0.5">Ansar Collection · Jaipur</span>
+            <a href="#top" class="flex flex-col leading-none shrink-0">
+                <span class="font-serif text-lg sm:text-2xl font-bold tracking-[0.16em] text-charcoal">MANTO</span>
+                <span class="text-[8.5px] sm:text-[9px] uppercase tracking-[0.18em] text-muted mt-0.5">Firdous Tailor · Ansar Collection</span>
             </a>
 
             <!-- Desktop Navigation -->
-            <nav class="hidden md:flex items-center gap-7 text-xs font-medium uppercase tracking-[0.16em] text-muted">
+            <nav class="hidden md:flex items-center gap-6 text-xs font-medium uppercase tracking-[0.14em] text-muted">
                 <a href="#shop-the-look" class="hover:text-charcoal transition">Shop the Look</a>
                 <a href="#the-rail" class="hover:text-charcoal transition">The Rail</a>
                 <a href="#catalog" class="hover:text-charcoal transition">Catalogue</a>
-                <button onclick="openAdminLogin()" class="hover:text-charcoal transition flex items-center gap-1">
-                    <i class="ph ph-lock-key"></i> Admin
-                </button>
+                <span id="header-sync-pill" class="text-[10px] font-semibold px-2.5 py-1 rounded-full bg-amber-50 text-amber-800 border border-amber-200 tracking-normal normal-case">● Local Mode</span>
             </nav>
 
             <!-- Action Icons -->
-            <div class="flex items-center gap-2 sm:gap-3">
-                <button onclick="openAdminLogin()" class="p-2 rounded-full hover:bg-black/5 transition text-muted hover:text-charcoal" title="Admin Panel (PIN: 1234)">
+            <div class="flex items-center gap-1.5 sm:gap-2.5">
+                <button onclick="focusCatalogSearch()" class="p-2 rounded-full hover:bg-black/5 transition text-charcoal" title="Search Catalogue">
+                    <i class="ph ph-magnifying-glass text-xl"></i>
+                </button>
+                <button onclick="openAdminLogin()" class="p-2 rounded-full hover:bg-black/5 transition text-muted hover:text-charcoal" title="Admin Panel">
                     <i class="ph ph-lock-key text-xl"></i>
                 </button>
                 <button onclick="openWishlistOverlay()" class="relative p-2 rounded-full hover:bg-black/5 transition" title="Wishlist">
                     <i class="ph ph-heart text-xl"></i>
                     <span id="wishlist-badge" class="hidden absolute top-1 right-1 bg-accent text-white text-[9px] font-bold w-4 h-4 rounded-full flex items-center justify-center">0</span>
                 </button>
-                <button onclick="openCartDrawer()" class="relative flex items-center gap-2 bg-charcoal text-white px-3.5 py-2 rounded-full text-xs font-medium tracking-wider hover:bg-neutral-800 transition">
+                <button onclick="openCartDrawer()" class="relative flex items-center gap-1.5 bg-charcoal text-white px-3 py-2 rounded-full text-xs font-medium tracking-wider hover:bg-neutral-800 transition">
                     <i class="ph ph-shopping-bag text-base"></i>
                     <span class="hidden sm:inline">BAG</span>
                     <span id="cart-badge" class="bg-white text-charcoal text-[10px] font-bold px-1.5 py-0.5 rounded-full leading-none">0</span>
@@ -124,7 +125,10 @@
         <section id="shop-the-look" class="max-w-7xl mx-auto px-4 sm:px-6 pt-6 sm:pt-10 pb-12">
             <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-6 gap-2">
                 <div>
-                    <p class="text-[10px] uppercase tracking-[0.25em] text-muted font-medium">Autumn / Festive Edit 2026</p>
+                    <div class="flex items-center gap-2">
+                        <p class="text-[10px] uppercase tracking-[0.25em] text-muted font-medium">Autumn / Festive Edit 2026</p>
+                        <span id="mobile-sync-pill" class="md:hidden text-[9px] font-semibold px-2 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200">● Local Mode</span>
+                    </div>
                     <h1 class="font-serif text-3xl sm:text-4xl font-semibold text-charcoal mt-1">Shop the Look</h1>
                 </div>
                 <p class="text-xs text-muted max-w-xs">Select sizes for individual pieces or add the complete curated outfit directly to your MANTO bag.</p>
@@ -139,12 +143,10 @@
                          alt="Featured Editorial Look"
                          class="w-full h-full object-cover transition duration-700 group-hover:scale-105">
                     <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent"></div>
-                    <div class="absolute bottom-5 left-5 right-5 text-white flex items-end justify-between">
-                        <div>
-                            <span class="text-[10px] uppercase tracking-[0.2em] bg-white/20 backdrop-blur-sm px-2.5 py-1 rounded-full">In This Look</span>
-                            <h2 class="font-serif text-2xl mt-2">Jaipur Festive Trio</h2>
-                            <p class="text-xs text-white/80 mt-0.5">3 Pieces · Curated by Ansar Collection</p>
-                        </div>
+                    <div class="absolute bottom-5 left-5 right-5 text-white">
+                        <span class="text-[10px] uppercase tracking-[0.2em] bg-white/20 backdrop-blur-sm px-2.5 py-1 rounded-full">In This Look</span>
+                        <h2 class="font-serif text-2xl mt-2">Jaipur Festive Trio</h2>
+                        <p class="text-xs text-white/80 mt-0.5">3 Pieces · Curated by Ansar Collection</p>
                     </div>
                 </div>
 
@@ -160,7 +162,7 @@
                             <p id="look-total-price" class="font-serif text-2xl font-semibold text-charcoal mt-0.5">₹0</p>
                         </div>
                         <button onclick="addCompleteLookToCart()" class="w-full sm:w-auto bg-charcoal text-white px-7 py-3.5 rounded-full text-xs font-semibold uppercase tracking-[0.18em] hover:bg-accent transition flex items-center justify-center gap-2 shadow-md">
-                            <i class="ph ph-bag text-base"></i> Add All Pieces
+                            <i class="ph ph-bag text-base"></i> Complete the Look / Add All
                         </button>
                     </div>
                 </div>
@@ -251,11 +253,8 @@
     <!-- ==================== MANTO SHOPPING BAG FLY-IN ANIMATION ==================== -->
     <div id="bag-animation-stage" class="hidden fixed bottom-10 left-1/2 z-50 pointer-events-none">
         <div class="relative w-36 h-40 flex flex-col items-center justify-end">
-            <!-- Falling product card thumbnail -->
             <img id="bag-anim-img" src="" class="hidden absolute top-0 left-1/2 w-16 h-20 object-cover rounded-lg shadow-lg border-2 border-white z-10">
-            <!-- Realistic MANTO Paper Bag SVG -->
             <div class="relative z-20 w-32 h-32 bg-white border border-neutral-300 rounded-b-lg shadow-2xl flex flex-col items-center justify-center">
-                <!-- Handles -->
                 <div class="absolute -top-6 w-12 h-7 border-2 border-neutral-800 rounded-t-full border-b-0"></div>
                 <span class="font-serif text-lg font-bold tracking-[0.18em] text-charcoal">MANTO</span>
                 <span class="text-[8px] uppercase tracking-[0.2em] text-muted mt-0.5">Added to Bag</span>
@@ -263,7 +262,7 @@
         </div>
     </div>
 
-    <!-- ==================== FULL-PAGE PRODUCT DETAIL OVERLAY (NO BACKGROUND SCROLL) ==================== -->
+    <!-- ==================== FULL-PAGE PRODUCT DETAIL OVERLAY (PRESERVES SCROLL) ==================== -->
     <div id="product-detail-overlay" class="hidden fixed inset-0 z-40 bg-cream overflow-y-auto">
         <div class="sticky top-0 z-10 bg-cream/95 backdrop-blur-md border-b border-subtle px-4 sm:px-6 h-14 flex items-center justify-between">
             <button onclick="closeProductDetail()" class="flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-charcoal hover:text-accent transition">
@@ -277,7 +276,7 @@
         </div>
 
         <div id="pdp-content" class="max-w-5xl mx-auto px-4 sm:px-6 py-6 sm:py-10">
-            <!-- Rendered dynamically -->
+            <!-- Dynamically rendered -->
         </div>
     </div>
 
@@ -291,9 +290,7 @@
                 </div>
                 <button onclick="closeCartDrawer()" class="p-2 rounded-full hover:bg-black/5"><i class="ph ph-x text-xl"></i></button>
             </div>
-            <div id="cart-items-list" class="flex-1 overflow-y-auto p-4 sm:p-5 space-y-4">
-                <!-- Dynamically rendered -->
-            </div>
+            <div id="cart-items-list" class="flex-1 overflow-y-auto p-4 sm:p-5 space-y-4"></div>
             <div class="p-4 sm:p-5 border-t border-subtle bg-cream/60 space-y-3">
                 <div class="flex items-center justify-between text-sm">
                     <span class="text-muted">Subtotal</span>
@@ -317,22 +314,54 @@
         </div>
     </div>
 
-    <!-- ==================== ADMIN LOGIN OVERLAY ==================== -->
+    <!-- ==================== ADMIN LOGIN OVERLAY (EMAIL/PASS + LOCAL PIN FALLBACK) ==================== -->
     <div id="admin-login-overlay" class="hidden fixed inset-0 z-50 bg-cream flex items-center justify-center p-4">
-        <div class="w-full max-w-sm bg-white border border-subtle rounded-2xl p-6 sm:p-8 shadow-xl text-center">
-            <div class="w-12 h-12 rounded-full bg-charcoal text-white flex items-center justify-center mx-auto mb-4">
-                <i class="ph ph-lock-key text-2xl"></i>
+        <div class="w-full max-w-sm bg-white border border-subtle rounded-2xl p-6 sm:p-7 shadow-xl">
+            <div class="text-center mb-5">
+                <div class="w-12 h-12 rounded-full bg-charcoal text-white flex items-center justify-center mx-auto mb-3">
+                    <i class="ph ph-lock-key text-2xl"></i>
+                </div>
+                <h2 class="font-serif text-2xl text-charcoal">Admin Login</h2>
+                <p class="text-xs text-muted mt-1">Manage Products, Prices & Live Sync</p>
             </div>
-            <h2 class="font-serif text-2xl text-charcoal">Admin Login</h2>
-            <p class="text-xs text-muted mt-1">Ansar Collection · Manage Products & Live Sync</p>
-            <input type="password" id="admin-pin-input" maxlength="4" inputmode="numeric" placeholder="Enter PIN (Default: 1234)"
-                   onkeydown="if(event.key==='Enter') verifyAdminPin()"
-                   class="w-full mt-6 text-center tracking-[0.4em] text-lg font-semibold bg-cream border border-subtle rounded-xl py-3 px-4 focus:outline-none focus:border-charcoal">
-            <p id="admin-pin-error" class="hidden text-xs text-red-500 mt-2">गलत PIN! दोबारा कोशिश करें।</p>
-            <button onclick="verifyAdminPin()" class="w-full mt-5 bg-charcoal text-white py-3 rounded-full text-xs font-medium tracking-[0.16em] uppercase hover:bg-neutral-800 transition">
-                Unlock Admin Panel
+
+            <!-- Login Mode Toggle Tabs -->
+            <div class="grid grid-cols-2 gap-1 bg-cream p-1 rounded-xl mb-5 border border-subtle">
+                <button id="login-mode-pin" onclick="switchLoginMode('pin')" class="py-2 rounded-lg text-xs font-semibold bg-white text-charcoal shadow-xs transition">Quick PIN</button>
+                <button id="login-mode-email" onclick="switchLoginMode('email')" class="py-2 rounded-lg text-xs font-medium text-muted hover:text-charcoal transition">Owner Email</button>
+            </div>
+
+            <!-- Local PIN Login Form -->
+            <div id="login-form-pin" class="space-y-3">
+                <input type="password" id="admin-pin-input" maxlength="4" inputmode="numeric" placeholder="Enter PIN (Default: 1234)"
+                       onkeydown="if(event.key==='Enter') verifyAdminPin()"
+                       class="w-full text-center tracking-[0.4em] text-lg font-semibold bg-cream border border-subtle rounded-xl py-3 px-4 focus:outline-none focus:border-charcoal">
+                <p id="admin-pin-error" class="hidden text-xs text-red-500 text-center">Invalid PIN. Try again.</p>
+                <button onclick="verifyAdminPin()" class="w-full bg-charcoal text-white py-3 rounded-full text-xs font-semibold tracking-[0.16em] uppercase hover:bg-neutral-800 transition">
+                    Unlock (Local Mode)
+                </button>
+                <p class="text-[10px] text-muted text-center">Use Quick PIN for offline UI testing anytime.</p>
+            </div>
+
+            <!-- Firebase Owner Email & Password Login Form -->
+            <div id="login-form-email" class="hidden space-y-3">
+                <input type="email" id="admin-email-input" placeholder="Owner Email"
+                       class="w-full bg-cream border border-subtle rounded-xl py-2.5 px-3.5 text-sm focus:outline-none focus:border-charcoal">
+                <input type="password" id="admin-pass-input" placeholder="Password"
+                       onkeydown="if(event.key==='Enter') verifyOwnerEmailLogin()"
+                       class="w-full bg-cream border border-subtle rounded-xl py-2.5 px-3.5 text-sm focus:outline-none focus:border-charcoal">
+                <p id="admin-email-error" class="hidden text-xs text-red-500 text-center"></p>
+                <button onclick="verifyOwnerEmailLogin()" class="w-full bg-emerald-600 text-white py-3 rounded-full text-xs font-semibold tracking-[0.16em] uppercase hover:bg-emerald-700 transition">
+                    Sign In & Sync Live
+                </button>
+                <button onclick="sendOwnerPasswordReset()" class="w-full text-[11px] text-muted hover:text-charcoal underline py-1">
+                    Forgot Password? Send Reset Email
+                </button>
+            </div>
+
+            <button onclick="closeAdminLogin()" class="w-full mt-4 py-2 text-xs text-muted hover:text-charcoal text-center border-t border-subtle pt-3">
+                Cancel / Back to Store
             </button>
-            <button onclick="closeAdminLogin()" class="w-full mt-3 py-2 text-xs text-muted hover:text-charcoal">Cancel / वापस जाएं</button>
         </div>
     </div>
 
@@ -342,8 +371,8 @@
             <div>
                 <h2 class="font-serif text-lg sm:text-xl text-charcoal leading-tight">Admin Dashboard</h2>
                 <div class="flex items-center gap-1.5 mt-0.5">
-                    <span id="admin-sync-dot" class="w-2 h-2 rounded-full bg-emerald-500"></span>
-                    <span id="admin-sync-badge" class="text-[10px] font-medium text-muted">Connecting...</span>
+                    <span id="admin-sync-dot" class="w-2 h-2 rounded-full bg-amber-500"></span>
+                    <span id="admin-sync-badge" class="text-[10px] font-medium text-muted">● Local Mode</span>
                 </div>
             </div>
             <div class="flex items-center gap-2">
@@ -357,14 +386,14 @@
         <div class="bg-white border-b border-subtle px-4 sm:px-6 flex items-center gap-2 overflow-x-auto no-scrollbar">
             <button onclick="switchAdminTab('products')" id="tab-btn-products" class="py-3 px-3 text-xs font-medium border-b-2 border-charcoal text-charcoal whitespace-nowrap">Products & Quick Rate</button>
             <button onclick="switchAdminTab('add')" id="tab-btn-add" class="py-3 px-3 text-xs font-medium border-b-2 border-transparent text-muted whitespace-nowrap">Add / Edit Catalog</button>
-            <button onclick="switchAdminTab('firebase')" id="tab-btn-firebase" class="py-3 px-3 text-xs font-medium border-b-2 border-transparent text-muted whitespace-nowrap">Live Sync (Firebase)</button>
+            <button onclick="switchAdminTab('firebase')" id="tab-btn-firebase" class="py-3 px-3 text-xs font-medium border-b-2 border-transparent text-muted whitespace-nowrap">Firebase Configuration</button>
         </div>
 
         <div class="max-w-4xl mx-auto p-4 sm:p-6 pb-24">
             <!-- TAB 1: PRODUCTS LIST -->
             <div id="admin-tab-products" class="space-y-3">
                 <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-3 text-xs text-emerald-800">
-                    यहाँ से किसी भी कैटलॉग का <strong>रेट (Price)</strong> और <strong>MRP</strong> बदलकर <strong>Save</strong> दबाते ही सभी फ़ोन पर लाइव अपडेट हो जाएगा।
+                    Quickly update any item's <strong>Price</strong> and <strong>MRP</strong> below and tap <strong>Save</strong>. Changes save locally immediately and sync to <code>publicState/mantoProducts</code> when Firebase is connected and signed in.
                 </div>
                 <div id="admin-products-list" class="space-y-3"></div>
             </div>
@@ -410,12 +439,12 @@
                     </div>
                 </div>
                 <div>
-                    <label class="block text-[11px] font-medium text-muted mb-1">Image URL (or Drive Link) *</label>
+                    <label class="block text-[11px] font-medium text-muted mb-1">Image URL *</label>
                     <input type="url" id="form-img" oninput="previewAdminImage(this.value)" placeholder="https://..." class="w-full bg-cream border border-subtle rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:border-charcoal">
                     <img id="admin-img-preview" src="" class="hidden mt-3 w-24 h-32 object-cover rounded-lg border border-subtle">
                 </div>
                 <div>
-                    <label class="block text-[11px] font-medium text-muted mb-1">Video / YouTube Reel URL (Optional)</label>
+                    <label class="block text-[11px] font-medium text-muted mb-1">YouTube / Video Reel URL (Optional)</label>
                     <input type="url" id="form-video" placeholder="https://youtube.com/shorts/..." class="w-full bg-cream border border-subtle rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:border-charcoal">
                 </div>
                 <div>
@@ -433,28 +462,53 @@
                 <button onclick="saveAdminProductForm()" class="w-full bg-charcoal text-white py-3.5 rounded-full text-xs font-medium tracking-[0.16em] uppercase hover:bg-neutral-800 transition">Save Product</button>
             </div>
 
-            <!-- TAB 3: FIREBASE LIVE SYNC -->
+            <!-- TAB 3: FIREBASE CONFIGURATION -->
             <div id="admin-tab-firebase" class="hidden space-y-4">
                 <div class="bg-white border border-subtle rounded-2xl p-4 sm:p-6 space-y-4">
-                    <h3 class="font-serif text-xl text-charcoal">Firebase Realtime Database</h3>
+                    <div class="flex items-center justify-between flex-wrap gap-2">
+                        <h3 class="font-serif text-xl text-charcoal">Firebase Configuration</h3>
+                        <button id="firebase-signout-btn" onclick="signOutOwner()" class="hidden text-xs font-medium text-red-600 underline">Sign Out Owner</button>
+                    </div>
                     <p class="text-xs text-muted leading-relaxed">
-                        आपका Firebase URL पहले से जुड़ा हुआ है। जब भी आप <strong>Push All Products Now</strong> या <strong>Save</strong> दबाएंगे, सारे बदलाव सभी कस्टमर्स के फ़ोन पर लाइव अपडेट हो जाएंगे।
+                        Paste your Firebase Web App config values below. They are saved in your browser's <code>localStorage</code>. Once connected & signed in via Owner Email, updates sync live to <code>publicState/mantoProducts</code> for all customers.
                     </p>
-                    <div>
-                        <label class="block text-[11px] font-medium text-muted mb-1">Firebase Database URL</label>
-                        <input type="url" id="firebase-url-input" class="w-full bg-cream border border-subtle rounded-xl px-3 py-2.5 text-sm font-mono focus:outline-none focus:border-charcoal">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div class="sm:col-span-2">
+                            <label class="block text-[11px] font-medium text-muted mb-1">Database URL</label>
+                            <input type="url" id="fb-databaseURL" placeholder="https://your-project-default-rtdb.firebaseio.com" class="w-full bg-cream border border-subtle rounded-xl px-3 py-2 text-xs font-mono focus:outline-none focus:border-charcoal">
+                        </div>
+                        <div>
+                            <label class="block text-[11px] font-medium text-muted mb-1">Auth Domain</label>
+                            <input type="text" id="fb-authDomain" placeholder="your-project.firebaseapp.com" class="w-full bg-cream border border-subtle rounded-xl px-3 py-2 text-xs font-mono focus:outline-none focus:border-charcoal">
+                        </div>
+                        <div>
+                            <label class="block text-[11px] font-medium text-muted mb-1">Project ID</label>
+                            <input type="text" id="fb-projectId" placeholder="your-project-id" class="w-full bg-cream border border-subtle rounded-xl px-3 py-2 text-xs font-mono focus:outline-none focus:border-charcoal">
+                        </div>
+                        <div>
+                            <label class="block text-[11px] font-medium text-muted mb-1">API Key</label>
+                            <input type="text" id="fb-apiKey" placeholder="AIzaSy..." class="w-full bg-cream border border-subtle rounded-xl px-3 py-2 text-xs font-mono focus:outline-none focus:border-charcoal">
+                        </div>
+                        <div>
+                            <label class="block text-[11px] font-medium text-muted mb-1">App ID</label>
+                            <input type="text" id="fb-appId" placeholder="1:...:web:..." class="w-full bg-cream border border-subtle rounded-xl px-3 py-2 text-xs font-mono focus:outline-none focus:border-charcoal">
+                        </div>
+                        <div>
+                            <label class="block text-[11px] font-medium text-muted mb-1">Storage Bucket</label>
+                            <input type="text" id="fb-storageBucket" placeholder="your-project.firebasestorage.app" class="w-full bg-cream border border-subtle rounded-xl px-3 py-2 text-xs font-mono focus:outline-none focus:border-charcoal">
+                        </div>
+                        <div>
+                            <label class="block text-[11px] font-medium text-muted mb-1">Messaging Sender ID</label>
+                            <input type="text" id="fb-messagingSenderId" placeholder="123456789012" class="w-full bg-cream border border-subtle rounded-xl px-3 py-2 text-xs font-mono focus:outline-none focus:border-charcoal">
+                        </div>
                     </div>
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                        <button onclick="connectAndPullFirebase()" class="w-full bg-emerald-600 text-white py-3 rounded-full text-xs font-medium hover:bg-emerald-700 transition flex items-center justify-center gap-1.5">
-                            <i class="ph ph-cloud-arrow-down text-base"></i> Connect & Pull Live
-                        </button>
-                        <button onclick="pushAllToFirebase()" class="w-full bg-charcoal text-white py-3 rounded-full text-xs font-medium hover:bg-neutral-800 transition flex items-center justify-center gap-1.5">
-                            <i class="ph ph-cloud-arrow-up text-base"></i> Push All Products Now
-                        </button>
-                    </div>
+                    <button onclick="saveConfigAndPushLive()" class="w-full bg-emerald-600 text-white py-3.5 rounded-full text-xs font-semibold uppercase tracking-[0.14em] hover:bg-emerald-700 transition flex items-center justify-center gap-2 shadow">
+                        <i class="ph ph-cloud-arrow-up text-lg"></i> Connect & Push Live
+                    </button>
                 </div>
+
                 <div class="bg-white border border-subtle rounded-2xl p-4 sm:p-6 space-y-3">
-                    <h4 class="font-serif text-lg text-charcoal">Change Admin PIN</h4>
+                    <h4 class="font-serif text-lg text-charcoal">Change Quick Local PIN</h4>
                     <div class="flex gap-2">
                         <input type="password" id="new-pin-input" maxlength="4" inputmode="numeric" placeholder="New 4-digit PIN" class="flex-1 bg-cream border border-subtle rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:border-charcoal">
                         <button onclick="changeAdminPin()" class="bg-charcoal text-white px-5 rounded-xl text-xs font-medium">Update PIN</button>
@@ -465,7 +519,7 @@
     </div>
 
     <!-- ==================== TOAST NOTIFICATION ==================== -->
-    <div id="toast" class="hidden fixed bottom-24 md:bottom-8 left-1/2 z-50 bg-charcoal text-white px-5 py-2.5 rounded-full text-xs tracking-wide shadow-xl flex items-center gap-2 whitespace-nowrap">
+    <div id="toast" class="hidden fixed bottom-20 md:bottom-8 left-1/2 z-50 bg-charcoal text-white px-5 py-2.5 rounded-full text-xs tracking-wide shadow-xl flex items-center gap-2 whitespace-nowrap">
         <i class="ph ph-check-circle text-emerald-400 text-base"></i>
         <span id="toast-msg">Added to your bag</span>
     </div>
@@ -473,13 +527,12 @@
     <!-- ==================== APPLICATION LOGIC ==================== -->
     <script>
         const WHATSAPP_NUMBER = "916350517782";
-        const DEFAULT_FIREBASE_URL = "https://firdous-tailor-default-rtdb.firebaseio.com";
         const STORAGE_KEYS = {
-            PRODUCTS: 'manto_products_v3',
-            CART: 'manto_cart_v3',
-            WISHLIST: 'manto_wishlist_v3',
-            FIREBASE_URL: 'manto_firebase_url_v3',
-            ADMIN_PIN: 'manto_admin_pin_v3'
+            PRODUCTS: 'manto_products_v4',
+            CART: 'manto_cart_v4',
+            WISHLIST: 'manto_wishlist_v4',
+            FB_CONFIG: 'manto_firebase_config_v4',
+            ADMIN_PIN: 'manto_admin_pin_v4'
         };
 
         const DEFAULT_PRODUCTS = [
@@ -587,10 +640,11 @@
         let PRODUCTS = JSON.parse(localStorage.getItem(STORAGE_KEYS.PRODUCTS) || 'null') || [...DEFAULT_PRODUCTS];
         let CART = JSON.parse(localStorage.getItem(STORAGE_KEYS.CART) || '[]');
         let WISHLIST = JSON.parse(localStorage.getItem(STORAGE_KEYS.WISHLIST) || '[]');
-        let FIREBASE_DB_URL = localStorage.getItem(STORAGE_KEYS.FIREBASE_URL) || DEFAULT_FIREBASE_URL;
         let selectedCategory = 'All';
         let savedScrollY = 0;
         let lookSizeSelections = {};
+        let isFirebaseLive = false;
+        let isOwnerSignedIn = false;
 
         // --- UTILITY HELPERS ---
         function discountPercent(price, mrp) {
@@ -605,6 +659,37 @@
             void toast.offsetWidth;
             toast.classList.add('toast-active');
             setTimeout(() => toast.classList.add('hidden'), 2650);
+        }
+
+        function updateSyncStatusUI(live) {
+            isFirebaseLive = live;
+            const headerPill = document.getElementById('header-sync-pill');
+            const mobilePill = document.getElementById('mobile-sync-pill');
+            const adminDot = document.getElementById('admin-sync-dot');
+            const adminBadge = document.getElementById('admin-sync-badge');
+
+            const text = live ? '● Live Synced' : '● Local Mode';
+            const cls = live
+                ? 'text-[10px] font-semibold px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 tracking-normal normal-case'
+                : 'text-[10px] font-semibold px-2.5 py-1 rounded-full bg-amber-50 text-amber-800 border border-amber-200 tracking-normal normal-case';
+
+            if (headerPill) { headerPill.textContent = text; headerPill.className = cls; }
+            if (mobilePill) {
+                mobilePill.textContent = text;
+                mobilePill.className = live
+                    ? 'md:hidden text-[9px] font-semibold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200'
+                    : 'md:hidden text-[9px] font-semibold px-2 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200';
+            }
+            if (adminDot) adminDot.className = live ? 'w-2 h-2 rounded-full bg-emerald-500' : 'w-2 h-2 rounded-full bg-amber-500';
+            if (adminBadge) adminBadge.textContent = live ? '● Live Synced (Realtime DB)' : '● Local Mode (Offline Cache)';
+        }
+
+        function focusCatalogSearch() {
+            const el = document.getElementById('catalog-search');
+            if (el) {
+                el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                setTimeout(() => el.focus(), 350);
+            }
         }
 
         function triggerBagAnimation(imgUrl) {
@@ -643,6 +728,12 @@
             } else {
                 wishBadge.classList.add('hidden');
             }
+        }
+
+        function refreshAllViews() {
+            renderShopTheLook();
+            renderTheRail();
+            renderProductGrid();
         }
 
         // --- RENDER: SHOP THE LOOK ---
@@ -787,7 +878,7 @@
             }).join('');
         }
 
-        // --- FULL-PAGE PRODUCT DETAIL OVERLAY (PRESERVES EXACT SCROLL POSITION) ---
+        // --- FULL-PAGE PRODUCT DETAIL OVERLAY (EXACT SCROLL RESTORATION) ---
         function openProductDetail(id) {
             const item = PRODUCTS.find(p => p.id === id);
             if (!item) return;
@@ -991,12 +1082,31 @@
             window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, '_blank');
         }
 
-        // --- ADMIN PANEL & FIREBASE LIVE SYNC ---
+        // --- ADMIN LOGIN & PANEL CONTROLS ---
         function getAdminPin() { return localStorage.getItem(STORAGE_KEYS.ADMIN_PIN) || '1234'; }
+
+        function switchLoginMode(mode) {
+            const pinTab = document.getElementById('login-mode-pin');
+            const emailTab = document.getElementById('login-mode-email');
+            const pinForm = document.getElementById('login-form-pin');
+            const emailForm = document.getElementById('login-form-email');
+            if (mode === 'pin') {
+                pinTab.className = 'py-2 rounded-lg text-xs font-semibold bg-white text-charcoal shadow-xs transition';
+                emailTab.className = 'py-2 rounded-lg text-xs font-medium text-muted hover:text-charcoal transition';
+                pinForm.classList.remove('hidden');
+                emailForm.classList.add('hidden');
+            } else {
+                emailTab.className = 'py-2 rounded-lg text-xs font-semibold bg-white text-charcoal shadow-xs transition';
+                pinTab.className = 'py-2 rounded-lg text-xs font-medium text-muted hover:text-charcoal transition';
+                emailForm.classList.remove('hidden');
+                pinForm.classList.add('hidden');
+            }
+        }
 
         function openAdminLogin() {
             document.getElementById('admin-pin-input').value = '';
             document.getElementById('admin-pin-error').classList.add('hidden');
+            document.getElementById('admin-email-error').classList.add('hidden');
             document.getElementById('admin-login-overlay').classList.remove('hidden');
             document.body.style.overflow = 'hidden';
         }
@@ -1006,18 +1116,71 @@
             document.body.style.overflow = '';
         }
 
+        function openAdminDashboard() {
+            document.getElementById('admin-login-overlay').classList.add('hidden');
+            document.getElementById('admin-panel-overlay').classList.remove('hidden');
+            loadConfigInputsFromStorage();
+            renderAdminProductsList();
+            switchAdminTab('products');
+            const signOutBtn = document.getElementById('firebase-signout-btn');
+            if (signOutBtn) signOutBtn.classList.toggle('hidden', !isOwnerSignedIn);
+        }
+
         function verifyAdminPin() {
             const entered = document.getElementById('admin-pin-input').value.trim();
             if (entered === getAdminPin()) {
-                document.getElementById('admin-login-overlay').classList.add('hidden');
-                document.getElementById('admin-panel-overlay').classList.remove('hidden');
-                document.getElementById('firebase-url-input').value = FIREBASE_DB_URL;
-                updateSyncBadge();
-                renderAdminProductsList();
-                switchAdminTab('products');
+                openAdminDashboard();
+                showToast('Unlocked via Quick PIN');
             } else {
                 document.getElementById('admin-pin-error').classList.remove('hidden');
             }
+        }
+
+        async function verifyOwnerEmailLogin() {
+            const email = document.getElementById('admin-email-input').value.trim();
+            const pass = document.getElementById('admin-pass-input').value.trim();
+            const errEl = document.getElementById('admin-email-error');
+            errEl.classList.add('hidden');
+            if (!email || !pass) {
+                errEl.textContent = 'Enter both Owner Email and Password.';
+                errEl.classList.remove('hidden');
+                return;
+            }
+            if (!window.MantoFB || !window.MantoFB.isReady()) {
+                errEl.textContent = 'Configure Firebase first via Quick PIN → Firebase Configuration tab.';
+                errEl.classList.remove('hidden');
+                return;
+            }
+            try {
+                await window.MantoFB.signIn(email, pass);
+                isOwnerSignedIn = true;
+                openAdminDashboard();
+                showToast('Owner Signed In · Live Sync Active');
+            } catch (e) {
+                errEl.textContent = e.message || 'Sign in failed.';
+                errEl.classList.remove('hidden');
+            }
+        }
+
+        async function sendOwnerPasswordReset() {
+            const email = document.getElementById('admin-email-input').value.trim();
+            if (!email) return showToast('Enter your Owner Email first');
+            if (!window.MantoFB || !window.MantoFB.isReady()) return showToast('Firebase not configured yet');
+            try {
+                await window.MantoFB.resetPassword(email);
+                showToast('Password reset link sent to email');
+            } catch (e) {
+                showToast('Failed to send reset email');
+            }
+        }
+
+        async function signOutOwner() {
+            if (window.MantoFB && window.MantoFB.isReady()) {
+                await window.MantoFB.signOut();
+            }
+            isOwnerSignedIn = false;
+            document.getElementById('firebase-signout-btn').classList.add('hidden');
+            showToast('Signed out of Firebase Auth');
         }
 
         function closeAdminPanel() {
@@ -1035,44 +1198,49 @@
             document.getElementById(`tab-btn-${tab}`).className = 'py-3 px-3 text-xs font-medium border-b-2 border-charcoal text-charcoal whitespace-nowrap';
         }
 
-        function updateSyncBadge(connected = true) {
-            const dot = document.getElementById('admin-sync-dot');
-            const badge = document.getElementById('admin-sync-badge');
-            if (FIREBASE_DB_URL && connected) {
-                dot.className = 'w-2 h-2 rounded-full bg-emerald-500';
-                badge.textContent = 'Live Sync Connected (All Phones)';
-            } else {
-                dot.className = 'w-2 h-2 rounded-full bg-amber-500';
-                badge.textContent = 'Local Mode (Offline Cache)';
-            }
+        function loadConfigInputsFromStorage() {
+            const saved = JSON.parse(localStorage.getItem(STORAGE_KEYS.FB_CONFIG) || '{}');
+            ['databaseURL', 'authDomain', 'projectId', 'apiKey', 'appId', 'storageBucket', 'messagingSenderId'].forEach(key => {
+                const el = document.getElementById(`fb-${key}`);
+                if (el) el.value = saved[key] || '';
+            });
         }
 
-        function refreshAllViews() {
-            renderShopTheLook();
-            renderTheRail();
-            renderProductGrid();
+        async function saveConfigAndPushLive() {
+            const cfg = {};
+            ['databaseURL', 'authDomain', 'projectId', 'apiKey', 'appId', 'storageBucket', 'messagingSenderId'].forEach(key => {
+                cfg[key] = (document.getElementById(`fb-${key}`)?.value || '').trim();
+            });
+            if (!cfg.databaseURL || !cfg.apiKey) {
+                return showToast('Database URL and API Key are required');
+            }
+            localStorage.setItem(STORAGE_KEYS.FB_CONFIG, JSON.stringify(cfg));
+            if (window.MantoFB) {
+                const ok = await window.MantoFB.init(cfg);
+                if (ok) {
+                    updateSyncStatusUI(true);
+                    await persistProducts(true);
+                } else {
+                    updateSyncStatusUI(false);
+                    showToast('Could not connect to Firebase');
+                }
+            }
         }
 
         async function persistProducts(showNotice = true) {
             localStorage.setItem(STORAGE_KEYS.PRODUCTS, JSON.stringify(PRODUCTS));
             refreshAllViews();
-            if (FIREBASE_DB_URL) {
+            if (window.MantoFB && window.MantoFB.isReady()) {
                 try {
-                    const cleanUrl = FIREBASE_DB_URL.replace(/\/$/, '');
-                    const res = await fetch(`${cleanUrl}/manto_products.json`, {
-                        method: 'PUT',
-                        headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify(PRODUCTS)
-                    });
-                    if (!res.ok) throw new Error('Network error');
-                    updateSyncBadge(true);
-                    if (showNotice) showToast('Saved Live to All Phones!');
+                    await window.MantoFB.writeProducts(PRODUCTS);
+                    updateSyncStatusUI(true);
+                    if (showNotice) showToast('Saved & Synced Live to All Phones!');
                 } catch (e) {
-                    updateSyncBadge(false);
-                    if (showNotice) showToast('Saved locally (Check Firebase rules)');
+                    updateSyncStatusUI(false);
+                    if (showNotice) showToast('Saved locally (Sign in with Owner Email to sync live)');
                 }
             } else if (showNotice) {
-                showToast('Saved locally');
+                showToast('Saved locally (Local Mode)');
             }
         }
 
@@ -1186,65 +1354,27 @@
             PRODUCTS.splice(idx, 1);
             persistProducts(true);
             renderAdminProductsList();
-        }
-
-        async function connectAndPullFirebase() {
-            const url = document.getElementById('firebase-url-input').value.trim().replace(/\/$/, '');
-            if (!url) return showToast('Enter Firebase URL');
-            try {
-                const res = await fetch(`${url}/manto_products.json`);
-                if (!res.ok) throw new Error('Fetch failed');
-                const data = await res.json();
-                FIREBASE_DB_URL = url;
-                localStorage.setItem(STORAGE_KEYS.FIREBASE_URL, url);
-                if (Array.isArray(data) && data.length > 0) {
-                    PRODUCTS = data;
-                    localStorage.setItem(STORAGE_KEYS.PRODUCTS, JSON.stringify(PRODUCTS));
-                    refreshAllViews();
-                    renderAdminProductsList();
-                    showToast('Pulled Live Products from Firebase!');
-                } else {
-                    showToast('Connected! Now tap Push All Products');
-                }
-                updateSyncBadge(true);
-            } catch (e) {
-                updateSyncBadge(false);
-                showToast('Connection failed. Check URL & Rules');
-            }
-        }
-
-        async function pushAllToFirebase() {
-            const url = document.getElementById('firebase-url-input').value.trim().replace(/\/$/, '');
-            if (!url) return showToast('Enter Firebase URL');
-            FIREBASE_DB_URL = url;
-            localStorage.setItem(STORAGE_KEYS.FIREBASE_URL, url);
-            await persistProducts(true);
-        }
 
         function changeAdminPin() {
             const pin = document.getElementById('new-pin-input').value.trim();
             if (!/^\d{4}$/.test(pin)) return showToast('PIN must be 4 digits');
             localStorage.setItem(STORAGE_KEYS.ADMIN_PIN, pin);
             document.getElementById('new-pin-input').value = '';
-            showToast('Admin PIN Updated!');
+            showToast('Local PIN Updated!');
         }
 
-        async function loadLiveProductsOnStartup() {
-            if (!FIREBASE_DB_URL) return;
-            try {
-                const cleanUrl = FIREBASE_DB_URL.replace(/\/$/, '');
-                const res = await fetch(`${cleanUrl}/manto_products.json`);
-                const data = await res.json();
-                if (Array.isArray(data) && data.length > 0) {
-                    PRODUCTS = data;
-                    localStorage.setItem(STORAGE_KEYS.PRODUCTS, JSON.stringify(PRODUCTS));
-                    refreshAllViews();
+        // Exposed hook for Firebase listener to update storefront live
+        window.applyCloudProducts = function(cloudList) {
+            if (Array.isArray(cloudList) && cloudList.length > 0) {
+                PRODUCTS = cloudList;
+                localStorage.setItem(STORAGE_KEYS.PRODUCTS, JSON.stringify(PRODUCTS));
+                refreshAllViews();
+                if (!document.getElementById('admin-panel-overlay').classList.contains('hidden')) {
+                    renderAdminProductsList();
                 }
-                updateSyncBadge(true);
-            } catch (e) {
-                updateSyncBadge(false);
             }
-        }
+            updateSyncStatusUI(true);
+        };
 
         window.onload = function () {
             renderCategories();
@@ -1252,8 +1382,71 @@
             renderTheRail();
             renderProductGrid();
             updateBadges();
-            loadLiveProductsOnStartup();
+            updateSyncStatusUI(false);
         };
+    </script>
+
+    <!-- ==================== FIREBASE JS SDK 10.12.2 MODULAR INTEGRATION ==================== -->
+    <script type="module">
+        import { initializeApp, getApps, deleteApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+        import { getAuth, signInWithEmailAndPassword, signOut, sendPasswordResetEmail, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+        import { getDatabase, ref, set, onValue } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+
+        let fbApp = null;
+        let fbAuth = null;
+        let fbDb = null;
+
+        async function initFirebaseWithConfig(cfg) {
+            if (!cfg || !cfg.databaseURL || !cfg.apiKey) return false;
+            try {
+                if (getApps().length > 0) {
+                    await deleteApp(getApps()[0]);
+                }
+                fbApp = initializeApp(cfg);
+                fbAuth = getAuth(fbApp);
+                fbDb = getDatabase(fbApp);
+
+                onAuthStateChanged(fbAuth, (user) => {
+                    window.isOwnerSignedIn = !!user;
+                    const btn = document.getElementById('firebase-signout-btn');
+                    if (btn) btn.classList.toggle('hidden', !user);
+                });
+
+                // Listen to publicState/mantoProducts for live customer updates
+                onValue(ref(fbDb, 'publicState/mantoProducts'), (snap) => {
+                    const data = snap.val();
+                    if (typeof window.applyCloudProducts === 'function') {
+                        window.applyCloudProducts(data);
+                    }
+                }, (err) => {
+                    console.warn('Firebase read notice:', err.message);
+                });
+
+                return true;
+            } catch (err) {
+                console.warn('Firebase init failed:', err);
+                return false;
+            }
+        }
+
+        window.MantoFB = {
+            init: initFirebaseWithConfig,
+            isReady: () => !!(fbApp && fbDb),
+            signIn: (email, pass) => signInWithEmailAndPassword(fbAuth, email, pass),
+            signOut: () => signOut(fbAuth),
+            resetPassword: (email) => sendPasswordResetEmail(fbAuth, email),
+            writeProducts: (list) => set(ref(fbDb, 'publicState/mantoProducts'), list)
+        };
+
+        // Auto-initialize if the user previously saved Firebase config in localStorage
+        try {
+            const savedCfg = JSON.parse(localStorage.getItem('manto_firebase_config_v4') || 'null');
+            if (savedCfg && savedCfg.databaseURL && savedCfg.apiKey) {
+                initFirebaseWithConfig(savedCfg);
+            }
+        } catch (e) {
+            console.warn('No saved Firebase config found.');
+        }
     </script>
 </body>
 </html>
